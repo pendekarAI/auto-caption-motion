@@ -1,0 +1,20 @@
+{
+  "name": "auto-caption-motion-by-megabagus-v3",
+  "description": "Edit video orang bicara ke kamera menjadi video siap tayang: potong hening, caption animasi, motion graphics, SFX, dan SRT. 31 tema dalam mode Kreator, Studio, dan Gabungan. Berbahasa Indonesia.",
+  "version": "3.0.0",
+  "author": {
+    "name": "Mega Bagus Herlambang (megabagus)",
+    "url": "https://github.com/pendekarAI"
+  },
+  "homepage": "https://github.com/pendekarAI/auto-caption-motion",
+  "repository": "https://github.com/pendekarAI/auto-caption-motion",
+  "license": "PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-4.0",
+  "keywords": [
+    "talking-head",
+    "auto-caption",
+    "motion-graphics",
+    "reels",
+    "video",
+    "indonesia"
+  ]
+}

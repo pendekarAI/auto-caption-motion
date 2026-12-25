@@ -1,0 +1,12 @@
+{
+  "tema": "elektrik",
+  "efek": [
+    {"jenis": "teks_belakang", "mulai": 0.0, "selesai": 1.4, "baris": ["NAMA SAYA", "NINA"]},
+    {"jenis": "layar_kata", "mulai": 3.55, "selesai": 6.75},
+    {"jenis": "sisipan", "mulai": 10.05, "selesai": 12.45, "panel": "aset/kantor.jpg",
+     "baris": [{"teks": "kulitku mulus", "peran": "besar"}]},
+    {"jenis": "bandingkan", "mulai": 12.75, "selesai": 16.3, "label": ["sebelum minum", "sesudah minum"]},
+    {"jenis": "glitch", "mulai": 16.35, "selesai": 16.62},
+    {"jenis": "layar_kata", "mulai": 33.8, "selesai": 36.35, "teks": "Lagian|manusia asli|kan?"}
+  ]
+}

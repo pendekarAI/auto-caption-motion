@@ -1,0 +1,11 @@
+Semua font di folder ini berlisensi SIL Open Font License 1.1 (OFL), diambil dari paket @fontsource
+(subset latin, cukup untuk Bahasa Indonesia dan Inggris), dikonversi ke TTF supaya bisa dipakai Pillow.
+OFL mengizinkan pemakaian, pembundelan, dan distribusi bebas (termasuk komersial), selama font tidak
+dijual sendiri. Teks lisensi lengkap: https://openfontlicense.org
+
+Keluarga: Anton, Archivo Black, Barlow Condensed, Bebas Neue, Caveat, Cormorant Garamond, DM Sans,
+DM Serif Display, Fredoka, IBM Plex Sans, Josefin Sans, Lexend, Lora, Merriweather, Montserrat, Nunito,
+Orbitron, Oswald, Outfit, Playfair Display, Plus Jakarta Sans, Poppins, Righteous, Rubik, Sora,
+Space Grotesk.
+
+Nama file: <keluarga>-tebal.ttf (700 atau terdekat) dan <keluarga>-biasa.ttf (400 atau terdekat).

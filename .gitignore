@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+# Hasil dan file kerja
+build/
+*-workspace/
+*.mp4
+*.wav
+*.mp3

@@ -1,0 +1,17 @@
+{
+  "tema": "agensi",
+  "efek": [
+    {"jenis": "teks_besar", "mulai": 0.0, "selesai": 1.4, "teks": "NAMA SAYA NINA", "posisi": "atas"},
+    {"jenis": "chip", "mulai": 6.9, "selesai": 8.95, "judul": "hitung dulu", "item": ["1", "2", "3", "4", "5"]},
+    {"jenis": "sisipan", "mulai": 10.05, "selesai": 12.45, "ikon": "bintang",
+     "baris": [{"teks": "kok kulitku", "peran": "kecil"}, {"teks": "mulus sekali", "peran": "besar"}]},
+    {"jenis": "chip", "mulai": 14.3, "selesai": 16.3, "gaya": "aksen", "tata": "tumpuk",
+     "item": [{"teks": "Minum air", "kata": "minum"}, {"teks": "Korslet?", "kata": "korslet"}]},
+    {"jenis": "daftar_poin", "mulai": 19.85, "selesai": 26.4, "judul": "Yang aneh malam ini",
+     "item": [{"teks": "Penonton diam dan serem", "kata": "penonton"}, {"teks": "Kartu acara aneh", "kata": "kartu"},
+              {"teks": "Kosong tanpa tulisan", "kata": "kosong"}]},
+    {"jenis": "glitch", "mulai": 29.7, "selesai": 30.05},
+    {"jenis": "kartu_penutup", "mulai": 37.2, "selesai": 39.66, "teks": "AI ATAU BUKAN?", "sub": "jawab di komentar",
+     "cta": "Follow untuk part 2"}
+  ]
+}

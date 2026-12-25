@@ -1,0 +1,38 @@
+{
+  "info": "build/info.json",
+  "kata": "build/kata.json",
+  "caption": {"maks_kata": 2, "huruf": "asli"},
+  "kamera": [
+    {"mulai": 0.0, "skala": 1.0},
+    {"mulai": 9.06, "skala": 1.18},
+    {"mulai": 10.0, "skala": 1.0},
+    {"mulai": 19.86, "skala": 1.15},
+    {"mulai": 23.45, "skala": 1.0},
+    {"mulai": 33.8, "skala": 1.2},
+    {"mulai": 36.38, "skala": 1.0}
+  ],
+  "efek": [
+    {"jenis": "teks_belakang", "mulai": 0.0, "selesai": 1.4, "baris": ["NAMA SAYA", "NINA"]},
+    {"jenis": "kata_tersebar", "mulai": 1.45, "selesai": 3.25},
+    {"jenis": "teks_besar", "mulai": 3.55, "selesai": 4.35, "teks": "TUNGGU..."},
+    {"jenis": "kartu", "mulai": 4.38, "selesai": 6.75, "ikon": "hati", "judul": "Senyum non-stop",
+     "sub": "Dari tadi tidak pegal sama sekali", "poin": ["Pipi tidak capek", "Mata tetap berbinar"]},
+    {"jenis": "teks_besar", "mulai": 6.95, "selesai": 8.95, "teks": "1 2 3 4 5", "posisi": "dada"},
+    {"jenis": "kolase", "mulai": 10.05, "selesai": 12.45,
+     "item": [{"pembicara": "asli", "label": "asli?"}, {"pembicara": "hangat", "label": "filter?"},
+              {"pembicara": "kontras", "label": "AI?"}]},
+    {"jenis": "split", "mulai": 12.7, "selesai": 16.3,
+     "panel": {"jenis": "langkah", "label": "Cek logika", "judul": "Minum air = ?",
+               "item": [{"teks": "Minum air", "kata": "minum"}, {"teks": "Korslet?", "kata": "korslet"}]}},
+    {"jenis": "bingkai", "mulai": 16.45, "selesai": 19.75, "stempel": "Tenang"},
+    {"jenis": "grade", "gaya": "hitam_putih", "mulai": 16.45, "selesai": 19.75},
+    {"jenis": "kartu", "mulai": 20.3, "selesai": 23.35, "ikon": "orang", "judul": "Penonton",
+     "sub": "Diam, serem, tidak berkedip"},
+    {"jenis": "teks_besar", "mulai": 25.3, "selesai": 26.4, "teks": "KOSONG", "sub": "tanpa tulisan"},
+    {"jenis": "split", "mulai": 26.4, "selesai": 30.6, "panel_di": "bawah",
+     "panel": {"jenis": "kartu_judul", "label": "Teori Nina", "judul": "Dibuat dari sebuah prompt"}},
+    {"jenis": "logo", "mulai": 30.8, "selesai": 32.3, "teks": "AI", "label": "AI atau bukan?"},
+    {"jenis": "teks_besar", "mulai": 35.35, "selesai": 36.35, "teks": "MANUSIA ASLI?"},
+    {"jenis": "teks_besar", "mulai": 38.2, "selesai": 39.6, "teks": "SAYA AI BUKAN?", "sub": "jawab di komentar"}
+  ]
+}

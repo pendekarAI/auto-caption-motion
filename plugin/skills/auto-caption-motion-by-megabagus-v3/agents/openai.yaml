@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auto Caption Motion v3"
+  short_description: "Edit video talking head: caption, motion graphics, SFX"
+  default_prompt: "Use $auto-caption-motion-by-megabagus-v3 to edit my talking head video with captions and motion graphics."

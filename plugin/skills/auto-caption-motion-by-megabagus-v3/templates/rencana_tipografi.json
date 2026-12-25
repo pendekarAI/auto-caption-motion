@@ -1,0 +1,12 @@
+{
+  "tema": "tipografi",
+  "caption": {"tekan": ["pegal", "korslet"]},
+  "efek": [
+    {"jenis": "teks_besar", "mulai": 3.55, "selesai": 4.35, "teks": "TUNGGU..."},
+    {"jenis": "sisipan", "mulai": 6.95, "selesai": 8.95, "latar": "grid",
+     "baris": [{"teks": "aku hitung", "peran": "kecil"}, {"teks": "1 2 3 4 5", "peran": "angka"}]},
+    {"jenis": "sisipan", "mulai": 23.45, "selesai": 26.4,
+     "baris": [{"teks": "kartu acaraku", "peran": "kecil"}, {"teks": "kosong", "peran": "besar"},
+               {"teks": "tanpa tulisan", "peran": "skrip"}]}
+  ]
+}

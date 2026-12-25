@@ -1,0 +1,10 @@
+{
+  "tema": "neon",
+  "efek": [
+    {"jenis": "kata_tersebar", "mulai": 1.45, "selesai": 3.25},
+    {"jenis": "teks_besar", "mulai": 3.55, "selesai": 4.35, "teks": "TUNGGU..."},
+    {"jenis": "teks_besar", "mulai": 10.0, "selesai": 12.45, "teks": "kulitku mulus sekali", "posisi": "dada"},
+    {"jenis": "broll", "mulai": 20.3, "selesai": 23.3, "gambar": "aset/kantor.jpg"},
+    {"jenis": "kartu_penutup", "mulai": 37.2, "selesai": 39.66, "logo": "aset/logo.png", "sub": "Nina Show"}
+  ]
+}
