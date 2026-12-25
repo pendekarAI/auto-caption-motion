@@ -11,8 +11,12 @@ Satu render, satu linimasa, satu warna aksen. Scene Studio menyerahkan rentang w
 | Tema Studio | Tema Kreator |
 |---|---|
 | `editorial`, `minimal`, `edukasi`, `pelatihan` | `tipografi` |
-| `korporat`, `startup`, `eksekutif`, `finansial` | `agensi` |
+| `korporat`, `startup`, `eksekutif`, `finansial` | `agensi`, atau `halo` kalau hook-nya pertanyaan/angka |
 | `tekno`, `gaming` | `elektrik` atau `neon` |
+| `motivasi`, `olahraga` | `bara` |
+| `podcast`, `berita`, `alam` | `dokumenter` |
+| `religi`, `mewah` | `emas` |
+| `kecantikan`, `retro` | `puitis` |
 | `pop`, `promo`, `vlog`, lainnya | `kreator` |
 
 Aksen Kreator otomatis mengikuti aksen tema Studio, kecuali `rencana_kreator.json` mengisi `gaya.aksen` sendiri.
@@ -49,6 +53,7 @@ Aksen Kreator otomatis mengikuti aksen tema Studio, kecuali `rencana_kreator.jso
 
 - `skrip` = path folder `scripts/` skill ini, ditulis lengkap.
 - Waktu di kedua file memakai linimasa yang sama. `info` dan `kata` Kreator selalu disamakan dengan milik Studio saat render.
+- Jangan memakai `rona`: warna video akan meloncat saat berganti ke Studio. `suasana` wajib diberi `mulai` dan `selesai` di dalam rentang.
 - Semua elemen Kreator harus **selesai di dalam rentang**, dan tidak ada layout, adegan, atau grafis Studio di dalam rentang. `kunci_narasi.py cek` menolak keduanya.
 
 ## Langkah

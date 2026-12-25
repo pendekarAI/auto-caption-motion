@@ -1,0 +1,12 @@
+{
+  "tema": "emas",
+  "info": "build/info_potong.json",
+  "kata": "build/kata_potong.json",
+  "rona": {"gaya": "emas", "kuat": 0.8},
+  "efek": [
+    {"jenis": "suasana", "lapisan": ["tirai", "debu"]},
+    {"jenis": "teks_belakang", "mulai": 0.0, "selesai": 1.4, "baris": ["NAMA SAYA", "Nina"]},
+    {"jenis": "daftar_poin", "mulai": 23.2, "selesai": 26.1, "tata": "tengah", "judul": "Kartu acaraku",
+     "item": ["Aneh", "Kosong", "Tanpa tulisan"]}
+  ]
+}

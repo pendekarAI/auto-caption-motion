@@ -62,6 +62,12 @@ CAP_PRESET = {
     "bertingkat": {"maks_kata": 5, "maks_huruf": 34},
     "karaoke": {"maks_kata": 4, "maks_huruf": 24, "posisi": "bawah"},
     "campur": {"maks_kata": 3, "maks_huruf": 22},
+    # susun: kata kunci besar rapat + kata kecil di sekitarnya; dipakai tema dokumenter, bara, puitis, halo, emas
+    "susun": {"maks_kata": 5, "maks_huruf": 30, "tata": "tumpuk", "sejajar": "selang", "rapat": 0.3, "jarak": -0.04,
+              "jarak_kecil": -0.02, "skala_kunci": 2.7, "skala_kecil": 1.1, "tebal_kecil": True, "miring_kecil": 0.0,
+              "gaya_kecil": "polos", "animasi_kecil": "blur", "animasi_kunci": "blur", "warna_kunci": "#FFFFFF",
+              "variasi": [], "khusus": {}, "titik": False, "cahaya": 0.0, "keluar": 0.16, "maks_kunci": 14,
+              "bayang": 0.5},
 }
 # tema = gaya yang dipelajari dari video referensi (lihat references/kreator-tema.md)
 TEMA = {
@@ -93,6 +99,57 @@ TEMA = {
         "efek": {"teks_besar": {"gaya_teks": "timbul", "warna": "#1EC8F0", "animasi": "blur",
                                 "font": "plus-jakarta-sans"},
                  "sisipan": {"latar": "gelap"}, "daftar_poin": {"latar": "gelap"}, "chip": {"gaya": "putih"}}},
+    "dokumenter": {  # putih rapat bertumpuk, kuning hanya di kata puncak, masuk/keluar lembut dari buram
+        "gaya": {"aksen": "#F6C945", "font_kunci": "dm-sans", "font_ui": "dm-sans", "font_besar": "dm-sans",
+                 "latar_sisipan": "blur"},
+        "caption": {"gaya": "susun", "khusus": {"isi": "aksen", "skala": 3.1}, "posisi": "bergantian"},
+        "efek": {"teks_besar": {"animasi": "blur"}, "teks_belakang": {"animasi": "blur"},
+                 "sisipan": {"latar": "blur", "gaya_teks": "polos", "animasi": "blur"},
+                 "daftar_poin": {"latar": "blur", "gaya_judul": "polos"}}},
+    "bara": {  # huruf kecil bertumpuk, kata kunci menyala oranye, muncul per huruf
+        "gaya": {"aksen": "#FF6B1A", "font_kunci": "plus-jakarta-sans", "font_besar": "plus-jakarta-sans",
+                 "latar_sisipan": "gelap"},
+        "caption": {"gaya": "susun", "huruf": "kecil", "warna_kunci": "aksen", "gaya_kunci": "pijar",
+                    "animasi_kunci": "huruf", "titik": True, "cahaya": 0.42,
+                    "variasi": [{}, {"miring": 0.2}, {"font": "dancing-script", "jarak": 0.0, "skala": 3.4}]},
+        "efek": {"teks_besar": {"gaya_teks": "pijar", "warna": "aksen", "animasi": "huruf"},
+                 "teks_belakang": {"gaya_teks": "pijar", "warna": "aksen", "animasi": "huruf"},
+                 "sisipan": {"latar": "gelap", "gaya_teks": "pijar", "animasi": "huruf"},
+                 "layar_kata": {"latar": ["#0B0908"], "warna_teks": ["aksen", "#FFFFFF"], "gaya_teks": "pijar"},
+                 "daftar_poin": {"latar": "gelap", "gaya_judul": "pijar"}}},
+    "puitis": {  # sans rapat besar + tulisan sambung merah, teks metalik, media dalam bingkai bulat
+        "gaya": {"aksen": "#F0303A", "font_kunci": "dancing-script", "font_ui": "dm-sans", "font_besar": "dm-sans",
+                 "latar_sisipan": "gelap"},
+        "caption": {"gaya": "susun", "warna_kunci": "aksen", "jarak": 0.0, "skala_kunci": 4.0, "skala_kecil": 1.45,
+                    "jarak_kecil": -0.05, "rapat": 0.12, "animasi_kunci": "huruf", "posisi": "atas", "bayang": 0.75,
+                    "variasi": [{}, {"font": "dm-sans", "isi": ["#FFFFFF", "#B9BEC8", "#FFFFFF"], "gaya": "kilau",
+                                     "jarak": -0.05, "skala": 2.8}]},
+        "efek": {"teks_besar": {"gaya_teks": "kilau", "warna": ["#FFFFFF", "#AEB4C0", "#FFFFFF"], "animasi": "blur"},
+                 "sisipan": {"latar": "gelap", "gaya_teks": "polos", "animasi": "huruf", "skala": 1.5},
+                 "layar_kata": {"latar": ["#0B0B0D"], "warna_teks": ["aksen", "#FFFFFF"], "ukuran": 230},
+                 "daftar_poin": {"latar": "gelap", "gaya_judul": "polos", "ukuran_judul": 120}}},
+    "halo": {  # kata tipis miring + kata tebal miring bergradasi, benda mengitari kepala, angka naik
+        "gaya": {"aksen": "#FF5A4F", "aksen2": "#9BE8F5", "font_kunci": "montserrat", "font_besar": "montserrat",
+                 "latar_sisipan": "gelap"},
+        "caption": {"gaya": "susun", "warna_kunci": "aksen", "gaya_kunci": "gradasi", "skala_kunci": 2.6,
+                    "skala_kecil": 1.35, "tebal_kecil": False, "miring_kecil": 0.18, "variasi": [{"miring": 0.18}],
+                    "maks_kata": 4, "maks_huruf": 24},
+        "efek": {"teks_besar": {"gaya_teks": "gradasi", "warna": "aksen", "animasi": "blur"},
+                 "teks_belakang": {"animasi": "blur"},
+                 "sisipan": {"latar": "gelap", "gaya_teks": "gradasi", "animasi": "blur"},
+                 "daftar_poin": {"latar": "gelap", "gaya_judul": "gradasi"}}},
+    "emas": {  # kata mengalir naik lembut, kata kunci serif miring bergradasi emas, suasana gelap hangat
+        "gaya": {"aksen": "#F9C354", "font_kunci": "playfair-miring", "font_besar": "playfair-display",
+                 "font_ui": "plus-jakarta-sans", "latar_sisipan": "gelap"},
+        "caption": {"gaya": "susun", "tata": "alir", "warna_kunci": "aksen",
+                    "gaya_kunci": "gradasi", "skala_kunci": 2.0, "skala_kecil": 1.25, "tebal_kecil": True, "jarak": -0.01, "bayang": 0.7,
+                    "jarak_kecil": 0.0, "animasi_kecil": "apung", "animasi_kunci": "apung"},
+        "efek": {"teks_besar": {"gaya_teks": "gradasi", "warna": "aksen", "animasi": "apung"},
+                 "teks_belakang": {"gaya_teks": "gradasi", "warna": "aksen",
+                                   "animasi": "blur"},
+                 "angka_naik": {"gaya_teks": "gradasi", "warna": "aksen"},
+                 "sisipan": {"latar": "gelap", "gaya_teks": "gradasi", "animasi": "apung"},
+                 "daftar_poin": {"latar": "gelap", "gaya_judul": "gradasi"}}},
 }
 STOP = set("""yang dan di ke dari untuk dengan ini itu ada adalah akan pada juga tidak bukan saya aku kamu kita
 kami mereka dia ia sudah belum bisa kalau jika karena agar supaya atau tapi tetapi namun jadi lalu kemudian
@@ -106,18 +163,24 @@ DEF_WAKTU = {  # (masuk, keluar) detik
     "broll": (0.22, 0.18), "split": (0.4, 0.35), "bingkai": (0.38, 0.3), "grade": (0.18, 0.18),
     "sisipan": (0.06, 0.06), "layar_kata": (0.04, 0.04), "daftar_poin": (0.12, 0.15), "chip": (0.2, 0.18),
     "bandingkan": (0.3, 0.25), "kartu_penutup": (0.3, 0.2), "glitch": (0.04, 0.04),
+    "orbit": (0.3, 0.25), "angka_naik": (0.25, 0.25), "bingkai_media": (0.35, 0.22), "sketsa": (0.1, 0.25),
+    "jejak": (0.2, 0.2), "putar_ulang": (0.35, 0.25), "kilat": (0.04, 0.04), "suasana": (0.6, 0.6),
 }
 TANPA_CAPTION = {"teks_belakang", "teks_besar", "kata_tersebar", "sisipan", "layar_kata", "daftar_poin",
-                 "kartu_penutup"}
+                 "kartu_penutup", "angka_naik", "sketsa"}
 BLUR_DEFAULT = {"kartu", "judul_carousel", "kolase"}
 LAYOUT = {"split", "bingkai"}
-LAYAR_PENUH = ["broll", "bandingkan", "sisipan", "layar_kata", "daftar_poin", "kartu_penutup"]
+LAYAR_PENUH = ["broll", "bandingkan", "sisipan", "layar_kata", "daftar_poin", "kartu_penutup",
+               "bingkai_media", "sketsa"]
+LATAR_SAJA = {"grade", "suasana"}   # bukan grafis: tidak dihitung kepadatan dan tumpang tindih
 SFX_DEFAULT = {"teks_besar": ("impact", -9), "teks_belakang": ("pop", -10), "kartu": ("whoosh", -9),
                "kolase": ("whoosh", -9), "judul_carousel": ("whoosh", -9), "logo": ("pop", -7),
                "split": ("swoosh", -8), "bingkai": ("swoosh", -8), "broll": ("swoosh", -9),
                "sisipan": ("swoosh", -9), "bandingkan": ("whoosh", -9), "kartu_penutup": ("ding", -10),
-               "glitch": ("swoosh", -11)}
-SFX_ITEM = {"layar_kata": ("klik", -12), "daftar_poin": ("klik", -11), "chip": ("pop", -12)}
+               "glitch": ("swoosh", -11), "orbit": ("pop", -8), "angka_naik": ("whoosh", -10),
+               "bingkai_media": ("swoosh", -9), "sketsa": ("swoosh", -10), "putar_ulang": ("whoosh", -9),
+               "kilat": ("whoosh", -9)}
+SFX_ITEM = {"layar_kata": ("klik", -12), "daftar_poin": ("klik", -11), "chip": ("pop", -12), "jejak": ("pop", -10)}
 
 
 # ------------------------------------------------------------------------------------------ util
@@ -150,6 +213,8 @@ def e_back(x, s=1.7):
 
 
 def warna(c, alpha=None):
+    if isinstance(c, (list, tuple)) and c and isinstance(c[0], str):   # daftar warna gradasi: pakai yang pertama
+        c = c[0]
     if isinstance(c, (list, tuple)):
         r = tuple(int(v) for v in c) + ((255,) if len(c) == 3 else ())
     else:
@@ -342,11 +407,13 @@ def terang(c):
 
 def teks_gaya(teks, fnt, isi, gaya="polos", aksen=None):
     """Teks bergaya. gaya: polos | neon (bercahaya) | timbul (ekstrusi 3D) | pita (pita warna di belakang)
-    | garis (garis tepi hitam). Kembalikan (im, (ox, oy_baseline)) seperti teks_im."""
+    | garis (garis tepi hitam) | pijar | gradasi | gradasi_datar | kilau | lembut (lihat teks_kaya). Kembalikan (im, (ox, oy_baseline)) seperti teks_im."""
     if gaya in (None, "polos"):
         return teks_im(teks, fnt, isi, bayang=0.35)
     if gaya == "garis":
         return teks_im(teks, fnt, isi, bayang=0.5, garis=max(2, int(fnt.size * 0.07)))
+    if gaya in GAYA_KAYA:
+        return teks_kaya(teks, fnt, isi, gaya, aksen)[:2]
     key = ("gaya", teks, getattr(fnt, "path", id(fnt)), fnt.size, str(isi), gaya, str(aksen))
     if key in TEKS_CACHE:
         return TEKS_CACHE[key]
@@ -429,10 +496,176 @@ def gambar_kata(cv, w, fnt, x, baseline, t, tw, a_luar=1.0, isi="#FFFFFF", gaya=
         a = clamp((t - tw) / 0.2) * a_luar
     elif animasi == "naik":
         naik = (1 - e_out(p)) * fnt.size * 0.45
+    elif animasi == "apung":
+        naik = (1 - e_out(clamp((t - tw) / 0.3))) * fnt.size * 0.34
+        a = clamp((t - tw) / 0.22) * a_luar
+    elif animasi == "huruf":
+        q = clamp((t - tw + 0.03) / min(0.42, 0.14 + 0.035 * len(w)))
+        a = a_luar
+        if q < 1:
+            im = sapu_huruf(im, ox, lw, q, fnt.size)
     cxw, cyw = x + lw / 2, baseline - cap / 2 + naik
     dx = im.width / 2 - (ox + lw / 2)
     dy = im.height / 2 - (oy - cap / 2)
     tempel_tengah(cv, im, cxw + dx * sk, cyw + dy * sk, a, sk)
+
+
+# ---- teks kaya: gradasi, pijar, kilau, jarak huruf rapat, miring buatan
+GAYA_KAYA = {"pijar", "gradasi", "gradasi_datar", "kilau", "lembut"}
+
+
+def terangkan(c, k=0.5):
+    r = warna(c)
+    return tuple(int(lerp(v, 255, k)) for v in r[:3]) + (r[3],)
+
+
+def hampir_putih(c):
+    return not (isinstance(c, (list, tuple)) and c and isinstance(c[0], str)) and min(warna(c)[:3]) > 225
+
+
+def lebar_kaya(teks, fnt, jarak=0.0):
+    return fnt.getlength(teks) + jarak * fnt.size * max(0, len(teks) - 1)
+
+
+def isi_gradasi(w, h, isi, gaya, x0, x1, y0, y1):
+    """Bidang warna RGB (h, w, 3) untuk isi huruf."""
+    if isinstance(isi, (list, tuple)) and isi and isinstance(isi[0], str):
+        kol = [warna(c)[:3] for c in isi]
+    else:
+        kol = [terangkan(isi, 0.55)[:3], warna(isi)[:3], gelapkan(isi, 0.84)[:3]]
+    kol = np.array(kol, np.float32)
+    xx = (np.arange(w, dtype=np.float32)[None, :] - x0) / max(1.0, x1 - x0)
+    yy = (np.arange(h, dtype=np.float32)[:, None] - y0) / max(1.0, y1 - y0)
+    if gaya == "gradasi_datar":
+        u = np.broadcast_to(xx, (h, w))
+    elif gaya == "kilau":
+        u = 0.62 * xx + 0.38 * yy
+    else:
+        u = np.broadcast_to(yy, (h, w))
+    u = np.clip(u, 0, 1) * (len(kol) - 1)
+    i = np.minimum(u.astype(int), len(kol) - 2) if len(kol) > 1 else np.zeros_like(u, int)
+    f = (u - i)[..., None]
+    return kol[i] * (1 - f) + kol[np.minimum(i + 1, len(kol) - 1)] * f
+
+
+def teks_kaya(teks, fnt, isi, gaya="polos", aksen=None, miring=0.0, jarak=0.0, bayang=0.45):
+    """Teks dengan isi bergradasi/bercahaya, jarak huruf (fraksi ukuran), dan kemiringan buatan.
+    Kembalikan (im, (ox, oy_baseline), lebar, batas_kanan_tiap_huruf)."""
+    aksen = aksen or "#FFD84D"
+    if gaya in ("pijar", "gradasi", "gradasi_datar", "kilau") and hampir_putih(isi):
+        isi = aksen
+    key = ("kaya", teks, getattr(fnt, "path", id(fnt)), fnt.size, str(isi), gaya, str(aksen), miring, jarak, bayang)
+    if key in TEKS_CACHE:
+        return TEKS_CACHE[key]
+    s = fnt.size
+    asc, desc = fnt.getmetrics()
+    pad = int(s * {"pijar": 1.05, "lembut": 0.6}.get(gaya, 0.4)) + 4
+    n = len(teks)
+    pos, batas, x = [], [], 0.0
+    for i, ch in enumerate(teks):
+        pos.append(x)
+        x += (fnt.getlength(teks[i:i + 2]) - fnt.getlength(teks[i + 1])) if i + 1 < n else fnt.getlength(ch)
+        if i + 1 < n:
+            x += jarak * s
+        batas.append(x)
+    maju = x
+    m = Image.new("L", (int(math.ceil(maju)) + 2 * pad, asc + desc + 2 * pad), 0)
+    dm = ImageDraw.Draw(m)
+    if abs(jarak) < 1e-4:
+        dm.text((pad, pad), teks, font=fnt, fill=255)
+    else:                              # huruf demi huruf; lighten supaya huruf yang bersentuhan tidak saling hapus
+        for ch, px in zip(teks, pos):
+            lp = Image.new("L", m.size, 0)
+            ImageDraw.Draw(lp).text((pad + px, pad), ch, font=fnt, fill=255)
+            m = ImageChops.lighter(m, lp)
+    ox, oy = pad, pad + asc
+    if miring:
+        m = m.transform((int(m.width + miring * m.height), m.height), Image.AFFINE,
+                        (1, miring, -miring * oy, 0, 1, 0), Image.BICUBIC)
+    im = Image.new("RGBA", m.size, (0, 0, 0, 0))
+    if bayang > 0:
+        sh = m.filter(ImageFilter.GaussianBlur(s * 0.07)).point(lambda v: int(v * bayang))
+        lay = Image.new("RGBA", m.size, (0, 0, 0, 0))
+        lay.putalpha(ImageChops.offset(sh, 0, int(s * 0.035)))
+        im.alpha_composite(lay)
+    cap_top = oy - tinggi_kapital(fnt)[0]
+    if gaya == "pijar":
+        c = warna(isi if isinstance(isi, str) or not isinstance(isi[0], str) else isi[0])
+        for r, k in ((s * 0.42, 0.75), (s * 0.12, 1.0)):
+            g = m.filter(ImageFilter.GaussianBlur(r)).point(lambda v, k=k: min(255, int(v * k)) if v > 3 else 0)
+            lay = Image.new("RGBA", m.size, c[:3] + (0,))
+            lay.putalpha(g)
+            im.alpha_composite(lay)
+        xx = (np.arange(m.width, dtype=np.float32) - (ox + maju * 0.52)) / max(1.0, 0.24 * maju)
+        yy = (np.arange(m.height, dtype=np.float32) - (oy - (oy - cap_top) * 0.45)) / max(1.0, 0.75 * (oy - cap_top))
+        inti = np.exp(-(xx[None, :] ** 2) - (yy[:, None] ** 2))[..., None] * 0.85
+        rgb = np.array(c[:3], np.float32) * (1 - inti) + np.array(terangkan(c, 0.68)[:3], np.float32) * inti
+    elif gaya == "lembut":
+        g = m.filter(ImageFilter.GaussianBlur(s * 0.16)).point(lambda v: int(v * 0.5))
+        lay = Image.new("RGBA", m.size, warna(isi)[:3] + (0,))
+        lay.putalpha(g)
+        im.alpha_composite(lay)
+        rgb = np.broadcast_to(np.array(warna(isi)[:3], np.float32), (m.height, m.width, 3))
+    elif gaya in GAYA_KAYA:
+        rgb = isi_gradasi(m.width, m.height, isi, gaya, ox, ox + maju, cap_top, oy + desc * 0.25)
+    else:
+        rgb = np.broadcast_to(np.array(warna(isi)[:3], np.float32), (m.height, m.width, 3))
+    lay = Image.fromarray(np.dstack([rgb, np.asarray(m, np.float32)]).clip(0, 255).astype(np.uint8), "RGBA")
+    im.alpha_composite(lay)
+    r = (im, (ox, oy), maju, batas)
+    if len(TEKS_CACHE) > 4000:
+        TEKS_CACHE.clear()
+    TEKS_CACHE[key] = r
+    return r
+
+
+def sapu_huruf(im, ox, maju, q, s):
+    """Munculkan huruf dari kiri ke kanan: yang baru lewat masih buram, lalu menajam."""
+    lunak = 0.55 * s
+    depan = q * (maju + 2.2 * lunak)
+    x = np.arange(im.width, dtype=np.float32) - ox
+    tajam = np.clip((depan - lunak - x) / lunak, 0, 1)
+    ada = np.clip((depan - x) / lunak, 0, 1)
+    bl = im.filter(ImageFilter.GaussianBlur(max(1.0, s * 0.1)))
+    out = None
+    for src, k in ((bl, np.clip(ada - tajam, 0, 1)), (im, tajam)):
+        a = np.asarray(src.getchannel("A"), np.float32) * k[None, :]
+        lp = src.copy()
+        lp.putalpha(Image.fromarray(a.astype(np.uint8), "L"))
+        if out is None:
+            out = lp
+        else:
+            out.alpha_composite(lp)
+    return out
+
+
+def gambar_kata_kaya(cv, w, fnt, x, baseline, t, tw, st, a_luar=1.0):
+    """Gambar satu kata bergaya st = {isi, gaya, aksen, miring, jarak, animasi, bayang}; tepi kiri x, muncul di tw."""
+    if t < tw - 1e-6 or a_luar <= 0.004 or not w:
+        return
+    im, (ox, oy), maju, _ = teks_kaya(w, fnt, st.get("isi", "#FFFFFF"), st.get("gaya", "polos"), st.get("aksen"),
+                                      float(st.get("miring", 0)), float(st.get("jarak", 0)), float(st.get("bayang", 0.45)))
+    s, el, an = fnt.size, t - tw, st.get("animasi", "blur")
+    a, dy, sk = 1.0, 0.0, 1.0
+    if an == "huruf":
+        q = clamp((el + 0.03) / min(0.42, 0.14 + 0.035 * len(w)))
+        if q < 1:
+            im = sapu_huruf(im, ox, maju, q, s)
+    elif an == "blur":
+        p = e_out(clamp(el / 0.26))
+        a = clamp((el + 0.03) / 0.18)
+        if (1 - p) * s * 0.24 > 0.6:
+            im = im.filter(ImageFilter.GaussianBlur((1 - p) * s * 0.24))
+    elif an == "apung":
+        dy = (1 - e_out(clamp(el / 0.3))) * s * 0.34
+        a = clamp((el + 0.03) / 0.22)
+    elif an == "pop":
+        sk = lerp(1.25, 1.0, e_out(clamp(el / 0.16)))
+        a = clamp((el + 0.03) / 0.08)
+    if sk != 1.0:
+        tempel_tengah(cv, im, x - ox + im.width / 2, baseline - oy + im.height / 2, a * a_luar, sk)
+    else:
+        tempel(cv, im, x - ox, baseline - oy + dy, a * a_luar)
 
 
 def pilih_kunci(kata, tekan=(), maks_huruf=16):
@@ -661,7 +894,9 @@ class Efek:
         self.masuk, self.keluar = float(d.get("masuk", m)), float(d.get("keluar", k))
         self.blur = d.get("blur_latar", self.jenis in BLUR_DEFAULT)
         self.caption = d.get("caption", self.jenis not in TANPA_CAPTION)
-        self.lapis = d.get("lapis", "belakang" if self.jenis == "teks_belakang" else "depan")
+        belakang = self.jenis in ("teks_belakang", "orbit") or \
+            (self.jenis == "angka_naik" and d.get("visual", "gelombang") == "gelombang")
+        self.lapis = d.get("lapis", "belakang" if belakang else "depan")
         self.siap = False
 
     def aktif(self, t):
@@ -1587,6 +1822,20 @@ class Layout(Efek):
                               lerp(1.4, 1, ps), -4)
 
 
+# rona warna: matriks RGB (saturasi + arah warna) lalu kurva per kanal
+def _jenuh(k, r=1.0, g=1.0, b=1.0):
+    y = (0.299, 0.587, 0.114)
+    return tuple(v for i, sk in enumerate((r, g, b))
+                 for v in [((1 - k) * y[j] + (k if i == j else 0.0)) * sk for j in range(3)] + [0.0])
+
+
+RONA = {
+    "krem": (_jenuh(0.62), (lambda x: 0.075 + 0.93 * x, lambda x: 0.06 + 0.9 * x, lambda x: 0.05 + 0.8 * x)),
+    "emas": (_jenuh(0.72), (lambda x: 1.07 * x ** 1.08 + 0.015, lambda x: 0.97 * x ** 1.12, lambda x: 0.8 * x ** 1.18)),
+    "malam": (_jenuh(0.7), (lambda x: 0.8 * x ** 1.35, lambda x: 0.84 * x ** 1.3, lambda x: 0.03 + 0.9 * x ** 1.2)),
+}
+
+
 def normal_item(items):
     return [dict(it) if isinstance(it, dict) else {"teks": str(it)} for it in (items or [])]
 
@@ -1614,7 +1863,7 @@ class Sisipan(Efek):
                 b = {"teks": str(b), "peran": "kecil" if (i == 0 and len(baris) > 1) else "besar"}
             b = dict(b)
             peran = b.setdefault("peran", "besar")
-            px = float(b.get("ukuran", self.PERAN.get(peran, 104))) * U
+            px = float(b.get("ukuran", self.PERAN.get(peran, 104) * (float(d.get("skala", 1)) if peran != "kecil" else 1))) * U
             fn, tebal = {"kecil": (R.g["font_ui"], False), "angka": (d.get("font_angka", R.g["font_besar"]), True),
                          "skrip": (R.g["font_tangan"], True)}.get(peran, (d.get("font", R.g["font_kunci"]), True))
             f = font(fn, px, tebal)
@@ -1809,7 +2058,12 @@ class DaftarPoin(Efek):
         maks = R.W - self.x0 - 0.08 * R.W
         lh = self.f.size * 1.3
         gap = self.f.size * 0.7
-        rows = [bungkus(it["teks"], self.f, maks) for it in self.items]
+        self.tengah = d.get("tata") == "tengah"      # tiap butir di tengah layar, bernomor
+        if self.tengah:
+            maks = 0.84 * R.W
+        nomor = self.tengah and d.get("nomor", True)
+        rows = [bungkus(f"{k + 1}. {it['teks']}" if nomor else it["teks"], self.f, maks)
+                for k, it in enumerate(self.items)]
         jh = tinggi_kapital(self.fj)[0] * 1.9 if d.get("judul") else 0
         total = jh + sum(len(r) * lh for r in rows) + gap * max(0, len(rows) - 1)
         y = max(0.1 * R.H, float(d.get("y", 0.45)) * R.H - total / 2)
@@ -1835,7 +2089,8 @@ class DaftarPoin(Efek):
             tempel(cv, R.latar_im(self.latar, self.wl, cv), 0, 0, clamp(pin * 2) * a)
         isi = "#1C1C1C" if self.terang else "#FFFFFF"
         if self.d.get("judul"):
-            gambar_kata(cv, self.d["judul"], self.fj, self.x0 - 0.035 * R.W, self.jy, t, self.mulai, a,
+            jx = R.W / 2 - self.fj.getlength(self.d["judul"]) / 2 if self.tengah else self.x0 - 0.035 * R.W
+            gambar_kata(cv, self.d["judul"], self.fj, jx, self.jy, t, self.mulai, a,
                         R.g["aksen"], self.d.get("gaya_judul", "timbul"), "blur", aksen=R.g["aksen"])
         asc = self.f.getmetrics()[0]
         for k, (lines, y) in enumerate(self.pos):
@@ -1843,9 +2098,11 @@ class DaftarPoin(Efek):
             if t < tk:
                 continue
             p = e_out(clamp((t - tk) / 0.3))
-            tempel_tengah(cv, self.titik, self.x0 - 0.035 * R.W, y + asc * 0.62, a * p, 0.3 + 0.7 * p)
+            if not self.tengah:
+                tempel_tengah(cv, self.titik, self.x0 - 0.035 * R.W, y + asc * 0.62, a * p, 0.3 + 0.7 * p)
             for j, ln in enumerate(lines):
-                gambar_kata(cv, ln, self.f, self.x0, y + j * self.lh + asc, t, tk + 0.04 * j, a, isi, "polos", "blur")
+                x = R.W / 2 - self.f.getlength(ln) / 2 if self.tengah else self.x0
+                gambar_kata(cv, ln, self.f, x, y + j * self.lh + asc, t, tk + 0.04 * j, a, isi, "polos", "blur")
 
 
 class Chip(Efek):
@@ -2064,11 +2321,691 @@ class Glitch(Efek):
             float(self.d.get("kuat", 1.0))
 
 
+class Orbit(Efek):
+    """Benda mengitari kepala (di belakang orang bila masker ada): tanda tanya, ikon, bendera, atau foto.
+    bentuk 'busur' = kipas setengah lingkaran di atas kepala; 'putar' = cincin penuh yang berputar pelan."""
+
+    def siapkan(self, t):
+        R, d, U = self.R, self.d, self.R.U
+        items = normal_item(d.get("item") or [d.get("teks", "?")])
+        if len(items) == 1 and int(d.get("jumlah", 5)) > 1:
+            items = [dict(items[0]) for _ in range(int(d.get("jumlah", 5)))]
+        self.bentuk = d.get("bentuk", "busur")
+        s = R.kepala_layar(min(self.selesai - 0.05, self.mulai + 0.3))
+        self.ada_masker = self.lapis == "belakang" and R.masker_ada(self.mulai, self.selesai)
+        w = s["wajah"]
+        self.cx, self.cy = (w[0] + w[2]) / 2, (w[1] + w[3]) / 2
+        th = s["dagu"] - s["atas"]
+        self.rx = min(max(0.95 * th, 0.24 * min(R.W, R.H)) * float(d.get("jari", 1.0)), 0.43 * R.W)
+        self.ry = min(self.rx * 1.05, self.cy - 0.07 * R.H)
+        if self.ry < 0.62 * th:
+            R.peringatan(f"orbit {self.mulai:.2f}: ruang di atas kepala sempit; benda akan banyak tertutup kepala. "
+                         "Pakai chip atau logo.")
+            self.ry = max(self.ry, 0.62 * th)
+        n = len(items)
+        if self.bentuk == "putar":
+            self.sudut = [2 * math.pi * k / n - math.pi / 2 for k in range(n)]
+        else:
+            a0, a1 = math.radians(192), math.radians(348)
+            self.sudut = [a0 + (a1 - a0) * (k + 0.5) / n for k in range(n)]
+        dasar = float(d.get("ukuran", 0.115 if self.bentuk == "busur" else 0.075)) * min(R.W, R.H)
+        self.benda = []
+        for k, it in enumerate(items):
+            tengah = 1 - abs((k + 0.5) / n - 0.5) * 2 if self.bentuk == "busur" else 0.6
+            px = dasar * (0.62 + 0.62 * tengah) if self.bentuk == "busur" else dasar
+            if it.get("gambar"):
+                g = muat_gambar(it["gambar"])
+                if g is None:
+                    R.peringatan(f"orbit {self.mulai:.2f}: gambar tidak ditemukan: {it['gambar']}")
+                    g = Image.new("RGBA", (64, 64), (90, 90, 90, 255))
+                k_ = 1.9 if d.get("foto", False) else 1.0
+                if d.get("foto", False):
+                    muat = max(1.35 * (s["atas"] - 0.02 * R.H), 0.09 * R.H)      # tinggi kartu mengikuti ruang di atas kepala
+                    k_ = min(k_, muat / (px * 1.25))
+                    im = bulatkan(cover(g, px * k_, px * k_ * 1.25), 14 * U)
+                else:
+                    g = g.copy()
+                    g.thumbnail((int(px * 1.15), int(px * 1.15)), Image.LANCZOS)
+                    im = g
+            elif it.get("ikon"):
+                im = ikon_kotak(R, it, int(px), k)
+            else:
+                f = font(d.get("font", R.g["font_kunci"]), px * 1.25)
+                im, _, _, _ = teks_kaya(str(it.get("teks", "?")), f, it.get("warna", d.get("warna", R.g.get("aksen2") or R.g["aksen"])),
+                                        d.get("gaya_teks", "gradasi"), R.g["aksen"], miring=0.0, bayang=0.5)
+            self.benda.append(im)
+        if any(it.get("kata") or it.get("t") is not None for it in items):
+            self.item_t = R.waktu_item(items, self.mulai, self.selesai)
+        else:
+            self.item_t = [self.mulai + 0.045 * k for k in range(n)]
+        self.siap = True
+
+    def area(self):
+        return None
+
+    def gambar_lapis(self, cv, t, lapis):
+        if not self.siap:
+            self.siapkan(t)
+        if lapis != ("belakang" if self.ada_masker else "depan"):
+            return
+        R = self.R
+        pout = self.fase(t)[1]
+        a = 1 - e_in(pout)
+        s = R.kepala_layar(t)
+        cx = lerp(self.cx, (s["wajah"][0] + s["wajah"][2]) / 2, 0.8)
+        cy = self.cy
+        el = t - self.mulai
+        if self.bentuk == "putar" and self.d.get("cincin", True):
+            p = e_out(clamp(el / 0.4))
+            ring = Image.new("RGBA", (R.W, R.H), (0, 0, 0, 0))
+            rx, ry = self.rx * 0.88 * p, self.ry * 0.88 * p
+            ImageDraw.Draw(ring).ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline=(255, 255, 255, 110),
+                                         width=max(1, int(3 * R.U)))
+            tempel(cv, ring, 0, 0, a)
+        putar = math.radians(float(self.d.get("laju", 16))) * el if self.bentuk == "putar" else 0.05 * math.sin(el * 1.3)
+        for k, (im, ang) in enumerate(zip(self.benda, self.sudut)):
+            p = clamp((t - self.item_t[k]) / 0.38)
+            if p <= 0:
+                continue
+            q = e_out(p)
+            jr = lerp(1.55, 1.0, q) * lerp(1.0, 0.8, e_in(pout))
+            an = ang + putar
+            x, y = cx + self.rx * jr * math.cos(an), cy + self.ry * jr * math.sin(an)
+            if self.bentuk == "busur":
+                y += math.sin(el * 2.1 + k * 1.1) * 0.004 * R.H
+            if self.bentuk == "busur":
+                y = max(y, lerp(-im.height, 0.015 * R.H + im.height / 2, q))      # jangan terpotong tepi atas
+            miring = (180 - math.degrees(an + math.pi / 2)) % 360 - 180      # 0 = tegak di puncak
+            miring *= 1.0 if self.bentuk == "putar" else 0.45
+            src = im if q > 0.96 else im.filter(ImageFilter.GaussianBlur((1 - q) * 16 * R.U))
+            tempel_tengah(cv, src, x, y, clamp(p * 2.2) * a, 1.0, miring)
+
+
+def angka_id(v, desimal=0, pemisah="."):
+    """12500.5 -> '12.500,5' (gaya Indonesia); pemisah ',' untuk gaya Inggris."""
+    s = f"{v:,.{int(desimal)}f}"
+    if pemisah == ".":
+        s = s.replace(",", "#").replace(".", ",").replace("#", ".")
+    return s
+
+
+class AngkaNaik(Efek):
+    """Angka menghitung naik sampai nilai yang diucapkan. visual: gelombang (di belakang pembicara) | grafik
+    (layar penuh, garis tergambar) | polos (hanya angka)."""
+
+    def siapkan(self, t):
+        R, d = self.R, self.d
+        self.visual = d.get("visual", "gelombang")
+        self.ke, self.dari = float(d["ke"]), float(d.get("dari", 0))
+        durasi = self.selesai - self.mulai
+        tiba = d.get("tiba")
+        if tiba is None:
+            coba = [d["kata"]] if d.get("kata") else [angka_id(self.ke, d.get("desimal", 0)).split(",")[0], self.format(self.ke)]
+            hit = next((h for h in (R.cari_kata(k, self.mulai, self.selesai) for k in coba) if h is not None), None)
+            tiba = hit + 0.3 if hit is not None else self.mulai + min(1.4, 0.55 * durasi)
+        self.tiba = clamp(float(tiba), self.mulai + 0.5, self.selesai - self.keluar - 0.15)
+        s = R.kepala_layar(min(self.selesai - 0.05, self.mulai + 0.3))
+        self.ada_masker = self.lapis == "belakang" and self.visual != "grafik" and R.masker_ada(self.mulai, self.selesai)
+        akhir = self.format(self.ke)
+        px = float(d.get("ukuran", 200)) * R.U
+        self.miring = float(d.get("miring", 0.16 if self.visual == "gelombang" else 0.0))
+        fn = d.get("font", R.g["font_kunci"])
+        self.f = font(fn, px)
+        while self.f.getlength(akhir) > 0.8 * R.W and px > 30:
+            px *= 0.93
+            self.f = font(fn, px)
+        cap = tinggi_kapital(self.f)[0]
+        if self.visual == "grafik":
+            self.base = 0.24 * R.H + cap
+        elif d.get("posisi") in (None, "atas_kepala") and s["atas"] - 0.05 * R.H > 0.75 * cap:
+            self.base = min(s["atas"] + (0.12 if self.ada_masker else -0.15) * cap, s["atas"] + 0.12 * cap)
+            self.base = max(self.base, 0.06 * R.H + cap)
+        else:
+            fh = s["wajah"][3] - s["wajah"][1]
+            self.base = min(s["dagu"] + 0.45 * fh + cap, 0.78 * R.H)
+            self.di_dada = True
+        self.cap = cap
+        self.wg = d.get("warna_gelombang", R.g.get("aksen2") or R.g["aksen"])
+        self.data = [float(x) for x in d.get("data", [])]
+        self.siap = True
+
+    def format(self, v):
+        d = self.d
+        return f"{d.get('awalan', '')}{angka_id(v, d.get('desimal', 0), d.get('pemisah', '.'))}{d.get('akhiran', '')}"
+
+    def maju(self, t):
+        return e_out(clamp((t - self.mulai - 0.1) / max(0.3, self.tiba - self.mulai - 0.1)))
+
+    def area(self):
+        if self.visual == "grafik" or not getattr(self, "di_dada", False):
+            return None
+        return (0.1 * self.R.W, self.base - self.cap * 1.1, 0.9 * self.R.W, self.base + self.cap * 0.25)
+
+    def gambar_lapis(self, cv, t, lapis):
+        if not self.siap:
+            self.siapkan(t)
+        pin, pout = self.fase(t)
+        a = clamp(pin * 1.4) * (1 - e_in(pout))
+        q = self.maju(t)
+        depan = "belakang" if self.ada_masker else "depan"
+        if self.visual == "grafik":
+            if lapis == "depan":
+                self.grafik(cv, t, q, a)
+                self.angka(cv, t, q, a)
+            return
+        if self.visual == "gelombang" and lapis == depan and self.ada_masker:
+            self.gelombang(cv, t, q, a)
+        if lapis == ("depan" if getattr(self, "di_dada", False) else depan):
+            self.angka(cv, t, q, a)
+
+    def angka(self, cv, t, q, a):
+        R = self.R
+        teks = self.format(lerp(self.dari, self.ke, q) if t < self.tiba else self.ke)
+        st = {"isi": self.d.get("warna", "#FFFFFF"), "gaya": self.d.get("gaya_teks", "lembut"), "aksen": R.g["aksen"],
+              "miring": self.miring, "jarak": -0.03, "animasi": "blur"}
+        maju = lebar_kaya(teks, self.f, st["jarak"])
+        gambar_kata_kaya(cv, teks, self.f, R.W / 2 - maju / 2, self.base, t, self.mulai + 0.05, st, a)
+        if self.d.get("label") and t >= self.tiba - 0.1:
+            f = font(R.g["font_ui"], 44 * R.U)
+            gambar_kata(cv, self.d["label"], f, R.W / 2 - f.getlength(self.d["label"]) / 2,
+                        self.base + self.cap * 0.32 + f.size, t, self.tiba - 0.1, a, "#FFFFFF", "polos", "naik")
+
+    def gelombang(self, cv, t, q, a):
+        R = self.R
+        W, H, k = R.W, R.H, 4
+        w, h = W // k, H // k
+        el = t - self.mulai
+        xs = np.arange(w) / w
+        naik = lerp(1.05, 0.47, q)
+        ys = (naik + 0.1 * (0.5 - xs) * q + 0.022 * np.sin(xs * 7 - el * 2.4) + 0.012 * np.sin(xs * 13 + el * 1.7)) * h
+        yy = np.arange(h)[:, None]
+        dalam = np.clip(yy - ys[None, :], 0, None)
+        c = np.array(warna(self.wg)[:3], np.float32)
+        isi = (yy >= ys[None, :]) * np.clip(0.5 - dalam / (0.42 * h) * 0.5, 0.0, 1)
+        garis = np.exp(-((yy - ys[None, :]) / 1.3) ** 2)
+        kabut = np.exp(-np.abs(yy - ys[None, :]) / 9.0) * 0.45
+        al = np.clip(isi + garis + kabut * (yy < ys[None, :]), 0, 1)
+        rgb = c[None, None, :] * (1 - garis[..., None] * 0.6) + 255 * garis[..., None] * 0.6
+        arr = np.dstack([rgb, al * 255]).clip(0, 255).astype(np.uint8)
+        tempel(cv, Image.fromarray(arr, "RGBA").resize((W, H), Image.BICUBIC), 0, 0, a)
+
+    def grafik(self, cv, t, q, a):
+        R, U = self.R, self.R.U
+        W, H = R.W, R.H
+        tempel(cv, R.latar_im(self.d.get("latar", "grid_gelap")), 0, 0, a)
+        x0, x1, y0, y1 = 0.16 * W, 0.86 * W, 0.7 * H, 0.45 * H
+        el = t - self.mulai
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(lay)
+        p1, p2 = e_io(clamp(el / 0.35)), e_io(clamp((el - 0.12) / 0.4))
+        tb = max(2, int(3 * U))
+        dr.line([(x0, y0), (x0, lerp(y0, y1 - 0.05 * H, p1))], fill=(255, 255, 255, 190), width=tb)
+        dr.line([(x0, y0), (lerp(x0, x1, p2), y0)], fill=(255, 255, 255, 190), width=tb)
+        if self.data and len(self.data) >= 2:      # titik data asli dari user
+            lo, hi = min(0.0, min(self.data)), max(self.data)
+            pts = [(k / (len(self.data) - 1), (v - lo) / max(1e-9, hi - lo)) for k, v in enumerate(self.data)]
+        else:                                     # tanpa data: kurva mulus dari awal ke akhir, tanpa titik karangan
+            pts = [(k / 40, e_io(k / 40) * 0.96 + 0.02) for k in range(41)]
+        batas = q * 1.0
+        garis = []
+        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+            if xa > batas:
+                break
+            if not garis:
+                garis.append((xa, ya))
+            if xb <= batas:
+                garis.append((xb, yb))
+            else:
+                f = (batas - xa) / max(1e-9, xb - xa)
+                garis.append((batas, lerp(ya, yb, f)))
+        pl = [(lerp(x0, x1, x), lerp(y0, y1, y)) for x, y in garis]
+        if len(pl) >= 2:
+            c = warna(R.g["aksen"])
+            glow = Image.new("RGBA", (W // 4, H // 4), c[:3] + (0,))
+            ImageDraw.Draw(glow).line([(x / 4, y / 4) for x, y in pl], fill=c[:3] + (200,), width=max(2, int(4 * U)))
+            glow = glow.filter(ImageFilter.GaussianBlur(4)).resize((W, H), Image.BICUBIC)
+            lay.alpha_composite(glow)
+            dr.line(pl, fill=c, width=max(3, int(6 * U)), joint="curve")
+            r = 11 * U
+            dr.ellipse([pl[-1][0] - r, pl[-1][1] - r, pl[-1][0] + r, pl[-1][1] + r], fill=(255, 255, 255, 255))
+        tempel(cv, lay, 0, 0, a)
+
+
+class BingkaiMedia(Efek):
+    """Media (gambar/video/pembicara) dalam kartu bersudut bulat di layar hitam; caption menimpa tepi kartu."""
+
+    def siapkan(self, t):
+        R, d = self.R, self.d
+        self.w = int(float(d.get("lebar", 0.66 if R.portrait else 0.5)) * R.W)
+        self.h = int(float(d.get("tinggi", 0.58 if R.portrait else 0.7)) * R.H)
+        self.cx, self.cy = R.W / 2, float(d.get("y", 0.5)) * R.H
+        self.img = muat_gambar(d.get("gambar"))
+        self.vid = VideoAset(d["video"], self.w, self.h, R.fps) if d.get("video") and os.path.exists(d["video"]) else None
+        if (d.get("gambar") and self.img is None) or (d.get("video") and self.vid is None):
+            R.peringatan(f"bingkai_media {self.mulai:.2f}: berkas tidak ditemukan; dipakai pembicara")
+        self.siap = True
+
+    def area(self):
+        return None
+
+    def gambar(self, cv, t):
+        if not self.siap:
+            self.siapkan(t)
+        R, d = self.R, self.d
+        pin, pout = self.fase(t)
+        a = clamp(pin * 2) * (1 - e_in(pout))
+        z = 1 + 0.07 * clamp((t - self.mulai) / max(0.3, self.selesai - self.mulai))
+        if self.vid is not None:
+            im = self.vid.get(t - self.mulai)
+        elif self.img is not None:
+            im = self.img
+        else:
+            x0, y0, w, h = R.kotak_cover(t, self.w, self.h, 0.2, 1.0)
+            im = R.frame_src.crop((int(x0), int(y0), int(x0 + w), int(y0 + h)))
+        im = cover(im, self.w * z, self.h * z)
+        dx, dy = (im.width - self.w) // 2, (im.height - self.h) // 2
+        im = im.crop((dx, dy, dx + self.w, dy + self.h))
+        gaya = d.get("tekstur")
+        if gaya:
+            im = R.grade_im(im, gaya, float(d.get("intensitas", 1.0)))
+        else:
+            im = R.rona(im)
+        im = bulatkan(im, 0.035 * max(self.w, self.h))
+        tempel(cv, Image.new("RGBA", (R.W, R.H), warna(d.get("latar", "#000000"))[:3] + (255,)), 0, 0, a)
+        tempel_tengah(cv, im, self.cx, self.cy, a, lerp(1.18, 1.0, e_out(pin)) * lerp(1.0, 0.94, e_in(pout)))
+
+
+def kontur_siluet(m):
+    """Garis tepi orang dari masker boolean (y, x). Mulai dari sisi kiri bawah, tanpa bagian yang menempel tepi layar."""
+    h, w = m.shape
+    kolom = np.where(m.any(0))[0]
+    if len(kolom) < 4:
+        return []
+    berat = m.sum(0).astype(np.float64)
+    cx = int(round((berat * np.arange(w)).sum() / berat.sum()))
+    kand = [c for c in range(max(0, cx - 3), min(w, cx + 4)) if m[:, c].any()] or [int(kolom[len(kolom) // 2])]
+    sx = min(kand, key=lambda c: int(np.argmax(m[:, c])))
+    sy = int(np.argmax(m[:, sx]))
+    nb = [(0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1)]
+    x, y, arah, out = sx, sy, 2, []
+    for _ in range(6 * (w + h)):
+        out.append((x, y))
+        for k in range(8):
+            i = (arah + 6 + k) % 8
+            nx, ny = x + nb[i][0], y + nb[i][1]
+            if 0 <= nx < w and 0 <= ny < h and m[ny, nx]:
+                x, y, arah = nx, ny, i
+                break
+        else:
+            break
+        if (x, y) == (sx, sy) and len(out) > 8:
+            break
+    mx, my = max(1, int(0.012 * w)), max(1, int(0.03 * h))
+    tepi = [px < mx or px >= w - mx or py >= h - my for px, py in out]
+    if any(tepi):          # putar supaya mulai tepat setelah bagian yang menempel tepi layar terpanjang
+        n, terbaik, i = len(out), (0, 0), 0
+        while i < n:
+            if tepi[i]:
+                j = i
+                while j < i + n and tepi[j % n]:
+                    j += 1
+                terbaik = max(terbaik, (j - i, j % n))
+                i = j
+            else:
+                i += 1
+        out = out[terbaik[1]:] + out[:terbaik[1]]
+        tepi = tepi[terbaik[1]:] + tepi[:terbaik[1]]
+        potong, cur = [], []            # ambil bagian utuh terpanjang supaya garis tidak meloncat
+        for p, b in list(zip(out, tepi)) + [(None, True)]:
+            if b:
+                potong.append(cur)
+                cur = []
+            else:
+                cur.append(p)
+        out = max(potong, key=len)
+    if len(out) < 12:
+        return []
+    p = np.array(out, np.float32)
+    k = 7
+    q = np.pad(p, ((k // 2, k // 2), (0, 0)), mode="edge")
+    p = np.stack([np.convolve(q[:, i], np.ones(k) / k, mode="valid") for i in (0, 1)], 1)
+    return [tuple(v) for v in p[::3]]
+
+
+class Sketsa(Efek):
+    """Garis yang tergambar sendiri untuk menjelaskan gambar: siluet orang, kotak, lingkaran, garis bantu, titik.
+    latar 'hitam': garis dulu di layar hitam, lalu gambarnya terbuka di waktu 'buka'."""
+
+    def siapkan(self, t):
+        R, d = self.R, self.d
+        self.bentuk = [dict(b) for b in (d.get("bentuk") or [{"jenis": "siluet"}])]
+        it = [{"t": b.get("t"), "kata": b.get("kata") or b.get("label") or "\u0000"} for b in self.bentuk]
+        punya = any(b.get("t") is not None or b.get("kata") or b.get("label") for b in self.bentuk)
+        self.item_t = R.waktu_item(it, self.mulai, self.selesai) if punya else \
+            [self.mulai + 0.1 + 0.18 * k for k in range(len(it))]
+        self.latar = d.get("latar", "hitam")
+        self.buka = float(d.get("buka", self.mulai + min(1.1, 0.45 * (self.selesai - self.mulai))))
+        self.img = muat_gambar(d.get("gambar"))
+        if any(b["jenis"] == "siluet" for b in self.bentuk) and not R.masker_ada(self.mulai, self.selesai):
+            R.peringatan(f"sketsa {self.mulai:.2f}: siluet butuh masker (subjek.py masker --rencana ...)")
+        self.siap = True
+
+    def area(self):
+        return None
+
+    def titik(self, b, t, fi):
+        """Daftar polyline (koordinat layar) + posisi label default."""
+        R = self.R
+        W, H = R.W, R.H
+        j = b["jenis"]
+        if j == "siluet":
+            m = R.masker(fi)
+            if m is None:
+                return [], None
+            k = max(1, m.width // 270)
+            kc = np.asarray(m.resize((m.width // k, m.height // k), Image.BILINEAR)) > 128
+            pts = kontur_siluet(kc)
+            sx, sy = W / kc.shape[1], H / kc.shape[0]
+            pl = [R.ke_layar(t, (x + 0.5) * sx, (y + 0.5) * sy) for x, y in pts]
+            s = R.kepala_layar(t)
+            return ([pl] if pl else []), (W / 2, max(0.09 * H, s["atas"] - 0.045 * H))
+        if j == "kotak":
+            x0, y0, x1, y1 = [v * (W if i % 2 == 0 else H) for i, v in enumerate(b["area"])]
+            return [[(x0, y1), (x0, y0), (x1, y0), (x1, y1), (x0, y1)]], ((x0 + x1) / 2, (y0 + y1) / 2)
+        if j == "lingkaran":
+            cx, cy, r = b["pusat"][0] * W, b["pusat"][1] * H, float(b.get("jari", 0.12)) * min(W, H)
+            pl = [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in np.linspace(-math.pi / 2, 1.5 * math.pi, 73)]
+            return [pl], (cx, cy - r - 0.03 * H)
+        if j == "titik":
+            cx, cy, r = b["pusat"][0] * W, b["pusat"][1] * H, float(b.get("jari", 0.014)) * min(W, H)
+            pl = [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 25)]
+            return [pl], (cx, cy - 0.04 * H)
+        pl = [(x * W, y * H) for x, y in b["titik"]]
+        if b.get("tutup"):
+            pl.append(pl[0])
+        return [pl], (sum(p[0] for p in pl) / len(pl), min(p[1] for p in pl) - 0.035 * H)
+
+    def gambar(self, cv, t):
+        if not self.siap:
+            self.siapkan(t)
+        R, d = self.R, self.d
+        W, H, U = R.W, R.H, R.U
+        a = 1 - e_in(self.fase(t)[1])
+        if self.img is not None:
+            tempel(cv, R.rona(cover(self.img, W, H)).convert("RGBA"), 0, 0, a)
+        if self.latar == "hitam":
+            g = 1 - e_io(clamp((t - self.buka) / 0.45))
+            tempel(cv, Image.new("RGBA", (W, H), (0, 0, 0, 255)), 0, 0, g * a)
+        fi = min(R.info["frames"] - 1, int(round(t * R.fps)))
+        f = font(d.get("font", R.g["font_kunci"]), float(d.get("ukuran", 62)) * U)
+        for b, tb in zip(self.bentuk, self.item_t):
+            if t < tb:
+                continue
+            garis, pos = self.titik(b, t, fi)
+            lama = float(b.get("lama", 0.75 if b["jenis"] == "siluet" else 0.45))
+            p = e_io(clamp((t - tb) / lama))
+            c = warna(b.get("warna", d.get("warna", "#FFFFFF")))
+            if garis:
+                kv = Image.new("L", (W, H), 0)
+                dr = ImageDraw.Draw(kv)
+                for pl in garis:
+                    seg = [math.dist(u, v) for u, v in zip(pl, pl[1:])]
+                    sisa = p * sum(seg)
+                    jalur = [pl[0]]
+                    for (u, v), L in zip(zip(pl, pl[1:]), seg):
+                        if sisa <= 0:
+                            break
+                        q = clamp(sisa / max(L, 1e-6))
+                        jalur.append((lerp(u[0], v[0], q), lerp(u[1], v[1], q)))
+                        sisa -= L
+                    if len(jalur) >= 2:
+                        dr.line(jalur, fill=255, width=max(3, int(float(b.get("tebal", 7)) * U)), joint="curve")
+                kv = kv.filter(ImageFilter.GaussianBlur(0.7))
+                lay = Image.new("RGBA", (W, H), c[:3] + (0,))
+                lay.putalpha(kv)
+                bay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                bay.putalpha(blur_cepat(kv, 8 * U).point(lambda v: int(v * 0.6)))
+                tempel(cv, bay, 0, 0, a)
+                tempel(cv, lay, 0, 0, a)
+            if b.get("label") and pos:
+                x, y = pos
+                if b.get("label_di"):
+                    x, y = b["label_di"][0] * W, b["label_di"][1] * H
+                teks = str(b["label"])
+                lw = f.getlength(teks)
+                x = clamp(x - lw / 2, 0.04 * W, max(0.04 * W, 0.96 * W - lw))
+                gambar_kata(cv, teks, f, x, y + tinggi_kapital(f)[0] / 2, t, tb, a,
+                            b.get("warna_label", d.get("warna_label", "#FFFFFF")), "polos", "blur")
+
+
+class Jejak(Efek):
+    """Deretan lingkaran bernomor dihubungkan garis putus-putus: teaser '3 hal' (isi '?') atau tahapan singkat."""
+
+    def siapkan(self, t):
+        R, d, U = self.R, self.d, self.R.U
+        items = normal_item(d.get("item") or [{"isi": "?"}] * int(d.get("jumlah", 3)))
+        self.items = items
+        n = len(items)
+        if any(it.get("teks") or it.get("kata") or it.get("t") is not None for it in items):
+            self.item_t = R.waktu_item(items, self.mulai, self.selesai)
+        else:
+            self.item_t = [self.mulai + 0.16 * k for k in range(n)]
+        self.r = min(0.082 * min(R.W, R.H), 0.3 * R.W / max(2, n))
+        self.jx = min(0.29 * R.W, (0.86 * R.W - 2 * self.r) / max(1, n - 1))
+        s = R.kepala_layar(self.mulai + 0.1)
+        fh = s["wajah"][3] - s["wajah"][1]
+        ada_label = any(it.get("teks") for it in items)
+        self.tinggi = 2 * self.r + (0.1 if ada_label else 0.055) * R.H
+        pos = d.get("posisi", "dada")
+        top = float(pos) * R.H if isinstance(pos, (int, float)) else \
+            {"atas": 0.1 * R.H, "bawah": 0.68 * R.H}.get(pos, s["dagu"] + 0.75 * fh)
+        self.top = clamp(top, 0.05 * R.H, 0.86 * R.H - self.tinggi)
+        self.cx0 = R.W / 2 - self.jx * (n - 1) / 2
+        self.fi, self.fn = font(R.g["font_ui"], self.r * 1.05), font(R.g["font_stempel"], self.r * 0.95)
+        self.fl = font(R.g["font_ui"], 34 * U)
+        k = 3
+        D = int(2 * self.r * k) + 4
+        c = Image.new("RGBA", (D, D), (0, 0, 0, 0))
+        ImageDraw.Draw(c).ellipse([2, 2, D - 3, D - 3], fill=warna(gelapkan(R.g["aksen"], 0.36)),
+                                  outline=(255, 255, 255, 255), width=int(4 * U * k))
+        self.bulat = c.resize((D // k, D // k), Image.LANCZOS)
+        self.siap = True
+
+    def area(self):
+        n = len(self.items)
+        return (self.cx0 - self.r, self.top, self.cx0 + self.jx * (n - 1) + self.r, self.top + self.tinggi)
+
+    def gambar(self, cv, t):
+        if not self.siap:
+            self.siapkan(t)
+        R, U = self.R, self.R.U
+        a = 1 - e_in(self.fase(t)[1])
+        cy = self.top + self.r
+        dr_lay = Image.new("RGBA", (R.W, R.H), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(dr_lay)
+        for k in range(1, len(self.items)):
+            p = clamp((t - (self.item_t[k] - 0.18)) / 0.2)
+            x0, x1 = self.cx0 + self.jx * (k - 1) + self.r + 6 * U, self.cx0 + self.jx * k - self.r - 6 * U
+            x = x0
+            while x < lerp(x0, x1, p):
+                dr.line([(x, cy), (min(x + 15 * U, x1), cy)], fill=(255, 255, 255, 235), width=max(2, int(5 * U)))
+                x += 25 * U
+        tempel(cv, dr_lay, 0, 0, a)
+        for k, it in enumerate(self.items):
+            p = clamp((t - self.item_t[k]) / 0.3)
+            if p <= 0:
+                continue
+            cx = self.cx0 + self.jx * k
+            blk = self.bulat.copy()
+            isi = str(it.get("isi", "")) or ("" if it.get("ikon") else str(k + 1))
+            if it.get("ikon"):
+                s = int(self.r * 1.1)
+                tempel(blk, ikon(it["ikon"], s), (blk.width - s) / 2, (blk.height - s) / 2)
+            else:
+                ImageDraw.Draw(blk).text((blk.width / 2, blk.height / 2), isi, font=self.fi, fill=(255, 255, 255, 255),
+                                         anchor="mm")
+            tempel_tengah(cv, blk, cx, cy, clamp(p * 3) * a, lerp(0.35, 1.0, e_back(p)))
+            by = cy + self.r + 0.012 * R.H
+            if (it.get("isi") and not isi.isdigit()) or it.get("ikon"):
+                nm = str(k + 1)
+                gambar_kata(cv, nm, self.fn, cx - self.fn.getlength(nm) / 2, by + tinggi_kapital(self.fn)[0], t,
+                            self.item_t[k] + 0.06, a, "#FFFFFF", "polos", "naik")
+                by += tinggi_kapital(self.fn)[0] + 0.012 * R.H
+            if it.get("teks"):
+                for j, ln in enumerate(bungkus(it["teks"], self.fl, self.jx * 0.94)[:2]):
+                    gambar_kata(cv, ln, self.fl, cx - self.fl.getlength(ln) / 2, by + self.fl.size * (0.9 + 1.12 * j), t,
+                                self.item_t[k] + 0.08, a, "#FFFFFF", "polos", "naik")
+
+
+class PutarUlang(Efek):
+    """Kartu kaca yang memutar ulang potongan video ini sendiri ('dengar itu?', 'balik ke tadi')."""
+
+    def siapkan(self, t):
+        R, d, U = self.R, self.d, self.R.U
+        self.w = int(float(d.get("lebar", 0.62 if R.portrait else 0.34)) * R.W)
+        self.h = int(self.w * float(d.get("rasio", 0.58)))
+        self.t0 = float(d.get("dari", 0.0))
+        self.lama = max(0.3, float(d.get("sampai", self.t0 + self.selesai - self.mulai)) - self.t0)
+        if self.t0 >= self.mulai:
+            R.peringatan(f"putar_ulang {self.mulai:.2f}: 'dari' harus sebelum elemen ini tampil")
+        self.vid = VideoAset(R.video, R.W, R.H, R.fps)
+        s = R.kepala_layar(self.mulai + 0.1)
+        fh = s["wajah"][3] - s["wajah"][1]
+        self.cx = R.W / 2 if R.portrait else R.W * (0.76 if s["x"] < 0.55 * R.W else 0.24)
+        self.cy = min(s["dagu"] + 0.25 * fh + self.h / 2, 0.8 * R.H - self.h / 2) if R.portrait else 0.45 * R.H
+        k = int(56 * U)
+        ik = Image.new("RGBA", (k * 3, k * 3), (0, 0, 0, 0))
+        di = ImageDraw.Draw(ik)
+        di.ellipse([0, 0, 3 * k - 1, 3 * k - 1], fill=(10, 10, 10, 170))
+        for ox in (0.62, 1.42):
+            di.polygon([(ox * k, 1.5 * k), ((ox + 0.82) * k, 0.95 * k), ((ox + 0.82) * k, 2.05 * k)], fill=(255, 255, 255, 255))
+        self.ik = ik.resize((k, k), Image.LANCZOS)
+        self.ft = font(R.g["font_kunci"], 0.13 * self.w)
+        self.siap = True
+
+    def area(self):
+        return (self.cx - self.w / 2, self.cy - self.h / 2, self.cx + self.w / 2, self.cy + self.h / 2)
+
+    def gambar(self, cv, t):
+        if not self.siap:
+            self.siapkan(t)
+        R, U = self.R, self.R.U
+        pin, pout = self.fase(t)
+        a = clamp(pin * 1.8) * (1 - e_in(pout))
+        ts = self.t0 + (t - self.mulai) % self.lama
+        fr = self.vid.get(ts)
+        s = R.subjek.di(ts)
+        w = R.W * float(self.d.get("bidang", 0.8 if R.portrait else 0.4))
+        h = w * self.h / self.w
+        fy = (s["wajah"][1] + s["wajah"][3]) / 2
+        x0, y0 = clamp(s["x"] - w / 2, 0, R.W - w), clamp(fy - h * 0.45, 0, R.H - h)
+        im = fr.convert("RGB").resize((self.w, self.h), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
+        im = Image.blend(R.rona(im).convert("RGB"), Image.new("RGB", im.size, (0, 0, 0)), 0.12)
+        im = bulatkan(im, 26 * U)
+        krt, bp = kotak(self.w, self.h, int(26 * U), "#FFFFFF22", None, 0, bayang=(0, int(14 * U), int(26 * U), "#000000AA"))
+        krt.alpha_composite(im, (bp, bp))
+        ImageDraw.Draw(krt).rounded_rectangle([bp, bp, bp + self.w - 1, bp + self.h - 1], int(26 * U),
+                                              outline=(255, 255, 255, 120), width=max(1, int(3 * U)))
+        tempel(krt, self.ik, bp + 18 * U, bp + 18 * U)
+        if self.d.get("teks"):
+            st = {"isi": self.d.get("warna", R.g["aksen"]), "gaya": self.d.get("gaya_teks", "pijar"), "aksen": R.g["aksen"],
+                  "jarak": -0.02, "animasi": "huruf"}
+            tx = str(self.d["teks"])
+            gambar_kata_kaya(krt, tx, self.ft, bp + self.w / 2 - lebar_kaya(tx, self.ft, -0.02) / 2, bp + self.h * 0.86, t,
+                             self.mulai + 0.15, st)
+        tempel_tengah(cv, krt, self.cx, self.cy + (1 - e_out(pin)) * 0.03 * R.H, a, lerp(0.9, 1.0, e_out(pin)))
+
+
+class Kilat(Efek):
+    """Kilat cahaya bocor (light leak) di pergantian adegan; diproses di Renderer.frame."""
+
+    def kuat(self, t):
+        return math.sin(math.pi * clamp((t - self.mulai) / max(0.05, self.selesai - self.mulai))) * \
+            float(self.d.get("kuat", 1.0))
+
+
+class Suasana(Efek):
+    """Lapisan suasana berkelanjutan: tirai (bayangan depan yang buram), bawah (gelap di bawah + logo),
+    cahaya (cahaya aksen di sekitar pembicara), debu (butir halus)."""
+
+    def siapkan(self, t):
+        R, d = self.R, self.d
+        lp = d.get("lapisan", ["bawah"])
+        self.lap = [lp] if isinstance(lp, str) else list(lp)
+        W, H, k = R.W, R.H, 8
+        w, h = W // k, H // k
+        self.im_ = {}
+        if "tirai" in self.lap:
+            m = Image.new("L", (int(w * 1.3), int(h * 1.3)), 0)
+            dm = ImageDraw.Draw(m)
+            mw, mh = m.size
+            dm.polygon([(0, 0), (mw * 0.72, 0), (mw * 0.3, mh * 0.13), (0, mh * 0.3)], fill=235)
+            dm.polygon([(mw, mh), (mw * 0.5, mh), (mw * 0.84, mh * 0.88), (mw, mh * 0.7)], fill=235)
+            m = m.filter(ImageFilter.GaussianBlur(0.055 * mw)).resize((int(W * 1.3), int(H * 1.3)), Image.BICUBIC)
+            im = Image.new("RGBA", m.size, (6, 5, 4, 0))
+            im.putalpha(m)
+            self.im_["tirai"] = im
+        if "bawah" in self.lap:
+            t_ = np.clip((np.arange(H) / H - 0.6) / 0.36, 0, 1) ** 1.3 * 245
+            al = np.repeat(t_[:, None], W, 1).astype(np.uint8)
+            im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            im.putalpha(Image.fromarray(al, "L"))
+            lg = muat_gambar(d.get("logo"))
+            if d.get("logo") and lg is None:
+                R.peringatan(f"suasana {self.mulai:.2f}: logo tidak ditemukan: {d['logo']}")
+            if lg is not None:
+                lg.thumbnail((int(0.3 * W), int(0.055 * H)), Image.LANCZOS)
+                tempel(im, lg, (W - lg.width) / 2, 0.9 * H - lg.height / 2)
+            self.im_["bawah"] = im
+        if "cahaya" in self.lap:
+            yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+            s = R.kepala_layar(self.mulai + 0.05)
+            cx, cy = (s["wajah"][0] + s["wajah"][2]) / 2 / k, (s["wajah"][1] + s["wajah"][3]) / 2 / k
+            rx, ry = (0.62 * w, 0.36 * h) if R.portrait else (0.42 * h, 0.5 * h)
+            r = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)
+            al = (np.exp(-((r - 0.85) / 0.42) ** 2) * 42).astype(np.uint8)
+            c = warna(d.get("warna", R.g["aksen"]))
+            im = Image.new("RGBA", (w, h), c[:3] + (0,))
+            im.putalpha(Image.fromarray(al, "L"))
+            self.im_["cahaya"] = im.resize((W, H), Image.BICUBIC)
+        if "debu" in self.lap:
+            rng = np.random.default_rng(21)
+            self.butir = [(rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0.6, 2.2), rng.uniform(-0.02, 0.02),
+                           rng.uniform(-0.035, -0.01), rng.uniform(40, 130)) for _ in range(int(d.get("butir", 46)))]
+        self.siap = True
+
+    def gambar(self, cv, t, hanya=None):
+        if not self.siap:
+            self.siapkan(t)
+        R = self.R
+        pin, pout = self.fase(t)
+        a = clamp(pin) * (1 - pout) * float(self.d.get("intensitas", 1.0))
+        el = t - self.mulai
+        for nm in self.lap:
+            if hanya is not None and nm not in hanya:
+                continue
+            if nm == "debu":
+                lay = Image.new("RGBA", (R.W, R.H), (0, 0, 0, 0))
+                dr = ImageDraw.Draw(lay)
+                for x, y, r, vx, vy, al in self.butir:
+                    px, py = ((x + vx * el) % 1) * R.W, ((y + vy * el) % 1) * R.H
+                    r_ = r * R.U * 1.6
+                    dr.ellipse([px - r_, py - r_, px + r_, py + r_], fill=(255, 255, 255, int(al)))
+                tempel(cv, lay, 0, 0, a)
+            elif nm == "tirai":
+                im = self.im_["tirai"]
+                tempel(cv, im, -0.15 * R.W + 0.035 * R.W * math.sin(el * 0.5), -0.15 * R.H + 0.012 * R.H * math.sin(el * 0.37), a)
+            elif nm in self.im_:
+                tempel(cv, self.im_[nm], 0, 0, a * (0.88 + 0.12 * math.sin(el * 1.7) if nm == "cahaya" else 1.0))
+
+
 EFEK = {"teks_belakang": TeksBelakang, "teks_besar": TeksBesar, "kata_tersebar": KataTersebar,
         "kartu": Kartu, "logo": Logo, "judul_carousel": JudulCarousel, "kolase": Kolase, "broll": Broll,
         "split": Layout, "bingkai": Layout, "grade": Grade, "hitam_putih": Grade,
         "sisipan": Sisipan, "layar_kata": LayarKata, "daftar_poin": DaftarPoin, "chip": Chip,
-        "bandingkan": Bandingkan, "kartu_penutup": KartuPenutup, "glitch": Glitch}
+        "bandingkan": Bandingkan, "kartu_penutup": KartuPenutup, "glitch": Glitch,
+        "orbit": Orbit, "angka_naik": AngkaNaik, "bingkai_media": BingkaiMedia, "sketsa": Sketsa, "jejak": Jejak,
+        "putar_ulang": PutarUlang, "kilat": Kilat, "suasana": Suasana}
 
 
 # ------------------------------------------------------------------------------------------ renderer
@@ -2114,6 +3051,9 @@ class Renderer:
             if d.get("jenis") == "hitam_putih":
                 d = dict(d, jenis="grade", gaya="hitam_putih")
             d = {**self.tema_efek.get(d["jenis"], {}), **d}
+            if d["jenis"] == "suasana":      # tanpa waktu = sepanjang video
+                d = {"mulai": 0.0, "selesai": self.info["durasi"], **d}
+            d = {k: self.warna_nama(v) if k in ("warna", "warna_teks") else v for k, v in d.items()}
             self.efek.append(EFEK[d["jenis"]](self, d, i))
         self.kamera = self.susun_kamera(rencana.get("kamera", []))
         self.grup_caption = self.susun_caption()
@@ -2218,7 +3158,7 @@ class Renderer:
             siklus = opsi.get("siklus", [1.0, 1.18, 1.0, 1.32, 1.1])
             jarak = float(opsi.get("jarak_min", 2.5))
             kunci = [(e.mulai - 0.3, e.selesai + 0.2) for e in self.efek
-                     if e.jenis in ("teks_belakang", "logo", "teks_besar", "kata_tersebar")]
+                     if e.jenis in ("teks_belakang", "logo", "teks_besar", "kata_tersebar", "orbit", "angka_naik")]
             shots, last, i = [{"mulai": 0.0, "skala": siklus[0]}], 0.0, 1
             for s, e in self.kalimat():
                 if s - last < jarak or any(a <= s <= b for a, b in kunci):
@@ -2348,6 +3288,9 @@ class Renderer:
             g = rgb.point(lambda v: int(v * 0.55))
         elif gaya == "cetak":
             g = self.cetak(rgb)
+        elif gaya in RONA:
+            m, lut = RONA[gaya]
+            g = rgb.convert("RGB", m).point([int(clamp(f(i / 255.0)) * 255 + 0.5) for f in lut for i in range(256)])
         elif gaya == "buram":
             kc = rgb.resize((max(1, rgb.width // 7), max(1, rgb.height // 7)), Image.BILINEAR)
             kc = kc.resize(rgb.size, Image.BILINEAR)
@@ -2358,6 +3301,14 @@ class Renderer:
             return im
         out = Image.blend(rgb, g, clamp(k))
         return out.convert(im.mode) if im.mode != "RGB" else out
+
+    def rona(self, im):
+        """Rona seluruh video dari kunci tingkat atas "rona": "krem" atau {"gaya": "krem", "kuat": 0.7}."""
+        rn = self.r.get("rona")
+        if not rn:
+            return im
+        rn = {"gaya": rn} if isinstance(rn, str) else rn
+        return self.grade_im(im, rn.get("gaya"), float(rn.get("kuat", 1.0)))
 
     def derau(self, size):
         key = ("derau", size)
@@ -2386,7 +3337,7 @@ class Renderer:
         return Image.fromarray(arr.astype(np.uint8), "RGB")
 
     def latar_im(self, nama, wl="#111111", cv=None):
-        """Latar layar penuh: kertas | grid | putih | gelap | warna | blur (dari kanvas saat ini)."""
+        """Latar layar penuh: kertas | grid | putih | gelap | grid_gelap | warna | blur (dari kanvas saat ini)."""
         if nama == "blur":
             im = blur_cepat(cv.convert("RGB"), 30 * self.U)
             return Image.blend(im, Image.new("RGB", im.size, (0, 0, 0)), 0.45).convert("RGBA")
@@ -2395,9 +3346,9 @@ class Renderer:
             return self._latar[key]
         W, H = self.W, self.H
         rng = np.random.default_rng(5)
-        if nama in ("kertas", "grid", "gelap"):
+        if nama in ("kertas", "grid", "gelap", "grid_gelap"):
             yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-            if nama == "gelap":
+            if nama in ("gelap", "grid_gelap"):
                 r = np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - 0.45 * H) / H) ** 2)
                 v = 30 - r * 40
                 arr = np.stack([v * 0.95, v, v * 1.08], -1) + rng.normal(0, 1.8, (H, W, 1)).astype(np.float32)
@@ -2408,7 +3359,7 @@ class Renderer:
                 arr = np.array([243, 241, 237], np.float32)[None, None, :] + \
                     (luma + rng.normal(0, 2.0, (H, W)).astype(np.float32))[:, :, None]
             im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
-            if nama == "grid":
+            if nama in ("grid", "grid_gelap"):
                 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                 dg = ImageDraw.Draw(lay)
                 st = int(0.05 * W)
@@ -2457,6 +3408,10 @@ class Renderer:
         g = kelompokkan(self.kata, maks_kata=int(self.cap["maks_kata"]), maks_karakter=int(self.cap["maks_huruf"]),
                         jeda_pisah=0.3, min_durasi=0.3, ekor=0.12, buang_filler=bool(self.cap["buang_filler"]),
                         isi_celah=0.35)
+        kal = 0
+        for x in g:                       # nomor kalimat, untuk posisi 'bergantian'
+            x["kal"] = kal
+            kal += bool(re.search(r"[.?!…]$", x["kata"][-1]["w"]))
         return g
 
     def teks_caption(self, w):
@@ -2496,6 +3451,8 @@ class Renderer:
         isi = self.cap.get("warna_tekan") or self.g["aksen"] if any(norm_kata(k["w"]) in tekan for k in g["kata"]) \
             else self.cap["warna"]
         gaya = self.cap.get("gaya")
+        if gaya == "susun":
+            return self.gambar_susun(cv, t, g)
         pop_grup = True
         if gaya == "bertingkat":
             im, pop_grup = self.blok_bertingkat(g, t), False
@@ -2514,19 +3471,181 @@ class Renderer:
         cx = clamp(s["x"], dst[0] + im.width / 2 + 0.04 * self.W, dst[0] + dst[2] - im.width / 2 - 0.04 * self.W)
         if im.width > dst[2] * 0.92:
             cx = dst[0] + dst[2] / 2
-        # hindari grafis yang sedang tampil (kartu, logo, carousel, kolase)
-        rects = [r for r in (e.area() for e in self.efek if e.aktif(t) and e.siap) if r]
-        for _ in range(2):
-            for r in sorted(rects, key=lambda r: r[1]):
-                if cx + im.width / 2 > r[0] and cx - im.width / 2 < r[2] and \
-                        y + im.height / 2 > r[1] and y - im.height / 2 < r[3]:
-                    bawah = r[3] + 0.015 * self.H + im.height / 2
-                    y = bawah if bawah + im.height / 2 < 0.86 * self.H else r[1] - 0.015 * self.H - im.height / 2
+        y = self.hindari(t, cx, y, im.width, im.height)
         p = clamp((t - g["s"]) / 0.14)
         if pop_grup:
             tempel_tengah(cv, im, cx, y, clamp(p * 2.5), lerp(0.82, 1.0, e_back(p)))
         else:
             tempel_tengah(cv, im, cx, y)
+
+    def hindari(self, t, cx, y, w, h):
+        """Geser tengah caption (y) supaya tidak menimpa grafis yang sedang tampil (kartu, logo, carousel, kolase)."""
+        rects = [r for r in (e.area() for e in self.efek if e.aktif(t) and e.siap) if r]
+        for _ in range(2):
+            for r in sorted(rects, key=lambda r: r[1]):
+                if cx + w / 2 > r[0] and cx - w / 2 < r[2] and y + h / 2 > r[1] and y - h / 2 < r[3]:
+                    bawah = r[3] + 0.015 * self.H + h / 2
+                    y = bawah if bawah + h / 2 < 0.86 * self.H else r[1] - 0.015 * self.H - h / 2
+        return y
+
+    # caption susun: kata kunci besar rapat + kata kecil; tata 'tumpuk' (baris) atau 'alir' (satu kalimat mengalir)
+    def warna_nama(self, v):
+        """'aksen'/'aksen2'/'sorot'/'teks' -> warna tema, supaya warna brand user ikut terpakai."""
+        if isinstance(v, (list, tuple)):
+            return [self.warna_nama(x) for x in v]
+        return self.g.get(v) or self.g["aksen"] if v in ("aksen", "aksen2", "sorot", "teks") else v
+
+    def tata_susun(self, g):
+        key = ("ss", g["s"], g["teks"])
+        if key in self._tata:
+            return self._tata[key]
+        c, W = self.cap, self.W
+        gi = self.grup_caption.index(g)
+        ws = [self.teks_caption(k["w"]) for k in g["kata"]]
+        tekan = {norm_kata(x) for x in c.get("tekan", [])}
+        idx = pilih_kunci(ws, c.get("tekan", []), int(c["maks_kunci"]))
+        a, b = idx[0], idx[-1]
+        base = float(c["ukuran"]) * self.U
+        st = {"font": c.get("font_kunci") or self.g["font_kunci"], "isi": c.get("warna_kunci") or "aksen",
+              "gaya": c.get("gaya_kunci") or "polos", "miring": 0.0, "jarak": c["jarak"], "skala": c["skala_kunci"],
+              "animasi": c["animasi_kunci"]}
+        if c["variasi"]:
+            st.update(c["variasi"][gi % len(c["variasi"])])
+        if any(re.search(r"\d", ws[i]) or norm_kata(ws[i]) in tekan for i in idx):
+            st.update(c["khusus"])
+            if c.get("warna_tekan"):
+                st["isi"] = c["warna_tekan"]
+        kc = {"isi": c["warna"], "gaya": c["gaya_kecil"], "miring": c["miring_kecil"], "jarak": c["jarak_kecil"],
+              "animasi": c["animasi_kecil"]}
+        for x in (st, kc):
+            x["isi"], x["aksen"] = self.warna_nama(x["isi"]), self.g["aksen"]
+            x.setdefault("bayang", float(c["bayang"]))
+        maks = (0.86 if self.portrait else 0.52) * W
+
+        def ukur(ids, f, s):
+            lw = [lebar_kaya(ws[i], f, s["jarak"]) for i in ids]
+            sp = max(f.getlength(" "), 0.28 * f.size if s is st else 0.0)
+            return lw, sp, sum(lw) + sp * (len(ids) - 1)
+
+        def pas(ids, nama, px, tebal, s):
+            f = font(nama, px, tebal)
+            while ukur(ids, f, s)[2] > maks and px > 0.5 * base:
+                px *= 0.94
+                f = font(nama, px, tebal)
+            return f
+
+        fn_kec, tb = c.get("font") or self.g["font_ui"], bool(c["tebal_kecil"])
+        items, y = [], 0.0            # (indeks kata, font, x, baseline, gaya, lebar)
+        kunci = list(range(a, b + 1))
+        if c["tata"] == "alir":
+            f_kec, f_kun = font(fn_kec, base * c["skala_kecil"], tb), pas(kunci, st["font"], base * st["skala"], True, st)
+            sp = max(f_kec.getlength(" "), 0.32 * f_kec.size)
+            baris, cur, cw = [], [], 0.0
+            for i, w in enumerate(ws):
+                f, s = (f_kun, st) if a <= i <= b else (f_kec, kc)
+                lw = lebar_kaya(w, f, s["jarak"])
+                if cur and cw + sp + lw > maks:
+                    baris.append((cur, cw))
+                    cur, cw = [], 0.0
+                cw += (sp if cur else 0) + lw
+                cur.append((i, f, s, lw))
+            baris.append((cur, cw))
+            lebar = max(x[1] for x in baris)
+            for cur, cw in baris:
+                cap = max(tinggi_kapital(f)[0] for _, f, _, _ in cur)
+                y += cap + (0.55 * base if y else 0)
+                x = (lebar - cw) / 2
+                for i, f, s, lw in cur:
+                    items.append((i, f, x, y, s, lw))
+                    x += lw + sp
+        else:
+            rows = [(ids, s, pas(ids, nm, px, tebal, s)) for ids, s, nm, px, tebal in (
+                (list(range(0, a)), kc, fn_kec, base * c["skala_kecil"], tb),
+                (kunci, st, st["font"], base * st["skala"], True),
+                (list(range(b + 1, len(ws))), kc, fn_kec, base * c["skala_kecil"], tb)) if ids]
+            uk = [ukur(ids, f, s) for ids, s, f in rows]
+            lebar = max(u[2] for u in uk)
+            lk = next(u[2] for u, r in zip(uk, rows) if r[1] is st)
+            kx = (lebar - lk) / 2
+            for (ids, s, f), (lw, sp, tot) in zip(rows, uk):
+                y += tinggi_kapital(f)[0] + (float(c["rapat"]) * base if y else 0)
+                x = (lebar - tot) / 2
+                if c["sejajar"] == "selang" and s is kc:
+                    x = max(0.0, min(kx + 0.02 * W, lebar - tot)) if ids[0] < a else \
+                        min(lebar - tot, max(0.0, kx + lk - tot - 0.02 * W))
+                for i, w in zip(ids, lw):
+                    items.append((i, f, x, y, s, w))
+                    x += w + sp
+        titik = None
+        if c["titik"] and re.search(r"\.$", g["kata"][-1]["w"]):
+            i, f, x, yb, s, w = items[-1]
+            titik = (f, x + w + 0.02 * f.size, yb, dict(kc, isi="#FFFFFF" if s is st else self.g["aksen"], animasi="pop"))
+        # ekor huruf (g, j, p, y) baris terakhir ikut dihitung supaya tidak menabrak elemen di bawahnya
+        ekor = max([f.getmetrics()[1] * 0.7 for _, f, _, yb, _, _ in items if yb >= y - 1] + [0])
+        f_maks = max(f.size for _, f, _, _, _, _ in items)
+        r = {"ws": ws, "items": items, "titik": titik, "w": lebar, "h": y + ekor, "pad": int(1.15 * f_maks),
+             "akhir": max(k["s"] for k in g["kata"]) + 0.6, "kunci": (a, b), "tk": g["kata"][a]["s"]}
+        self._tata[key] = r
+        return r
+
+    def blok_susun(self, g, t):
+        L = self.tata_susun(g)
+        diam = t >= L["akhir"]
+        if diam and "im" in L:
+            return L["im"]
+        P = L["pad"]
+        im = Image.new("RGBA", (int(L["w"] + 2 * P), int(L["h"] + 2 * P)), (0, 0, 0, 0))
+        a, b = L["kunci"]
+        for i, f, x, y, s, _ in sorted(L["items"], key=lambda v: not a <= v[0] <= b):   # kata kecil di atas kata kunci
+            gambar_kata_kaya(im, L["ws"][i], f, P + x, P + y, t, g["kata"][i]["s"], s)
+        if L["titik"]:
+            f, x, y, s = L["titik"]
+            gambar_kata_kaya(im, ".", f, P + x, P + y, t, g["kata"][-1]["s"] + 0.12, s)
+        if diam:
+            L["im"] = im
+        return im
+
+    def gambar_susun(self, cv, t, g):
+        c, L = self.cap, self.tata_susun(g)
+        w, h, P = L["w"], L["h"], L["pad"]
+        s = self.kepala_layar(t)
+        dst = s["dst"]
+        pos = c.get("posisi", "dagu")
+        media = any(e.jenis in ("bingkai_media", "broll") and e.aktif(t) for e in self.efek)
+        y = None
+        if not media and (pos == "atas" or (pos == "bergantian" and g["kal"] % 2 == 1)):
+            y = s["atas"] - 0.03 * self.H - h / 2
+            if y - h / 2 < dst[1] + 0.07 * self.H:      # tidak muat di atas kepala: kembali ke bawah dagu
+                y = None
+        if y is None:
+            y = self.posisi_caption(t, h)
+            if not media and pos != "bawah" and not isinstance(pos, (int, float)):
+                y = min(y + 0.07 * (s["wajah"][3] - s["wajah"][1]), 0.84 * self.H - h / 2)   # teks besar butuh jarak dari dagu
+        cx = dst[0] + dst[2] / 2
+        if not self.portrait and w < 0.9 * dst[2]:
+            cx = clamp(s["x"], dst[0] + w / 2 + 0.04 * self.W, dst[0] + dst[2] - w / 2 - 0.04 * self.W)
+        y = self.hindari(t, cx, y, w, h)
+        kl = float(c["keluar"])
+        out = clamp((t - max(g["e"] - kl, g["kata"][-1]["s"] + 0.2)) / kl) if kl > 0 else 0.0
+        im = self.blok_susun(g, t)
+        if float(c["cahaya"]) > 0:
+            self.cahaya_teks(cv, cx, y, w, h, float(c["cahaya"]) * clamp((t - L["tk"]) / 0.3) * (1 - out))
+        if out > 0.02:
+            im = blur_cepat(im, out * 14 * self.U)
+        tempel(cv, im, cx - w / 2 - P, y - h / 2 - P, 1 - e_in(out))
+
+    def cahaya_teks(self, cv, cx, cy, w, h, a):
+        """Cahaya aksen lembut di belakang caption, seolah teksnya menerangi pembicara."""
+        key = ("cahaya", int(w) // 40, int(h) // 40)
+        if key not in self._pola:
+            gw, gh = max(8, int(w * 1.9) // 8), max(8, int(h * 2.6 + 0.12 * self.H) // 8)
+            yy, xx = np.mgrid[0:gh, 0:gw].astype(np.float32)
+            r2 = ((xx - gw / 2) / (gw / 2)) ** 2 + ((yy - gh / 2) / (gh / 2)) ** 2
+            al = np.clip(1 - r2, 0, 1) ** 2 * 255
+            im = Image.new("RGBA", (gw, gh), warna(self.g["aksen"])[:3] + (0,))
+            im.putalpha(Image.fromarray(al.astype(np.uint8), "L"))
+            self._pola[key] = im.resize((gw * 8, gh * 8), Image.BICUBIC)
+        tempel_tengah(cv, self._pola[key], cx, cy, a)
 
     # caption bertingkat: kata kecil di atas/bawah, kata kunci besar berwarna di tengah (muncul per kata)
     def tata_bertingkat(self, g):
@@ -2664,6 +3783,9 @@ class Renderer:
             return 0.72 * self.H
         s = self.kepala_layar(t)
         dst = s["dst"]
+        kartu = next((e for e in self.efek if e.jenis == "bingkai_media" and e.aktif(t) and e.siap), None)
+        if kartu is not None:             # caption menimpa tepi bawah kartu media
+            return min(kartu.cy + kartu.h / 2, 0.86 * self.H - h / 2)
         broll = any(e.jenis == "broll" and e.aktif(t) for e in self.efek)
         if broll:
             return 0.7 * self.H
@@ -2687,6 +3809,7 @@ class Renderer:
             lay.gambar_bingkai_bawah(cv, t, p)
         dw, dh = max(1, int(round(dst[2]))), max(1, int(round(dst[3])))
         sp = src_img.resize((dw, dh), Image.BICUBIC, box=(src[0], src[1], src[0] + src[2], src[1] + src[3]))
+        sp = self.rona(sp)
         for e in aktif:
             if e.jenis == "grade":
                 sp = self.grade_im(sp, e.d.get("gaya", "hitam_putih"), e.kuat(t))
@@ -2716,8 +3839,8 @@ class Renderer:
                 lay.gambar_panel(cv, t, p)
             else:
                 lay.gambar_bingkai_atas(cv, t, p)
-        urut = LAYAR_PENUH + ["kolase", "kartu", "judul_carousel", "logo", "chip", "teks_besar", "teks_belakang",
-                              "kata_tersebar"]
+        urut = ["suasana"] + LAYAR_PENUH + ["orbit", "angka_naik", "putar_ulang", "kolase", "kartu", "judul_carousel",
+                                            "logo", "jejak", "chip", "teks_besar", "teks_belakang", "kata_tersebar"]
         for j in urut:
             for e in aktif:
                 if e.jenis != j:
@@ -2731,7 +3854,27 @@ class Renderer:
         gl = [e.kuat(t) for e in aktif if e.jenis == "glitch"]
         if gl and max(gl) > 0.02:
             arr = self.glitch(arr, fi, max(gl))
+        for e in aktif:
+            if e.jenis == "kilat":
+                arr = self.kilat(arr, e, t)
         return arr
+
+    def kilat(self, arr, e, t):
+        """Kebocoran cahaya: pita warna hangat menyapu layar, dicampur 'screen' supaya gambar tetap terlihat."""
+        k = e.kuat(t)
+        if k < 0.01:
+            return arr
+        H, W = arr.shape[:2]
+        w, h = max(2, W // 12), max(2, H // 12)
+        p = clamp((t - e.mulai) / max(0.05, e.selesai - e.mulai))
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        u = xx / w + 0.35 * (yy / h - 0.5)
+        c = np.array(warna(e.d.get("warna", "#FF7A1F"))[:3], np.float32)
+        pita = np.exp(-((u - lerp(-0.35, 1.35, p)) / 0.42) ** 2)[..., None]
+        inti = np.exp(-((u - lerp(-0.35, 1.35, p)) / 0.2) ** 2)[..., None]
+        cah = np.clip((pita * c + inti * (np.array([255, 236, 190], np.float32) - c * 0.4)) * 0.82 * k, 0, 255)
+        cah = np.asarray(Image.fromarray(cah.astype(np.uint8), "RGB").resize((W, H), Image.BICUBIC), np.uint16)
+        return (255 - (255 - arr.astype(np.uint16)) * (255 - cah) // 255).astype(np.uint8)
 
     def glitch(self, arr, fi, k):
         arr = arr.copy()
@@ -2774,6 +3917,10 @@ class Renderer:
                 if getattr(e, "ts", None) and e.ts[0]:
                     t = e.ts[0][0]
             out.append({"t": round(max(0.0, t - 0.03), 3), "file": nama, "db": db})
+            if e.jenis == "angka_naik":       # denting saat angka sampai
+                if not e.siap:
+                    e.siapkan(e.mulai)
+                out.append({"t": round(e.tiba, 3), "file": "ding", "db": -13})
         for e in self.efek:
             if e.jenis == "split" and isinstance(e.d.get("panel"), dict) and e.d["panel"].get("item"):
                 ts = self.waktu_item(e.d["panel"]["item"], e.mulai + 0.5, e.selesai)
@@ -2873,7 +4020,8 @@ def cek(R):
             "teks_belakang": "tengah", "kata_tersebar": "kata", "split": "layout", "bingkai": "layout",
             "broll": "layout", "grade": "grade", "sisipan": "layout", "layar_kata": "layout",
             "daftar_poin": "layout", "kartu_penutup": "layout", "bandingkan": "layout", "chip": "tengah",
-            "glitch": "grade"}
+            "glitch": "grade", "kilat": "grade", "suasana": "grade", "orbit": "atas", "angka_naik": "atas",
+            "bingkai_media": "layout", "sketsa": "layout", "jejak": "tengah", "putar_ulang": "tengah"}
     print(f"Tema: {R.nama_tema} | caption: {R.cap.get('gaya')} | aksen {R.g['aksen']}")
     ef = sorted(R.efek, key=lambda e: e.mulai)
     salah = 0
@@ -2881,9 +4029,11 @@ def cek(R):
     for e in ef:
         d = e.d
         isi = d.get("teks") or d.get("judul") or d.get("baris") or d.get("stempel") or d.get("gambar") or \
-            d.get("video") or (d.get("panel") or {}).get("judul") or d.get("gaya") or ""
+            d.get("video") or (d["panel"].get("judul") if isinstance(d.get("panel"), dict) else d.get("panel")) or d.get("ke") or \
+            d.get("lapisan") or d.get("visual") or d.get("gaya") or ""
         print(f"{e.mulai:7.2f} {e.selesai:7.2f}  {e.jenis:<15} {str(isi)[:60]}")
-        if e.selesai - e.mulai < e.masuk + e.keluar + 0.2 and e.jenis != "glitch":
+        if e.selesai - e.mulai < e.masuk + e.keluar + 0.2 and \
+                e.jenis not in ("glitch", "kilat"):
             print(f"   ! terlalu singkat ({e.selesai - e.mulai:.2f} dtk) untuk animasi masuk+keluar")
             salah += 1
         for k in ("gambar", "video", "logo", "panel"):
@@ -2903,17 +4053,17 @@ def cek(R):
                 print(f"   ! tumpang tindih di zona '{zona.get(a.jenis)}': {a.jenis} {a.mulai:.2f} dan "
                       f"{b.jenis} {b.mulai:.2f}")
                 salah += 1
-    kunci = [e for e in ef if e.jenis in ("teks_belakang", "logo")]
+    kunci = [e for e in ef if e.jenis in ("teks_belakang", "logo", "orbit", "angka_naik")]
     for s in R.kamera[1:]:
         for e in kunci:
             if e.mulai < s["mulai"] < e.selesai:
                 print(f"   ! kamera berubah di {s['mulai']:.2f} saat {e.jenis} {e.mulai:.2f} tampil (posisi meleset)")
                 salah += 1
     for e in ef:
-        if e.jenis == "teks_belakang":
-            e.siapkan(e.mulai)
+        if e.jenis in ("teks_belakang", "orbit", "angka_naik", "sketsa", "bingkai_media", "putar_ulang", "suasana"):
+            e.siapkan(e.mulai)              # memunculkan peringatan masker, ruang, dan berkas
     print("\nKamera: " + ", ".join(f"{s['mulai']:.1f}s x{s.get('skala', 1.0)}" for s in R.kamera))
-    tutup = sorted([(e.mulai, e.selesai) for e in ef if e.jenis != "grade"])
+    tutup = sorted([(e.mulai, e.selesai) for e in ef if e.jenis not in LATAR_SAJA])
     kosong, last = [], 0.0
     for a, b in tutup:
         if a - last > 8:
@@ -2924,7 +4074,7 @@ def cek(R):
     if kosong:
         print("Bagian tanpa grafis > 8 dtk (hanya caption + kamera): " +
               ", ".join(f"{a:.1f}-{b:.1f}" for a, b in kosong))
-    per_menit = len([e for e in ef if e.jenis != "grade"]) / max(0.5, R.info["durasi"] / 60)
+    per_menit = len([e for e in ef if e.jenis not in LATAR_SAJA]) / max(0.5, R.info["durasi"] / 60)
     print(f"Kepadatan: {per_menit:.1f} elemen per menit (video contoh: +-30/menit di 10 dtk awal, "
           f"+-10/menit sesudahnya)")
     print(f"SFX otomatis: {len(R.sfx())}")

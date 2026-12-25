@@ -1,0 +1,15 @@
+{
+  "tema": "dokumenter",
+  "info": "build/info_potong.json",
+  "kata": "build/kata_potong.json",
+  "rona": "krem",
+  "caption": {"tekan": ["mulus", "kosong", "manusia"]},
+  "efek": [
+    {"jenis": "sketsa", "mulai": 3.3, "selesai": 6.0, "bentuk": [{"jenis": "siluet"}], "buka": 4.3},
+    {"jenis": "jejak", "mulai": 6.65, "selesai": 8.75, "caption": false,
+     "item": [{"isi": "1", "kata": "1"}, {"isi": "2", "kata": "2"}, {"isi": "3", "kata": "3"}, {"isi": "4", "kata": "4"},
+              {"isi": "5", "kata": "5"}]},
+    {"jenis": "bingkai_media", "mulai": 23.2, "selesai": 26.1},
+    {"jenis": "sisipan", "mulai": 36.95, "selesai": 38.9, "baris": ["Menurut kamu", "saya AI, bukan?"]}
+  ]
+}

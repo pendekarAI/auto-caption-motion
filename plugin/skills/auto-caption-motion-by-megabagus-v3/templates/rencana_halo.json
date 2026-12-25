@@ -1,0 +1,12 @@
+{
+  "tema": "halo",
+  "info": "build/info_potong.json",
+  "kata": "build/kata_potong.json",
+  "efek": [
+    {"jenis": "suasana", "lapisan": ["bawah"]},
+    {"jenis": "orbit", "mulai": 4.1, "selesai": 6.55, "item": ["?"], "jumlah": 5},
+    {"jenis": "angka_naik", "mulai": 6.7, "selesai": 9.6, "ke": 5, "kata": "5"},
+    {"jenis": "orbit", "mulai": 33.65, "selesai": 36.05, "bentuk": "putar",
+     "item": [{"ikon": "orang"}, {"ikon": "chat"}, {"ikon": "hati"}, {"ikon": "ide"}]}
+  ]
+}

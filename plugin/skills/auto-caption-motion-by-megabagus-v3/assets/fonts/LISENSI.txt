@@ -8,4 +8,7 @@ DM Serif Display, Fredoka, IBM Plex Sans, Josefin Sans, Lexend, Lora, Merriweath
 Orbitron, Oswald, Outfit, Playfair Display, Plus Jakarta Sans, Poppins, Righteous, Rubik, Sora,
 Space Grotesk.
 
+Playfair Display miring (playfair-miring-*) dan Dancing Script disertakan sebagai berkas TTF asli, tanpa subset
+dan tanpa perubahan selain nama berkas.
+
 Nama file: <keluarga>-tebal.ttf (700 atau terdekat) dan <keluarga>-biasa.ttf (400 atau terdekat).

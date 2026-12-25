@@ -1,0 +1,11 @@
+{
+  "tema": "puitis",
+  "info": "build/info_potong.json",
+  "kata": "build/kata_potong.json",
+  "efek": [
+    {"jenis": "bingkai_media", "mulai": 9.8, "selesai": 12.35},
+    {"jenis": "kilat", "mulai": 19.4, "selesai": 19.85},
+    {"jenis": "sisipan", "mulai": 27.6, "selesai": 29.7,
+     "baris": [{"teks": "aku memang dibuat dari", "peran": "kecil"}, {"teks": "sebuah prom", "peran": "besar"}]}
+  ]
+}

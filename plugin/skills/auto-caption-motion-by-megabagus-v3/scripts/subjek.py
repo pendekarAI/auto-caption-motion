@@ -173,8 +173,17 @@ def ukur(m, W, H, img=None, det=None):
         ky0 = min(max(0, r["atas"] - 0.08 * lh), max(0, H - lh))
         kandidat = deteksi_wajah(det[0], det[1], img, (kx0, ky0, kx0 + lw, ky0 + lh))
         # buang wajah palsu (tangan, kertas, tampak belakang): wajah harus dekat puncak kepala
-        kandidat = [k for k in kandidat if (k[2] - r["atas"]) < 0.5 * (k[4] - k[2])
+        def sah(ks):
+            return [k for k in ks if (k[2] - r["atas"]) < 0.5 * (k[4] - k[2])
                     and (k[3] - k[1]) < 1.25 * max(r["lebar"], 1)]
+        kandidat = sah(kandidat)
+        if ky0 + lh < H and any(k[4] > ky0 + 0.95 * lh for k in kandidat):
+            # close-up: wajah lebih tinggi dari area pencarian sehingga dagunya terpotong. Ulangi dengan area
+            # 1,8x (bagian di luar frame menjadi hitam) dan terima hanya kalau wajahnya sama
+            lw, lh = 1.8 * lw, 1.8 * lh
+            kx0, ky0 = r["x"] - lw / 2, r["atas"] - 0.12 * lh
+            ulang = sah(deteksi_wajah(det[0], det[1], img, (kx0, ky0, kx0 + lw, ky0 + lh)))
+            kandidat = [u for u in ulang if any(_iou(u[1:], k[1:]) > 0.3 for k in kandidat)] or kandidat
         if kandidat:
             s, fx0, fy0, fx1, fy1 = min(kandidat, key=lambda k: abs((k[1] + k[3]) / 2 - r["x"]) - 200 * k[0])
             fw, fh = fx1 - fx0, fy1 - fy0
@@ -312,11 +321,22 @@ def lacak(a, info):
         print("  CATATAN: wajah jarang terdeteksi; posisi dagu memakai perkiraan siluet. Cek render uji.")
 
 
+def butuh_masker(e):
+    """Elemen yang tampil di belakang orang, atau yang menggambar siluetnya."""
+    j, lapis = e.get("jenis"), e.get("lapis")
+    if lapis == "belakang" or j == "teks_belakang":
+        return True
+    if j == "sketsa":
+        return any((b if isinstance(b, dict) else {}).get("jenis") == "siluet" for b in e.get("bentuk") or
+                   [{"jenis": "siluet"}])
+    return lapis != "depan" and (j == "orbit" or (j == "angka_naik" and e.get("visual", "gelombang") == "gelombang"))
+
+
 def rentang_dari_rencana(path, durasi):
     R = json.load(open(path, encoding="utf-8"))
     out = []
     for e in R.get("efek", []):
-        if e.get("jenis") == "teks_belakang" or e.get("lapis") == "belakang":
+        if butuh_masker(e):
             out.append((max(0.0, float(e["mulai"]) - 0.15), min(durasi, float(e["selesai"]) + 0.15)))
     out.sort()
     gabung = []

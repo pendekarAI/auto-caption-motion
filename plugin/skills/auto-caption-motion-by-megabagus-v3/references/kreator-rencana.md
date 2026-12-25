@@ -25,7 +25,7 @@ Contoh lengkap 15 elemen: `templates/rencana_kreator.json`; tema lain `templates
 
 | Kunci | Default | Arti |
 |---|---|---|
-| `tema` | `"kreator"` | `kreator`, `tipografi`, `elektrik`, `neon`, `agensi` — paket palet + font + caption + gaya elemen (lihat `kreator-tema.md`). Kunci lain di bawah menimpa nilai tema |
+| `tema` | `"kreator"` | `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas` — paket palet + font + caption + gaya elemen (lihat `kreator-tema.md`). Kunci lain di bawah menimpa nilai tema |
 | `info` | `build/info.json` | isi `build/info_potong.json` kalau hening dipotong |
 | `kata` | `build/kata.json` | isi `build/kata_potong.json` kalau hening dipotong |
 | `subjek` | `build/subjek.json` | dari `subjek.py lacak` |
@@ -35,6 +35,7 @@ Contoh lengkap 15 elemen: `templates/rencana_kreator.json`; tema lain `templates
 | `kamera` | satu shot skala 1.0 | daftar shot, atau `"otomatis"` |
 | `dorong` | 0 | dorongan zoom pelan per shot (mis. 0.03 = 3% sepanjang shot) |
 | `blur_px` | 26 | kekuatan blur latar saat kartu/kolase/carousel (px pada 1080) |
+| `rona` | tanpa | warna seluruh video: `"krem"` (hangat pudar), `"emas"` (hangat pekat), `"malam"` (gelap kebiruan), nama `grade` lain, atau `{"gaya": "krem", "kuat": 0.7}`. Tidak pernah aktif sendiri; sebutkan ke user kalau dipakai |
 | `sfx` | `"otomatis"` | `"mati"` untuk tanpa SFX otomatis |
 | `sfx_manual` | `[]` | tambahan `{"t": 3.2, "file": "ding", "db": -10}` |
 | `efek` | `[]` | daftar elemen |
@@ -52,6 +53,7 @@ Contoh lengkap 15 elemen: `templates/rencana_kreator.json`; tema lain `templates
 | `ikon` | daftar pasangan gradien kotak ikon, diputar per elemen |
 | `kertas`, `strip` | `#D9BB8F`, `["#F2C94C", "#F28AB2"]` (bingkai) |
 | `font_besar`, `font_ui`, `font_judul`, `font_stempel`, `font_tangan`, `font_kunci` | `anton`, `plus-jakarta-sans`, `archivo-black`, `dm-serif-display`, `caveat`, `plus-jakarta-sans` |
+| `aksen2` | tidak ada; tema halo `#9BE8F5` (benda `orbit`, gelombang `angka_naik`) |
 | `sorot` | `#3BE15A` (kata aktif caption karaoke) |
 | `latar_sisipan` | `kertas` (latar bawaan `sisipan`) |
 
@@ -62,20 +64,38 @@ Nama font = nama file di `assets/fonts` tanpa `-tebal.ttf` (mis. `bebas-neue`, `
 | Kunci | Default | Arti |
 |---|---|---|
 | `aktif` | `true` | |
-| `gaya` | `"pil"` (atau dari tema) | `pil` (pil gelap), `polos` (teks bayangan), `bertingkat` (kata kecil + kata kunci besar per kata), `karaoke` (huruf besar bergaris tepi, kata aktif berwarna `sorot`), `campur` (satu baris, kata kunci lebih besar) |
-| `maks_kata`, `maks_huruf` | per gaya: pil 2/16, polos 3/20, bertingkat 5/34, karaoke 4/24, campur 3/22 | ukuran kelompok |
+| `gaya` | `"pil"` (atau dari tema) | `pil` (pil gelap), `polos` (teks bayangan), `bertingkat` (kata kecil + kata kunci besar per kata), `karaoke` (huruf besar bergaris tepi, kata aktif berwarna `sorot`), `campur` (satu baris, kata kunci lebih besar), `susun` (komposisi kata kunci besar rapat, lihat bawah) |
+| `maks_kata`, `maks_huruf` | per gaya: pil 2/16, polos 3/20, bertingkat 5/34, karaoke 4/24, campur 3/22, susun 5/30 | ukuran kelompok |
 | `font_kunci`, `warna_kunci` | dari `gaya` | font dan warna kata kunci (bertingkat/campur) |
-| `gaya_kunci` | `polos` | `polos`, `timbul`, `pita`, `neon` untuk kata kunci |
+| `gaya_kunci` | `polos` | `polos`, `timbul`, `pita`, `neon` untuk kata kunci; `susun` memakai `polos`, `pijar`, `gradasi`, `gradasi_datar`, `kilau`, `lembut` |
 | `gaya_tekan` | sama dengan `gaya_kunci` | gaya kata kunci yang berupa angka atau ada di `tekan` (tema tipografi: `pita`) |
-| `animasi_kunci` | `pop` | `pop`, `blur`, `naik` |
+| `animasi_kunci` | `pop` (`susun`: `blur`) | `pop`, `blur`, `naik`; `susun`: `blur`, `huruf`, `apung`, `pop` |
 | `warna_aktif` | `gaya.sorot` | warna kata aktif karaoke |
 | `huruf` | `"asli"` | `"kecil"`, `"besar"` |
 | `ukuran` | 46 | px pada lebar 1080 |
-| `posisi` | `"dagu"` | `"bawah"` (72% H) atau angka 0–1 |
+| `posisi` | `"dagu"` | `"bawah"` (72% H) atau angka 0–1. Khusus `susun`: `"atas"` (atas kepala; kembali ke dagu kalau tidak muat) dan `"bergantian"` (dagu ↔ atas kepala per kalimat) |
 | `tekan` | `[]` | kata yang diberi warna aksen |
 | `buang_filler` | `false` | buang "eh, em, anu" dari caption |
 
-Caption otomatis disembunyikan selama `teks_belakang`, `teks_besar`, `kata_tersebar` (termasuk kelompok caption yang kata pertamanya jatuh di rentang itu). Elemen lain bisa dipaksa menyembunyikan caption dengan `"caption": false`.
+**Parameter gaya `susun`** (nilai bawaan → tema bisa berbeda):
+
+| Kunci | Default | Arti |
+|---|---|---|
+| `tata` | `tumpuk` | `tumpuk` = pengantar / kata kunci / ekor bertumpuk; `alir` = satu kalimat mengalir, maks ±2 baris |
+| `sejajar` | `selang` | `selang` = pengantar rata kiri, ekor rata kanan; `tengah` |
+| `skala_kunci`, `skala_kecil` | 2.7, 1.1 | kali `ukuran` (46 px) |
+| `jarak`, `jarak_kecil` | -0.04, -0.02 | jarak huruf, fraksi ukuran huruf |
+| `rapat` | 0.3 | jarak antar baris; makin kecil makin menempel |
+| `tebal_kecil`, `miring_kecil` | `true`, 0 | bentuk kata kecil (0.16–0.2 = miring) |
+| `variasi` | `[]` | gaya kata kunci bergilir per kelompok, mis. `[{}, {"miring": 0.2}, {"font": "dancing-script", "skala": 3.4}]`; kunci: `font`, `isi`, `gaya`, `miring`, `jarak`, `skala`, `animasi` |
+| `khusus` | `{}` | gaya kata kunci yang berupa angka atau ada di `tekan` |
+| `titik` | `false` | titik akhir kalimat berwarna |
+| `cahaya` | 0 | cahaya aksen di belakang caption (0–0.6) |
+| `bayang`, `keluar` | 0.5, 0.16 | kekuatan bayangan, lama memudar |
+
+Warna boleh ditulis `"aksen"` atau `"aksen2"` supaya mengikuti warna brand, atau daftar warna untuk gradasi.
+
+Caption otomatis disembunyikan selama `teks_belakang`, `teks_besar`, `kata_tersebar`, `angka_naik`, `sketsa` (termasuk kelompok caption yang kata pertamanya jatuh di rentang itu). Elemen lain bisa dipaksa menyembunyikan caption dengan `"caption": false`.
 
 ### `kamera`
 
@@ -95,11 +115,11 @@ Daftar shot: `{"mulai": 12.1, "skala": 1.2, "gerak": "potong", "durasi": 0.5, "d
 | `blur_latar` | `true` untuk kartu/kolase/judul_carousel | blur pembicara selama tampil |
 | `redup_latar` | 0.12 | penggelapan pembicara saat blur |
 | `caption` | `false` untuk teks/kata tersebar | `true` = caption tetap tampil |
-| `lapis` | `"belakang"` untuk teks_belakang | `"belakang"` = di balik orang (butuh masker) |
+| `lapis` | `"belakang"` untuk teks_belakang, orbit, angka_naik bergelombang | `"belakang"` = di balik orang (butuh masker) |
 | `sfx` | per jenis | `false` atau nama SFX (`whoosh`, `swoosh`, `pop`, `klik`, `impact`, `ding`, `riser`) |
 | `muncul` | dari transkrip | daftar waktu per kata (menimpa pencocokan otomatis) |
-| `gaya_teks` | `polos` (atau dari tema) | untuk elemen teks: `polos`, `neon` (bercahaya), `timbul` (ekstrusi 3D), `pita` (pita aksen di belakang), `garis` (tepi hitam) |
-| `animasi` | `pop` | masuk per kata: `pop`, `blur` (dari buram ke tajam), `naik` |
+| `gaya_teks` | `polos` (atau dari tema) | untuk elemen teks: `polos`, `neon` (bercahaya), `timbul` (ekstrusi 3D), `pita` (pita aksen di belakang), `garis` (tepi hitam), `pijar` (menyala, inti terang), `gradasi` (atas ke bawah), `gradasi_datar` (kiri ke kanan), `kilau` (metalik diagonal), `lembut` (cahaya tipis). `warna` boleh berupa daftar warna |
+| `animasi` | `pop` | masuk per kata: `pop`, `blur` (dari buram ke tajam), `naik`, `apung` (naik lembut), `huruf` (per huruf dari kiri) |
 
 Kata kunci caption `bertingkat`/`campur` dipilih otomatis: kata di `caption.tekan`, lalu angka, lalu kata isi terpanjang (kata fungsi seperti "yang", "dan", "kenapa", "the" dilewati); dua kata isi bersebelahan yang pendek digabung ("revenue growth").
 
@@ -163,7 +183,7 @@ Untuk panel berisi rekaman layar yang berganti isi, buat beberapa `split` beruru
 Tanpa `teks`: setiap kata yang diucapkan di rentangnya menjadi satu kartu. Dengan `teks`: kartu dipisah `|` ("Lagian|manusia asli|kan?"), tiap kartu muncul saat kata pertamanya diucapkan. `latar` (daftar warna yang bergantian), `warna_teks` (daftar, default otomatis terbaca), `font`, `ukuran` (150 px), `huruf`, `gaya_teks`, `animasi`.
 
 ### `daftar_poin`
-`item`: string atau `{"teks", "kata" | "t"}`; tiap butir muncul saat kata isinya diucapkan (otomatis dari teks butir kalau `kata`/`t` kosong). `judul` (opsional, warna aksen), `latar`: `gelap` (default) / `kertas` / `putih` / `warna` / `blur` (di atas pembicara yang diburamkan), `ukuran` (50), `x` (0.16), `y` (0.45).
+`item`: string atau `{"teks", "kata" | "t"}`; tiap butir muncul saat kata isinya diucapkan (otomatis dari teks butir kalau `kata`/`t` kosong). `judul` (opsional, warna aksen), `latar`: `gelap` (default) / `kertas` / `putih` / `warna` / `blur` (di atas pembicara yang diburamkan), `ukuran` (50), `x` (0.16), `y` (0.45). `tata: "tengah"` = butir rata tengah dan bernomor (`nomor: false` untuk tanpa nomor).
 
 ### `chip`
 Pil yang muncul satu per satu. `item`: string atau `{"teks", "ikon", "kata" | "t"}`. `gaya`: `putih` (default) / `aksen` / `gelap`. `tata`: `baris` / `grid` (2 kolom) / `tumpuk` (otomatis dari jumlah dan panjang butir). `posisi`: `dada` (default) / `atas` / `bawah` / angka 0–1. `judul` (teks kecil di atas pil, warna aksen). Caption menghindari area chip.
@@ -176,6 +196,37 @@ Pil yang muncul satu per satu. `item`: string atau `{"teks", "ikon", "kata" | "t
 
 ### `glitch`
 Ledakan pergeseran RGB + irisan horizontal selama rentangnya (0,2–0,35 dtk), `kuat` (1.0). Dipakai di potongan shot atau pergantian topik; tidak dihitung tumpang tindih.
+
+### `orbit` (butuh masker)
+`item`: string atau `{"teks" | "ikon" | "gambar", "kata" | "t", "warna"}`; satu item + `jumlah` (5) = diulang. `bentuk`: `busur` (kipas di atas kepala, default) / `putar` (cincin berputar, `laju` 16 derajat/dtk, `cincin` true). `foto: true` untuk gambar sebagai kartu foto. `ukuran` (fraksi lebar), `jari` (1.0). Ruang di atas kepala sempit → ada peringatan; pakai `chip` atau `logo`.
+
+### `angka_naik`
+`ke` (wajib), `dari` (0), `desimal`, `awalan` ("Rp"), `akhiran` ("%"), `pemisah` ("." gaya Indonesia, "," gaya Inggris), `label`. `visual`: `gelombang` (default; angka dan gelombang di belakang orang, butuh masker) / `grafik` (layar penuh) / `polos`. Angka berhenti di `ke` saat `kata` diucapkan (otomatis mencari angkanya di transkrip), atau di `tiba`. `data` (daftar angka) menggambar titik asli di grafik; tanpa `data` garisnya hanya kurva ilustrasi. `ke` dan `data` hanya dari ucapan atau user.
+
+```json
+{"jenis": "angka_naik", "mulai": 12.0, "selesai": 15.0, "ke": 30, "akhiran": "%", "kata": "tiga puluh", "label": "penjualan"}
+```
+
+### `bingkai_media`
+`gambar` atau `video` dalam kartu bulat di layar hitam (`latar`); tanpa keduanya: pembicara sendiri. `lebar` (0.66), `tinggi` (0.58), `y` (0.5), `tekstur` (nama grade). Caption pindah ke tepi bawah kartu.
+
+### `sketsa`
+`bentuk`: daftar, tiap butir muncul di `t` atau saat `kata`/`label` diucapkan:
+- `{"jenis": "siluet"}` — garis tepi orang, mengikuti gerakan (butuh masker; default kalau `bentuk` kosong);
+- `{"jenis": "kotak", "area": [x0, y0, x1, y1]}`, `{"jenis": "lingkaran", "pusat": [x, y], "jari": 0.12}`, `{"jenis": "titik", "pusat": [x, y]}`, `{"jenis": "garis", "titik": [[x, y], ...], "tutup": false}` — koordinat fraksi layar 0–1.
+Opsional per bentuk: `label`, `label_di`, `warna`, `tebal`, `lama`. `latar`: `hitam` (default; gambar terbuka di `buka`) / `video` (garis langsung di atas video). `gambar` mengganti pembicara dengan gambar user.
+
+### `jejak`
+`jumlah` (3) lingkaran "?" bernomor, atau `item`: `{"isi": "?", "ikon", "teks", "kata" | "t"}`. `posisi`: `dada` / `atas` / `bawah` / angka 0–1.
+
+### `putar_ulang`
+Kartu kaca berisi potongan video ini sendiri: `dari`, `sampai` (detik, harus sebelum elemen tampil), `teks` pendek, `lebar`, `rasio` (0.58), `bidang` (lebar bidang yang dipotong). Tanpa suara: hanya gambar yang diulang.
+
+### `kilat`
+Kebocoran cahaya hangat menyapu layar 0,3–0,5 dtk, puncaknya di tengah rentang; letakkan tepat di potongan shot. `warna`, `kuat` (1.0). Maks 1 per ±15 dtk.
+
+### `suasana`
+`lapisan`: satu atau beberapa dari `tirai` (bayangan buram di sudut), `bawah` (gelap di bawah, opsional `logo`), `cahaya` (cahaya aksen di sekitar kepala, `warna`), `debu` (`butir`). Tanpa `mulai`/`selesai` = sepanjang video. `intensitas` (1.0). Tidak dihitung sebagai grafis.
 
 ## Default animasi dan SFX
 
@@ -195,5 +246,13 @@ Ledakan pergeseran RGB + irisan horizontal selama rentangnya (0,2–0,35 dtk), `
 | bandingkan | 0.3 / 0.25 | whoosh -9 |
 | kartu_penutup | 0.3 / 0.2 | ding -10 |
 | glitch | 0.04 / 0.04 | swoosh -11 |
+| orbit | 0.3 / 0.25 | pop -8 |
+| angka_naik | 0.25 / 0.25 | whoosh -10, lalu ding -13 saat angka sampai |
+| bingkai_media | 0.35 / 0.22 | swoosh -9 |
+| sketsa | 0.1 / 0.25 | swoosh -10 |
+| jejak | 0.2 / 0.2 | pop -10 per lingkaran |
+| putar_ulang | 0.35 / 0.25 | whoosh -9 |
+| kilat | 0.04 / 0.04 | whoosh -9 |
+| suasana | 0.6 / 0.6 | — |
 
 SFX berdekatan < 0,25 dtk digabung. Hasilnya ditulis ke `build/sfx_otomatis.json` setiap `render_kreator.py` dijalankan.

@@ -80,6 +80,11 @@ Rata-rata ±12 elemen per menit, tetapi tersebar tidak merata: depan berat, teng
 | Pernyataan judul / tesis | `split` panel `kartu_judul` | judul ≤ 6 kata |
 | Angka, hitungan, kata yang ditekankan, pertanyaan retoris | `teks_besar` | |
 | Opini, pengakuan, refleksi | `grade` `hitam_putih` + opsional `bingkai` | sekali per video |
+| Pertanyaan ke penonton, kebingungan | `orbit` dengan "?" | tema lain juga boleh; butuh ruang di atas kepala |
+| Angka hasil, persentase, pertumbuhan | `angka_naik` | sampai di nilai akhir saat angkanya diucapkan |
+| "Ada tiga hal…" sebelum isinya disebut | `jejak` dengan isi "?" | sebagai pembuka daftar |
+| Merujuk ucapan tadi ("seperti yang saya bilang") | `putar_ulang` | potongan video sumber sendiri |
+| Menjelaskan bentuk, komposisi, posisi tubuh | `sketsa` | garis dulu, gambar menyusul |
 | Ajakan (komentar, follow, link) | `teks_besar` dengan `sub` | kata kunci CTA saja yang besar |
 | Kalimat penjelasan biasa | caption + `kamera` | jangan diisi grafis semua |
 

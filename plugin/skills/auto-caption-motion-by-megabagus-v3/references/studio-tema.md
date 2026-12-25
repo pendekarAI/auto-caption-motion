@@ -110,9 +110,9 @@ Kalau jenis video belum jelas dari pesan user, tebak dari isi transkrip, pakaian
 
 ## 3. Cara menanyakan ke user
 
-Tema Studio ditawarkan bersama 5 tema Kreator (SKILL.md Tahap 2). Untuk bagian Studio:
+Tema Studio ditawarkan bersama 10 tema Kreator (SKILL.md Tahap 2). Untuk bagian Studio:
 1. **Daftar tema lengkap**, dikelompokkan seperti bagian 1. Untuk setiap tema cukup tampilkan: kunci, nama, karakter visual singkat, dan "cocok untuk". Jangan dipersingkat menjadi 3–4 tema saja; user ingin melihat semua pilihan.
-2. **Rekomendasi**: 3 tema teratas dari ke-31 tema untuk jenis video user (bagian 2 untuk Studio, `kreator-tema.md` bagian 6 untuk Kreator), dengan satu kalimat alasan masing-masing.
+2. **Rekomendasi**: 3 tema teratas dari ke-36 tema untuk jenis video user (bagian 2 untuk Studio, `kreator-tema.md` bagian 7 untuk Kreator), dengan satu kalimat alasan masing-masing.
 3. **Pratinjau visual** kalau video sudah diunggah: jalankan `pratinjau_tema.py` di atas frame video user dan kirim gambarnya. Untuk menghemat waktu, boleh hanya 3 rekomendasi + 3–5 tema lain yang relevan; lembar lengkap 26 tema juga bisa (±10 detik).
 4. Pertanyaan pilihan (kalau alatnya ada): opsi = 3 rekomendasi (rekomendasi teratas diberi label "(Rekomendasi)"), user bisa mengetik kunci tema lain lewat "Other", atau memilih "serahkan ke agen AI".
 

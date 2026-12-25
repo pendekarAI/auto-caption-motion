@@ -1,0 +1,12 @@
+{
+  "tema": "bara",
+  "info": "build/info_potong.json",
+  "kata": "build/kata_potong.json",
+  "rona": "malam",
+  "efek": [
+    {"jenis": "suasana", "lapisan": ["debu"]},
+    {"jenis": "kilat", "mulai": 9.6, "selesai": 9.95},
+    {"jenis": "putar_ulang", "mulai": 16.25, "selesai": 19.1, "dari": 13.9, "sampai": 15.4, "teks": "korslet?"},
+    {"jenis": "teks_besar", "mulai": 30.5, "selesai": 31.8, "teks": "AI atau bukan"}
+  ]
+}

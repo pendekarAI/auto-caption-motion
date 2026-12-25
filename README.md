@@ -4,13 +4,13 @@
 
 Bisa dipakai di **ChatGPT / Codex**, **Google Antigravity**, dan **Claude**.
 
-![Lima tema Mode Kreator](plugin/skills/auto-caption-motion-by-megabagus-v3/assets/katalog_tema_kreator.jpg)
+![Sepuluh tema Mode Kreator](plugin/skills/auto-caption-motion-by-megabagus-v3/assets/katalog_tema_kreator.jpg)
 
-## Tiga mode, 31 tema
+## Tiga mode, 36 tema
 
 | Mode | Tema | Rasa | Cocok untuk |
 |---|---|---|---|
-| **Kreator** | 5: `kreator`, `tipografi`, `elektrik`, `neon`, `agensi` | Padat: teks raksasa di belakang kepala, kartu blur, sisipan tipografi, karaoke, glitch | Reels/TikTok/Shorts sampai 3 menit, promo, personal branding |
+| **Kreator** | 10: `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas` | Padat: teks raksasa di belakang kepala, caption bertumpuk, kartu blur, karaoke, benda mengitari kepala, angka naik | Reels/TikTok/Shorts sampai 3 menit, promo, personal branding |
 | **Studio** | 26: `editorial`, `korporat`, `eksekutif`, `tekno`, `edukasi`, `pop`, `finansial`, dan lainnya | Rapi: grafik, diagram alur, timeline, layout kartu, adegan animasi, kartu bab | Edukasi, korporat, LMS, YouTube, LinkedIn, video 1–10 menit |
 | **Gabungan** | 1 tema Studio + 1 tema Kreator | Hook gaya Kreator, isi gaya Studio | Video penjelasan yang butuh pembuka kuat |
 
@@ -90,7 +90,7 @@ Rincian per sistem dan pemecahan masalah ada di [`lingkungan.md`](plugin/skills/
 | [`references/`](plugin/skills/auto-caption-motion-by-megabagus-v3/references) | Panduan tiap mode, katalog efek, format rencana |
 | [`scripts/`](plugin/skills/auto-caption-motion-by-megabagus-v3/scripts) | Persiapan video, transkripsi, dua mesin render, audio, verifikasi |
 | [`templates/`](plugin/skills/auto-caption-motion-by-megabagus-v3/templates) | Template scene Studio dan contoh rencana Kreator |
-| [`assets/`](plugin/skills/auto-caption-motion-by-megabagus-v3/assets) | 26 keluarga font OFL dan katalog tema |
+| [`assets/`](plugin/skills/auto-caption-motion-by-megabagus-v3/assets) | 28 keluarga font OFL dan katalog tema |
 | [`AGENTS.md`](AGENTS.md) | Petunjuk untuk agen AI yang diarahkan ke repo ini |
 
 Versi ini menggabungkan auto-caption-motion v2 dan [talking-head-motion](https://github.com/pendekarAI/talking-head-motion).
