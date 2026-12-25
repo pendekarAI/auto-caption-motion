@@ -1,0 +1,22 @@
+{
+  "tema": "podium",
+  "info": "build/info_potong.json",
+  "kata": "build/kata_potong.json",
+  "caption": {"tekan": ["Nina", "pegal", "korslet", "prom", "manusia"]},
+  "efek": [
+    {"jenis": "panggung", "mulai": 0.0, "selesai": 3.3, "label": "malam ini", "judul": "Nama saya|Nina",
+     "nama": "Nina · Pembawa acara"},
+    {"jenis": "panggung", "pembicara": "avatar", "mulai": 3.3, "selesai": 6.5, "judul": "Kenapa senyumku|tidak pegal?",
+     "isi": {"jenis": "ubah", "dari": {"label": "biasanya", "teks": "Pegal", "ikon": "orang", "t": 4.7},
+             "ke": {"label": "malam ini", "teks": "Tidak pegal", "ikon": "kilat", "kata": "tidak"}}},
+    {"jenis": "panggung", "pembicara": "avatar", "mulai": 6.5, "selesai": 9.6, "judul": "Hitung dulu",
+     "isi": {"jenis": "tangga", "item": [{"teks": "Satu", "kata": "1"}, {"teks": "Dua", "kata": "2"},
+                                         {"teks": "Tiga", "kata": "3"}, {"teks": "Empat", "kata": "4"},
+                                         {"teks": "Lima", "kata": "5"}]}},
+    {"jenis": "panggung", "mulai": 9.8, "selesai": 12.4, "judul": "Kulitku|mulus sekali"},
+    {"jenis": "panggung", "pembicara": "avatar", "mulai": 23.2, "selesai": 26.4, "judul": "Kartu acaraku|juga aneh",
+     "isi": {"jenis": "kartu", "item": [{"teks": "Kosong", "ikon": "teks", "tanda": "silang", "kata": "kosong"},
+                                         {"teks": "Tanpa tulisan", "angka": "0", "kata": "tulisan"}]}},
+    {"jenis": "panggung", "mulai": 36.9, "selesai": 38.9, "judul": "Menurut kamu|aku AI?"}
+  ]
+}

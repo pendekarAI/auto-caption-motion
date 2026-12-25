@@ -4,13 +4,13 @@
 
 Bisa dipakai di **ChatGPT / Codex**, **Google Antigravity**, dan **Claude**.
 
-![Sepuluh tema Mode Kreator](plugin/skills/auto-caption-motion-by-megabagus-v3/assets/katalog_tema_kreator.jpg)
+![Dua belas tema Mode Kreator](plugin/skills/auto-caption-motion-by-megabagus-v3/assets/katalog_tema_kreator.jpg)
 
-## Tiga mode, 36 tema
+## Tiga mode, 38 tema
 
 | Mode | Tema | Rasa | Cocok untuk |
 |---|---|---|---|
-| **Kreator** | 10: `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas` | Padat: teks raksasa di belakang kepala, caption bertumpuk, kartu blur, karaoke, benda mengitari kepala, angka naik | Reels/TikTok/Shorts sampai 3 menit, promo, personal branding |
+| **Kreator** | 12: `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas`, `terakota`, `podium` | Padat: teks raksasa di belakang kepala, caption bertumpuk, kartu blur, karaoke, benda mengitari kepala, angka naik, panggung grafis (pembicara menjadi kartu atau avatar) | Reels/TikTok/Shorts sampai 3 menit, promo, personal branding |
 | **Studio** | 26: `editorial`, `korporat`, `eksekutif`, `tekno`, `edukasi`, `pop`, `finansial`, dan lainnya | Rapi: grafik, diagram alur, timeline, layout kartu, adegan animasi, kartu bab | Edukasi, korporat, LMS, YouTube, LinkedIn, video 1–10 menit |
 | **Gabungan** | 1 tema Studio + 1 tema Kreator | Hook gaya Kreator, isi gaya Studio | Video penjelasan yang butuh pembuka kuat |
 

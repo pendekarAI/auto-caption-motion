@@ -1,0 +1,23 @@
+{
+  "tema": "terakota",
+  "info": "build/info_potong.json",
+  "kata": "build/kata_potong.json",
+  "caption": {"tekan": ["Nina", "korslet", "kosong", "manusia"]},
+  "efek": [
+    {"jenis": "stiker", "mulai": 0.6, "selesai": 3.0, "teks": "Malam ini!|Aku memandu acara"},
+    {"jenis": "panggung", "mulai": 3.35, "selesai": 6.45, "judul": "Senyumku *tidak pegal?*",
+     "isi": {"jenis": "chat", "pesan": [
+       {"dari": "lawan", "teks": "Tunggu, kenapa senyumku dari tadi tidak pegal?", "t": 4.7},
+       {"dari": "saya", "teks": "Masih aman.", "t": 5.6}]}},
+    {"jenis": "judul_atas", "mulai": 9.9, "selesai": 12.3, "label": "01 · aneh", "judul": "Kulitku *mulus sekali*"},
+    {"jenis": "panggung", "mulai": 12.5, "selesai": 15.7, "label": "uji coba",
+     "isi": {"jenis": "terminal", "judul": "uji-nina", "baris": [
+       {"teks": "> minum air", "kata": "minum"}, {"teks": "- korslet", "kata": "korslet"},
+       {"teks": "+ tidak korslet", "kata": "tidak"}]}},
+    {"jenis": "panggung", "mulai": 23.2, "selesai": 26.4, "judul": "Kartu *acaraku* aneh",
+     "isi": {"jenis": "cek", "item": [{"teks": "Kosong", "kata": "kosong", "benar": false},
+                                       {"teks": "Tanpa tulisan", "kata": "tulisan", "benar": false}]}},
+    {"jenis": "stiker", "mulai": 31.8, "selesai": 33.3, "teks": "Tetap jalan", "gaya": "cap", "warna": "hijau"},
+    {"jenis": "kartu_follow", "mulai": 36.0, "selesai": 38.9, "nama": "Nina", "sub": "Pembawa acara", "klik": 37.6}
+  ]
+}

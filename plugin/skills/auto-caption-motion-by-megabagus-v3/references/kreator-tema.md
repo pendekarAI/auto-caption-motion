@@ -1,6 +1,6 @@
-# Tema Mode Kreator (10 tema) — dipelajari dari video referensi
+# Tema Mode Kreator (12 tema) — dipelajari dari video referensi
 
-Satu kunci `"tema"` di `rencana.json` mengganti palet, font, preset caption, dan gaya bawaan elemen sekaligus. Setiap tema berasal dari satu video referensi talking head 9:16. Tema 1–4 di bawah diuraikan satu per satu, tema dengan caption `susun` di bagian 5. Nilai tema bisa ditimpa per kunci (`gaya`, `caption`, atau parameter elemen).
+Satu kunci `"tema"` di `rencana.json` mengganti palet, font, preset caption, dan gaya bawaan elemen sekaligus. Setiap tema berasal dari satu video referensi talking head 9:16. Tema 1–4 di bawah diuraikan satu per satu, tema dengan caption `susun` di bagian 5, dan tema panggung di bagian 6. Nilai tema bisa ditimpa per kunci (`gaya`, `caption`, atau parameter elemen).
 
 | Tema | Referensi | Rasa | Caption | Aksen | Cocok untuk |
 |---|---|---|---|---|---|
@@ -14,6 +14,8 @@ Satu kunci `"tema"` di `rencana.json` mengganti palet, font, preset caption, dan
 | `puitis` | cerita personal berlatar gelap | sinematik, emosional | `susun` tumpuk di atas kepala, tulisan sambung merah bergilir dengan sans metalik | merah `#F0303A` | storytelling, personal brand, trailer |
 | `halo` | before/after agensi properti | ringan, informatif | `susun` tumpuk, pengantar tipis miring + kata kunci tebal miring bergradasi | koral `#FF5A4F`, benda biru muda `#9BE8F5` | properti, jasa, tanya jawab, statistik |
 | `emas` | video dakwah pendek | khidmat, hangat | `susun` alir: satu kalimat, kata naik lembut, kata kunci serif miring emas | emas `#F9C354` | kajian, refleksi, premium |
+| `terakota` | explainer produk teknologi | gelap hangat, rapi, demonstratif | `kotak`: frasa utuh dua baris Huruf Awal Kapital di kotak hitam rapat, kata kunci terakota | terakota `#E07B54` di hitam kehijauan | explainer AI/aplikasi, tutorial, berita alat |
+| `podium` | edukasi bisnis teknologi | berwibawa, bersih, premium | `redup`: satu baris kecil, kata yang belum diucapkan redup, lalu terang; kata kunci emas | emas `#F0C75A` di biru tua `#071A45`, cyan `#22E6F5` untuk pindai | edukasi bisnis, profil perusahaan, opini ahli |
 
 ## 1. tipografi (ref: Motion Typography, 35 dtk)
 
@@ -75,7 +77,25 @@ Kelima tema ini memperlakukan caption sebagai komposisi: satu kata kunci besar d
 
 Tema `agensi` juga cocok dengan `jejak` dan `daftar_poin` `tata: "tengah"`.
 
-## 6. Pemetaan ucapan → elemen baru (semua tema)
+## 6. Tema panggung: terakota dan podium
+
+Kedua tema ini menjelaskan dengan gambar tanpa kehilangan pembicara. Elemen utamanya `panggung`: video menyusut, latar gelap bercahaya terbuka, lalu judul dan satu isi grafis tampil di ruang kosongnya. Satu panggung = satu gagasan, 2,5–6 detik. Panggung yang waktunya bersambungan (jeda ≤ 0,3 dtk) disambung langsung: pembicara berpindah posisi, tidak kembali ke layar penuh.
+
+**terakota**
+- Ritme: layar penuh (hook, emosi, kalimat pribadi) ↔ panggung `kartu` (penjelasan). Jangan lebih dari 3 panggung berturut-turut tanpa kembali ke wajah.
+- Hook: `stiker` dua pita (`"Baru rilis!|Editor untuk pemula"`). Bab: `judul_atas` dengan `label` bernomor (`"01 · Pertama"`).
+- Isi yang paling cocok: `terminal`, `chat`, `notifikasi`, `jaringan`, `kartu`, `media` (rekaman layar user). Status dengan `stiker` `gaya: "cap"`.
+- Judul satu baris: tandai kata kunci dengan `*bintang*`; coret janji yang tidak berlaku dengan `~gelombang~`.
+
+**podium**
+- Dua tata letak bergantian: `lebar` (default; pembicara di kartu bergaris emas, judul di atasnya) untuk pernyataan, `avatar` untuk penjelasan bergambar besar.
+- Judul dua baris `"Baris putih|baris emas"` + `label` kecil sebagai pengantar ("dulu", "sekarang").
+- Isi yang paling cocok: `ubah` (dulu → sekarang), `cek` dengan `pindai`, `laporan`, `waktu`, `tangga`, `deret`, `tombol`.
+- Tutup dengan panggung `lebar` yang judulnya mengulang pernyataan pembuka.
+
+Tema lain juga boleh memakai `panggung`; warnanya mengikuti aksen tema, dan caption `susun`/`bertingkat` otomatis menjadi `kotak` selama panggung tampil karena bloknya terlalu besar. Pembicara yang sumbernya sangat dekat (kepala > 60% lebar frame) membuat kartunya menyempit; pakai `avatar`.
+
+## 7. Pemetaan ucapan → elemen baru (semua tema)
 
 | Isi ucapan | Elemen | Catatan |
 |---|---|---|
@@ -90,13 +110,18 @@ Tema `agensi` juga cocok dengan `jejak` dan `daftar_poin` `tata: "tengah"`.
 | Penanda bagian ("Pertama", "Kedua", "Kesimpulannya") | `teks_besar` `posisi: "atas"` | |
 | Penutup brand / nama kanal | `kartu_penutup` | 2–4 dtk terakhir |
 | Pergantian topik besar / potongan shot | `glitch` 0,2–0,35 dtk | maks 1 per ±20 dtk |
+| "Dulu… sekarang…", dari A menjadi B | `panggung` isi `ubah` atau `deret` | `deret` kalau yang berubah jumlahnya |
+| Langkah yang diperiksa satu per satu | `panggung` isi `cek` | `pindai` kalau diperiksa otomatis |
+| Percakapan, perintah ke aplikasi/AI | `panggung` isi `chat` / `terminal` | isi percakapan dari ucapan, bukan tangkapan layar karangan |
+| Rincian angka yang dijumlahkan | `panggung` isi `laporan` | angka hanya dari ucapan/user; beri `catatan: "contoh"` kalau ilustrasi |
+| "Follow…" | `kartu_follow` | `nama` dari user; jangan mengarang akun atau jumlah pengikut |
 | Pertanyaan ke penonton ("kenapa…?") | `orbit` "?" | 1,5–3 dtk, sekali atau dua kali per video |
 | Hasil atau pertumbuhan berangka | `angka_naik` | `grafik` tanpa `data` hanya kurva ilustrasi; jangan dipakai seolah data asli |
 | "Ada tiga hal" | `jejak` | lalu `daftar_poin` atau `chip` saat isinya disebut |
 | Kalimat yang butuh suasana (cerita, data gelap) | `broll` `tekstur: "cetak"` / `"grain"` | |
 
-## 7. Memilih tema
+## 8. Memilih tema
 
 - User menyebut atau memberi video referensi → pilih tema yang paling mirip, sebutkan alasannya.
-- Belum ada preferensi: promo alat/produk → `kreator` atau `elektrik`; edukasi/tips personal → `tipografi`; analisis/cerita panjang → `neon`; layanan/penawaran bisnis → `agensi`; profil/liputan → `dokumenter`; motivasi/opini tegas → `bara`; cerita personal → `puitis`; tanya jawab/hasil berangka → `halo`; kajian/refleksi → `emas`.
+- Belum ada preferensi: promo alat/produk → `kreator` atau `elektrik`; edukasi/tips personal → `tipografi`; analisis/cerita panjang → `neon`; layanan/penawaran bisnis → `agensi`; profil/liputan → `dokumenter`; motivasi/opini tegas → `bara`; cerita personal → `puitis`; tanya jawab/hasil berangka → `halo`; kajian/refleksi → `emas`; explainer aplikasi/AI → `terakota`; edukasi bisnis/opini ahli → `podium`.
 - Warna brand user boleh menggantikan `aksen` tema mana pun (`"gaya": {"aksen": "#..."}`); jangan mencampur dua tema Kreator dalam satu video. Pasangan dengan tema Studio: `gabungan.md`.

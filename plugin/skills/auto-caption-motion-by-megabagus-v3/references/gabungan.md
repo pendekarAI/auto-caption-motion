@@ -11,8 +11,8 @@ Satu render, satu linimasa, satu warna aksen. Scene Studio menyerahkan rentang w
 | Tema Studio | Tema Kreator |
 |---|---|
 | `editorial`, `minimal`, `edukasi`, `pelatihan` | `tipografi` |
-| `korporat`, `startup`, `eksekutif`, `finansial` | `agensi`, atau `halo` kalau hook-nya pertanyaan/angka |
-| `tekno`, `gaming` | `elektrik` atau `neon` |
+| `korporat`, `startup`, `eksekutif`, `finansial` | `agensi`, `podium` kalau hook-nya penjelasan ahli, atau `halo` kalau pertanyaan/angka |
+| `tekno`, `gaming` | `elektrik`, `neon`, atau `terakota` kalau hook-nya menunjukkan aplikasi |
 | `motivasi`, `olahraga` | `bara` |
 | `podcast`, `berita`, `alam` | `dokumenter` |
 | `religi`, `mewah` | `emas` |

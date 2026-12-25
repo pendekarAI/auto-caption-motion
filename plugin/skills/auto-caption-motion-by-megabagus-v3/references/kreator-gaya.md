@@ -80,6 +80,9 @@ Rata-rata ±12 elemen per menit, tetapi tersebar tidak merata: depan berat, teng
 | Pernyataan judul / tesis | `split` panel `kartu_judul` | judul ≤ 6 kata |
 | Angka, hitungan, kata yang ditekankan, pertanyaan retoris | `teks_besar` | |
 | Opini, pengakuan, refleksi | `grade` `hitam_putih` + opsional `bingkai` | sekali per video |
+| Penjelasan > 2,5 dtk yang butuh gambar (proses, daftar, perbandingan, data) | `panggung` + `isi` yang sesuai | pembicara tetap terlihat; lihat tabel isi di `kreator-rencana.md` |
+| Nama topik/bab baru saat pembicara tampil penuh | `judul_atas` | butuh ruang ≥ 10% di atas kepala |
+| Kata seru, status, vonis ("gratis", "gagal", "masih aman") | `stiker` | pita untuk sorakan, cap untuk status |
 | Pertanyaan ke penonton, kebingungan | `orbit` dengan "?" | tema lain juga boleh; butuh ruang di atas kepala |
 | Angka hasil, persentase, pertumbuhan | `angka_naik` | sampai di nilai akhir saat angkanya diucapkan |
 | "Ada tiga hal…" sebelum isinya disebut | `jejak` dengan isi "?" | sebagai pembuka daftar |

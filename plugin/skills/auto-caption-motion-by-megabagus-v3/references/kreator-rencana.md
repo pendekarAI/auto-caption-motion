@@ -25,7 +25,7 @@ Contoh lengkap 15 elemen: `templates/rencana_kreator.json`; tema lain `templates
 
 | Kunci | Default | Arti |
 |---|---|---|
-| `tema` | `"kreator"` | `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas` — paket palet + font + caption + gaya elemen (lihat `kreator-tema.md`). Kunci lain di bawah menimpa nilai tema |
+| `tema` | `"kreator"` | `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas`, `terakota`, `podium` — paket palet + font + caption + gaya elemen (lihat `kreator-tema.md`). Kunci lain di bawah menimpa nilai tema |
 | `info` | `build/info.json` | isi `build/info_potong.json` kalau hening dipotong |
 | `kata` | `build/kata.json` | isi `build/kata_potong.json` kalau hening dipotong |
 | `subjek` | `build/subjek.json` | dari `subjek.py lacak` |
@@ -64,8 +64,8 @@ Nama font = nama file di `assets/fonts` tanpa `-tebal.ttf` (mis. `bebas-neue`, `
 | Kunci | Default | Arti |
 |---|---|---|
 | `aktif` | `true` | |
-| `gaya` | `"pil"` (atau dari tema) | `pil` (pil gelap), `polos` (teks bayangan), `bertingkat` (kata kecil + kata kunci besar per kata), `karaoke` (huruf besar bergaris tepi, kata aktif berwarna `sorot`), `campur` (satu baris, kata kunci lebih besar), `susun` (komposisi kata kunci besar rapat, lihat bawah) |
-| `maks_kata`, `maks_huruf` | per gaya: pil 2/16, polos 3/20, bertingkat 5/34, karaoke 4/24, campur 3/22, susun 5/30 | ukuran kelompok |
+| `gaya` | `"pil"` (atau dari tema) | `pil` (pil gelap), `polos` (teks bayangan), `bertingkat` (kata kecil + kata kunci besar per kata), `karaoke` (huruf besar bergaris tepi, kata aktif berwarna `sorot`), `campur` (satu baris, kata kunci lebih besar), `susun` (komposisi kata kunci besar rapat, lihat bawah), `kotak` (frasa dua baris di kotak rapat), `redup` (satu baris; kata redup lalu terang saat diucapkan) |
+| `maks_kata`, `maks_huruf` | per gaya: pil 2/16, polos 3/20, bertingkat 5/34, karaoke 4/24, campur 3/22, susun 5/30, kotak 7/36, redup 5/32 | ukuran kelompok |
 | `font_kunci`, `warna_kunci` | dari `gaya` | font dan warna kata kunci (bertingkat/campur) |
 | `gaya_kunci` | `polos` | `polos`, `timbul`, `pita`, `neon` untuk kata kunci; `susun` memakai `polos`, `pijar`, `gradasi`, `gradasi_datar`, `kilau`, `lembut` |
 | `gaya_tekan` | sama dengan `gaya_kunci` | gaya kata kunci yang berupa angka atau ada di `tekan` (tema tipografi: `pita`) |
@@ -92,6 +92,8 @@ Nama font = nama file di `assets/fonts` tanpa `-tebal.ttf` (mis. `bebas-neue`, `
 | `titik` | `false` | titik akhir kalimat berwarna |
 | `cahaya` | 0 | cahaya aksen di belakang caption (0–0.6) |
 | `bayang`, `keluar` | 0.5, 0.16 | kekuatan bayangan, lama memudar |
+
+**Gaya `kotak`**: `latar` (`#0C0D0CEB`), `huruf` (`judul` = Huruf Awal Kapital), `warna_kata` (`{"berhasil": "#7FA35E"}` untuk kata tertentu), `kunci_otomatis` (true; satu kata kunci per frasa diwarnai kalau tidak ada kata `tekan`).
 
 Warna boleh ditulis `"aksen"` atau `"aksen2"` supaya mengikuti warna brand, atau daftar warna untuk gradasi.
 
@@ -228,6 +230,55 @@ Kebocoran cahaya hangat menyapu layar 0,3–0,5 dtk, puncaknya di tengah rentang
 ### `suasana`
 `lapisan`: satu atau beberapa dari `tirai` (bayangan buram di sudut), `bawah` (gelap di bawah, opsional `logo`), `cahaya` (cahaya aksen di sekitar kepala, `warna`), `debu` (`butir`). Tanpa `mulai`/`selesai` = sepanjang video. `intensitas` (1.0). Tidak dihitung sebagai grafis.
 
+### `panggung` (butuh masker kalau kepala menembus kartu)
+| Kunci | Default | Isi |
+|---|---|---|
+| `pembicara` | `kartu` (`podium`: `lebar`) | `kartu` = kartu kecil di bawah, kepala keluar dari tepi atas; `lebar` = kartu melintang; `avatar` = lingkaran kecil di atas + gelombang suara |
+| `judul` | — | `"satu *dua*"` (bintang = warna aksen), `~kata~` dicoret merah, `|` = baris baru. Dua baris tanpa bintang → baris terakhir beraksen |
+| `label`, `ikon` | — | tulisan kecil di atas judul, ikon di kiri baris pertama |
+| `isi` | — | satu objek dari tabel di bawah |
+| `tembus` | true | false = kepala tetap di dalam kartu, tanpa masker |
+| `nama` | — | nama/jabatan kecil di sudut kartu |
+| `zoom` | otomatis | pembesaran pembicara di dalam kartu |
+| `latar_panggung`, `cahaya`, `lantai` | dari tema | warna dasar, warna cahaya, `grid` / `perspektif` / `polos` |
+
+Portrait: isi di atas kartu (`avatar`: di tengah). Landscape: isi di kiri, pembicara di kanan. Isi yang terlalu tinggi mengecil sendiri; untuk `kartu`/`lebar` pakai maks 3–4 butir, `avatar` maks 6.
+
+| `isi.jenis` | Data | Tambahan |
+|---|---|---|
+| `chat` | `pesan`: `[{"dari": "saya" \| "lawan", "teks"}]` | titik mengetik sebelum pesan `lawan` |
+| `terminal` | `baris`: awalan `> ` diketik, `+ ` hijau, `- ` merah, `v ` lolos, `x ` gagal | `judul` jendela |
+| `cek` | `item`: `[{"teks", "benar": false}]` | `judul`; `pindai: "AI"` = garis turun mencentang semuanya |
+| `ubah` | `dari`, `ke`: `{"label", "teks", "ikon" \| "gambar"}` | kartu kiri meredup saat kanan muncul |
+| `waktu` | `titik`: `[{"label": "2024", "teks", "sini": true}]` | `sini` boleh teks penanda sendiri |
+| `tangga` | `item` 3–5 | `ikon` yang melompat naik |
+| `jaringan` | `pusat` (teks/`ikon`/`gambar`), `item` 1–6 ber-`ikon` | `arah: "masuk"` |
+| `notifikasi` | `item`: `[{"teks", "sub", "ikon"}]` | `tombol`: `["Tolak", "Izinkan"]`, `pilih`, `t_klik` |
+| `kartu` | `item` 2–4: `teks`, `ikon` \| `gambar` \| `angka`, `sub`, `tanda`: `cek`/`silang` | `sorot`: indeks yang disorot (mulai 0) |
+| `deret` | `jumlah`, `aktif` (sisa), `ikon` \| `gambar` | `label`: `["5 orang", "tinggal 2"]` |
+| `laporan` | `baris`: `[{"teks", "nilai": "Rp 120 juta"}]`, `total` | `catatan`, `salah: "Hitungannya salah"` = dilingkari + cap |
+| `tombol` | `teks` | ditekan kursor |
+| `media` | `gambar` atau `video` user, `rasio` (0.6) | `keterangan` sumber |
+
+Butir muncul saat `kata` (atau teksnya) diucapkan, atau di `t`. Kejadian di dalam isi memakai pola yang sama: `t_<nama>` (detik) atau `kata_<nama>` (kata pemicu) untuk `pindai`, `sorot`, `aktif`, `total`, `salah`, `tombol`, `klik`.
+
+```json
+{"jenis": "panggung", "pembicara": "avatar", "mulai": 12.0, "selesai": 16.5, "judul": "Tugasnya|ngetes aplikasi",
+ "isi": {"jenis": "cek", "pindai": "AI", "kata_pindai": "bantu", "item": ["Tampilan", "Data", "Laporan"]}}
+```
+
+### `judul_atas`
+`judul`, `label`, `ikon` (sama seperti `panggung`), `gelap` (0.72, penggelapan bagian atas video). Ruang di atas kepala < 10% → judul pindah ke bawah dengan peringatan.
+
+### `stiker`
+`teks` (`|` = pita kedua putih), `gaya`: `pita` / `cap`, `warna` (`aksen`, `merah`, `hijau`, `putih`, hex), `putar` (-5), `x`, `y` (0–1), `ukuran` (66). Tanpa posisi: di atas kepala, atau di badan kalau tidak muat. Isi stiker mengulang kata yang diucapkan; jangan menambah klaim.
+
+### `kartu_follow`
+`nama` (wajib, dari user), `sub`, `avatar` (default: wajah pembicara), `topik` (daftar pendek), `tombol` ("Ikuti"), `sudah` ("Mengikuti"), `klik` (detik) atau `kata_klik`.
+
+### `catatan`
+`teks`, `y` (0.885), `ukuran` (30). Tidak dihitung sebagai grafis.
+
 ## Default animasi dan SFX
 
 | Jenis | masuk / keluar (dtk) | SFX otomatis |
@@ -254,5 +305,10 @@ Kebocoran cahaya hangat menyapu layar 0,3–0,5 dtk, puncaknya di tengah rentang
 | putar_ulang | 0.35 / 0.25 | whoosh -9 |
 | kilat | 0.04 / 0.04 | whoosh -9 |
 | suasana | 0.6 / 0.6 | — |
+| panggung | 0.45 / 0.4 | swoosh -9, lalu pop -13 per butir |
+| judul_atas | 0.2 / 0.2 | pop -9 |
+| stiker | 0.16 / 0.16 | impact -12 |
+| kartu_follow | 0.4 / 0.3 | whoosh -10, klik -8 |
+| catatan | 0.25 / 0.2 | — |
 
 SFX berdekatan < 0,25 dtk digabung. Hasilnya ditulis ke `build/sfx_otomatis.json` setiap `render_kreator.py` dijalankan.

@@ -1,6 +1,6 @@
 ---
 name: auto-caption-motion-by-megabagus-v3
-description: "Mengedit video raw orang bicara ke kamera (talking head) menjadi video siap tayang maksimal 10 menit: hening dipotong, caption animasi dari suara, motion graphics yang muncul saat kata diucapkan, efek kamera, SFX, musik, dan SRT. Punya 36 tema dalam tiga mode. Mode Kreator untuk Reels/TikTok: teks raksasa di belakang kepala, caption bertumpuk, kartu UI, karaoke, angka naik. Mode Studio untuk korporat, edukasi, YouTube: grafik, diagram, timeline, layout, adegan animasi, kartu bab. Mode Gabungan: hook Kreator lalu isi Studio. Gunakan setiap kali user mengunggah atau menyebut video orang bicara dan ingin ditambah caption, subtitle animasi, motion graphic, zoom, atau diedit gaya Reels/TikTok/YouTube, misalnya 'edit video talking head ini', 'auto caption dan zoom', 'teks di belakang kepala', meskipun tidak menyebut nama skill. Pakai versi ini, bukan auto-caption v2 atau talking-head-motion, kecuali user menyebutnya. Hanya subtitle polos: auto-subtitle. Bahasa Indonesia."
+description: "Mengedit video raw orang bicara ke kamera (talking head) menjadi video siap tayang maksimal 10 menit: hening dipotong, caption animasi dari suara, motion graphics yang muncul saat kata diucapkan, efek kamera, SFX, musik, dan SRT. Punya 38 tema dalam tiga mode. Mode Kreator untuk Reels/TikTok: teks raksasa di belakang kepala, caption bertumpuk, kartu UI, karaoke, panggung grafis. Mode Studio untuk korporat, edukasi, YouTube: grafik, diagram, timeline, layout, adegan animasi, kartu bab. Mode Gabungan: hook Kreator lalu isi Studio. Gunakan setiap kali user mengunggah atau menyebut video orang bicara dan ingin ditambah caption, subtitle animasi, motion graphic, zoom, atau diedit gaya Reels/TikTok/YouTube, misalnya 'edit video talking head ini', 'auto caption dan zoom', 'teks di belakang kepala', meskipun tidak menyebut nama skill. Pakai versi ini, bukan auto-caption v2 atau talking-head-motion, kecuali user menyebutnya. Hanya subtitle polos: auto-subtitle. Bahasa Indonesia."
 ---
 
 # Auto Caption Motion by Megabagus v3
@@ -15,9 +15,9 @@ Persiapan, transkripsi, potong hening, pelacakan wajah, audio, dan verifikasi sa
 
 | | **Mode Kreator** | **Mode Studio** | **Mode Gabungan** |
 |---|---|---|---|
-| Tema | 10: `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas` | 26: `editorial`, `korporat`, `tekno`, `pop`, ... | 1 tema Studio + 1 tema Kreator |
+| Tema | 12: `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas`, `terakota`, `podium` | 26: `editorial`, `korporat`, `tekno`, `pop`, ... | 1 tema Studio + 1 tema Kreator |
 | Rasa | Padat, personal, grafis meledak di kata pemicunya | Rapi, tenang, menjelaskan; transisi menunggu kalimat selesai | Hook gaya Kreator, isi gaya Studio |
-| Andalan | Teks di belakang kepala, kartu berlatar blur, sisipan tipografi, layar satu kata, chip, sebelum/sesudah, bingkai kertas, glitch, caption bertumpuk, benda mengitari kepala, angka naik, garis siluet | Grafik, diagram alur, timeline, peta konsep, tiga panel, layout kartu, adegan layar penuh, bab + progres | Keduanya, bergantian di batas kalimat |
+| Andalan | Teks di belakang kepala, kartu berlatar blur, sisipan tipografi, layar satu kata, chip, sebelum/sesudah, bingkai kertas, glitch, caption bertumpuk, benda mengitari kepala, angka naik, garis siluet, panggung (pembicara menjadi kartu/avatar, isi grafis di ruang kosongnya) | Grafik, diagram alur, timeline, peta konsep, tiga panel, layout kartu, adegan layar penuh, bab + progres | Keduanya, bergantian di batas kalimat |
 | Cocok untuk | Reels/TikTok/Shorts ≤ 3 menit, promo, personal branding | Edukasi, korporat, LMS, YouTube, LinkedIn, video 1–10 menit | Video penjelasan yang butuh pembuka kuat |
 | Reframe landscape → portrait | Tidak | Ya | Tidak |
 | Mesin | `scripts/render_kreator.py` | `scene.py` (salinan `templates/scene_studio.py`) + `scripts/render_studio.py` | Mesin Studio yang memanggil mesin Kreator |
@@ -47,7 +47,7 @@ Jumlah frame hasil sama persis dengan `frames` di `info_potong.json` (atau `info
 |---|---|
 | `references/lingkungan.md` | Pertama kali di komputer baru, atau saat ada galat: dependensi, model, Windows, memori |
 | `references/jalur-bersama.md` | Semua mode: perintah Tahap 1, 3, 4, 5, 8 dan pemecahan masalahnya |
-| `references/kreator-*.md` | Mode Kreator: `alur` (langkah), `tema` (10 tema), `gaya` (ritme dan pemetaan ucapan), `rencana` (format JSON) |
+| `references/kreator-*.md` | Mode Kreator: `alur` (langkah), `tema` (12 tema), `gaya` (ritme dan pemetaan ucapan), `rencana` (format JSON) |
 | `references/studio-*.md` | Mode Studio: `alur` (langkah + kunci narasi), `tema` (26 tema), `kamera-dan-animasi` (katalog efek), `caption`, `render` (format JSON, jebakan) |
 | `references/gabungan.md` | Mode Gabungan |
 | `scripts/siapkan_sumber.py`, `transkripsi.py`, `potong_hening.py`, `subjek.py` | Persiapan. `subjek.py lacak` menulis `subjek.json` (Kreator) dan `wajah.json` (Studio) sekaligus |
@@ -77,7 +77,7 @@ Ikuti urutannya. Jangan render penuh sebelum transkrip dicek dan frame pratinjau
 
 Tanyakan hanya yang belum jelas, pakai pilihan ganda kalau alatnya ada, dan sertakan opsi "serahkan ke agen AI". **Tema ditanyakan paling awal** karena menentukan mode, mesin, dan karakter seluruh video.
 
-**(1) Tema.** Tampilkan kedua kelompok lengkap di bawah ini (jangan dipangkas; user ingin melihat semua pilihan), kirim kedua gambar katalog, lalu beri **3 rekomendasi dari ke-36 tema** beserta alasannya. Rekomendasi boleh lintas mode. Di alat pilihan ganda, opsinya adalah 3 rekomendasi itu; tema lain diketik lewat "Other".
+**(1) Tema.** Tampilkan kedua kelompok lengkap di bawah ini (jangan dipangkas; user ingin melihat semua pilihan), kirim kedua gambar katalog, lalu beri **3 rekomendasi dari ke-38 tema** beserta alasannya. Rekomendasi boleh lintas mode. Di alat pilihan ganda, opsinya adalah 3 rekomendasi itu; tema lain diketik lewat "Other".
 
 *Tema Kreator (Reels/TikTok, padat):*
 
@@ -93,6 +93,8 @@ Tanyakan hanya yang belum jelas, pakai pilihan ganda kalau alatnya ada, dan sert
 | `puitis` | sans rapat + tulisan sambung merah, kartu media di layar hitam | storytelling, personal brand, trailer |
 | `halo` | kata miring bergradasi, benda mengitari kepala, angka naik | properti, jasa, tanya jawab, hasil/statistik |
 | `emas` | kalimat mengalir, kata kunci serif emas, suasana hangat | kajian, refleksi, premium |
+| `terakota` | panggung gelap, pembicara jadi kartu dengan kepala menembus tepi, aksen terakota, caption kotak | explainer produk/AI, tutorial aplikasi, berita alat |
+| `podium` | biru tua + emas, kartu lebar bergantian avatar bulat, caption redup lalu terang | edukasi bisnis, profil perusahaan, opini ahli |
 
 *Tema Studio (menjelaskan, rapi):*
 

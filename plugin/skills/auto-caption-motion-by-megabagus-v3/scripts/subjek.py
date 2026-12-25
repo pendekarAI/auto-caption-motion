@@ -326,6 +326,8 @@ def butuh_masker(e):
     j, lapis = e.get("jenis"), e.get("lapis")
     if lapis == "belakang" or j == "teks_belakang":
         return True
+    if j == "panggung":       # kepala menembus tepi atas kartu
+        return e.get("pembicara", "kartu") == "kartu" and e.get("tembus", True)
     if j == "sketsa":
         return any((b if isinstance(b, dict) else {}).get("jenis") == "siluet" for b in e.get("bentuk") or
                    [{"jenis": "siluet"}])
@@ -336,6 +338,8 @@ def rentang_dari_rencana(path, durasi):
     R = json.load(open(path, encoding="utf-8"))
     out = []
     for e in R.get("efek", []):
+        if R.get("tema") == "podium" and e.get("jenis") == "panggung":
+            e = {"pembicara": "lebar", **e}
         if butuh_masker(e):
             out.append((max(0.0, float(e["mulai"]) - 0.15), min(durasi, float(e["selesai"]) + 0.15)))
     out.sort()
