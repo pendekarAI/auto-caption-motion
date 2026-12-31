@@ -7,8 +7,8 @@ impact (angka/kalimat kunci), ding (kesimpulan), riser (membangun ketegangan, 1,
 glitch (pergantian topik dengan layar bergeser).
 Semua WAV 48 kHz stereo 16-bit, puncak ±-6 dBFS, deterministik (seed tetap).
 
-Ini SFX sintetis yang sederhana. Biasanya dijalankan lewat pustaka_sfx.py, yang memakai rekaman di
-assets/sfx kalau ada dan hanya mengambil dari sini untuk yang tidak ada.
+Ini SFX sintetis yang sederhana. Biasanya dijalankan lewat pustaka_sfx.py, yang memakai rekaman asli
+bawaan skill dan hanya mengambil dari sini untuk yang tidak ada.
 
 Pemakaian:
   python buat_sfx.py --out build/sfx

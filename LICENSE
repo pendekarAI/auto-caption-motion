@@ -63,6 +63,13 @@ licensed under the SIL Open Font License 1.1 (LICENSES/OFL-1.1.txt), not under
 the terms above. Each font's copyright notice is listed in
 assets/fonts/HAK-CIPTA.txt.
 
+The sound effect recordings in
+plugin/skills/auto-caption-motion-by-megabagus-v3/assets/sfx/ come from the
+Artlist "100 SFX Bundle" giveaway (https://artlist.io). They remain the property
+of Artlist and its licensors and are NOT licensed under the terms above. The
+original file names are listed in assets/pustaka_sfx.json. Check Artlist's terms
+before using or redistributing these files outside this skill.
+
 The person-segmentation model (u2net_human_seg.onnx, from
 https://github.com/danielgatis/rembg) and the face detector
 (version-RFB-320.onnx, MIT, from

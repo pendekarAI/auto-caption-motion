@@ -107,7 +107,7 @@ python <SKILL>/scripts/pustaka_sfx.py siapkan --rencana rencana.json --rencana b
 python <SKILL>/scripts/susun_musik.py --durasi <durasi> --out build/musik_loop.wav "Musik Latar.mp3"
 ```
 
-Baris pertama memakai rekaman di `assets/sfx/` kalau ada, selain itu SFX sintetis (`sfx.md`). Mode Studio tanpa `--rencana build/sfx_otomatis.json`; Gabungan ditambah `--rencana rencana_kreator.json`.
+Baris pertama memakai rekaman SFX bawaan skill (`sfx.md`). Mode Studio tanpa `--rencana build/sfx_otomatis.json`; Gabungan ditambah `--rencana rencana_kreator.json`.
 
 `<durasi>` diambil dari kunci `durasi` di `info_potong.json`. Campur sesuai mode:
 

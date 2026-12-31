@@ -84,7 +84,7 @@ Agen akan memilihkan tema (atau memakai pilihan Anda), menampilkan transkrip unt
 
 - **ffmpeg** dan **Python 3.10+** dengan `numpy`, `Pillow`, `onnxruntime`, dan `faster-whisper`. Tidak perlu GPU atau PyTorch; OpenCV opsional.
 - Model yang diunduh sekali, **dengan izin Anda**: `u2net_human_seg.onnx` (±168 MB) untuk teks di belakang kepala, `version-RFB-320.onnx` (±1,2 MB) untuk posisi wajah, dan Whisper `small` (±480 MB) untuk transkripsi. Tanpa Whisper, Anda bisa memberi file SRT.
-- SFX dibuat sintetis oleh skrip. Rekaman SFX tidak disertakan; Anda bisa memakai file sendiri.
+- 100 rekaman SFX sudah disertakan, jadi tidak ada SFX yang perlu diunduh. Anda juga bisa memakai file sendiri.
 - Video sumber: MP4/MOV/MKV, portrait atau landscape, hasil akhir maksimal 10 menit.
 
 Rincian per sistem dan pemecahan masalah ada di [`lingkungan.md`](plugin/skills/auto-caption-motion-by-megabagus-v3/references/lingkungan.md).
@@ -97,7 +97,7 @@ Rincian per sistem dan pemecahan masalah ada di [`lingkungan.md`](plugin/skills/
 | [`references/`](plugin/skills/auto-caption-motion-by-megabagus-v3/references) | Panduan tiap mode, katalog efek, format rencana |
 | [`scripts/`](plugin/skills/auto-caption-motion-by-megabagus-v3/scripts) | Persiapan video, transkripsi, dua mesin render, audio, verifikasi |
 | [`templates/`](plugin/skills/auto-caption-motion-by-megabagus-v3/templates) | Template scene Studio dan contoh rencana Kreator |
-| [`assets/`](plugin/skills/auto-caption-motion-by-megabagus-v3/assets) | 28 keluarga font OFL dan katalog tema |
+| [`assets/`](plugin/skills/auto-caption-motion-by-megabagus-v3/assets) | 28 keluarga font OFL, 100 rekaman SFX, dan katalog tema |
 | [`AGENTS.md`](AGENTS.md) | Petunjuk untuk agen AI yang diarahkan ke repo ini |
 
 Versi ini menggabungkan auto-caption-motion v2 dan [talking-head-motion](https://github.com/pendekarAI/talking-head-motion).
@@ -106,4 +106,4 @@ Versi ini menggabungkan auto-caption-motion v2 dan [talking-head-motion](https:/
 
 Dikembangkan oleh **Mega Bagus Herlambang** · [megabagus.id](https://megabagus.id) · [github.com/pendekarAI](https://github.com/pendekarAI)
 
-<sub>**Lisensi.** Hanya untuk pemakaian non-komersial, termasuk video yang diedit dengannya. Kode: PolyForm Noncommercial 1.0.0. Panduan dan katalog: CC BY-NC 4.0. Font: SIL OFL 1.1. Pemakaian komersial perlu izin tertulis. Detail di [LICENSE](LICENSE).</sub>
+<sub>**Lisensi.** Hanya untuk pemakaian non-komersial, termasuk video yang diedit dengannya. Kode: PolyForm Noncommercial 1.0.0. Panduan dan katalog: CC BY-NC 4.0. Font: SIL OFL 1.1. Rekaman SFX: hak Artlist, di luar lisensi repo ini. Pemakaian komersial perlu izin tertulis. Detail di [LICENSE](LICENSE).</sub>

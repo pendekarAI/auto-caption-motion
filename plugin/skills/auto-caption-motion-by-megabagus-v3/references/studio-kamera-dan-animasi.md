@@ -171,7 +171,7 @@ Ini pilihan, bukan daftar centang. Pilih yang cocok dengan isi dan jaga kesatuan
 ## 9. SFX, musik, dan mixing
 
 - Suara pembicara selalu dominan dan tidak diubah tempo, kata, maupun jedanya. Pemrosesan hanya high-pass ringan dan gain linear ke target loudness.
-- SFX hemat dan di bawah suara: `pop` (kata kunci/ikon muncul), `klik` (poin daftar), `swoosh` (grafis/layout masuk), `whoosh` (whip/pindah topik), `impact` (angka/punchline + shake), `ding` (kesimpulan), `riser` (membangun ketegangan sebelum reveal). Tidak di setiap grafis. Bunyi nyata sesuai ucapan (mengetik, foto, hujan) dari katalog rekaman: `sfx.md`.
+- SFX hemat dan di bawah suara: `pop` (kata kunci/ikon muncul), `klik` (poin daftar), `swoosh` (grafis/layout masuk), `whoosh` (whip/pindah topik), `impact` (angka/punchline + shake), `ding` (kesimpulan), `riser` (membangun ketegangan sebelum reveal). Tidak di setiap grafis. Bunyi nyata sesuai ucapan (mengetik, foto, hujan) dari pustaka bawaan: `sfx.md`.
 - Musik opsional, jauh di bawah suara (default 20 dB di bawah target suara) dan di-duck saat ada suara. Loop memakai crossfade (`susun_musik.py`). Fade-out 2,5 detik di akhir.
 - Selaraskan beberapa aksen animasi dengan beat musik bila pas dengan ucapan.
 - Audio berakhir tepat di detik terakhir video, tanpa clipping, distorsi, atau perubahan volume mendadak.

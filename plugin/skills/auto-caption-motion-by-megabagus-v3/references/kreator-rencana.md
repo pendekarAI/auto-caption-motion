@@ -40,7 +40,7 @@ Contoh lengkap 15 elemen: `templates/rencana_kreator.json`; tema lain `templates
 | `rona` | tanpa | warna seluruh video: `"krem"` (hangat pudar), `"emas"` (hangat pekat), `"malam"` (gelap kebiruan), nama `grade` lain, atau `{"gaya": "krem", "kuat": 0.7}`. Tidak pernah aktif sendiri; sebutkan ke user kalau dipakai |
 | `lensa` | 0 | 0–1: tepi atas/bawah sedikit buram dengan pergeseran warna seperti lensa lama; caption dan grafis tetap tajam. Tidak pernah aktif sendiri; sebutkan ke user kalau dipakai. Render ±1,6× lebih lama |
 | `sfx` | `"otomatis"` | `"mati"` untuk tanpa SFX otomatis |
-| `sfx_manual` | `[]` | tambahan `{"t": 3.2, "file": "ding", "db": -10}`; `file` boleh id katalog rekaman (`ketik`, `kamera`, ...), lihat `sfx.md` |
+| `sfx_manual` | `[]` | tambahan `{"t": 3.2, "file": "ding", "db": -10}`; `file` boleh id pustaka bawaan (`ketik`, `kamera`, ...), lihat `sfx.md` |
 | `efek` | `[]` | daftar elemen |
 
 ### `gaya`
@@ -126,7 +126,7 @@ Daftar shot: `{"mulai": 12.1, "skala": 1.2, "gerak": "potong", "durasi": 0.5, "d
 | `redup_latar` | 0.12 | penggelapan pembicara saat blur |
 | `caption` | `false` untuk teks/kata tersebar | `true` = caption tetap tampil |
 | `lapis` | `"belakang"` untuk teks_belakang, orbit, angka_naik bergelombang | `"belakang"` = di balik orang (butuh masker) |
-| `sfx` | per jenis | `false` atau nama SFX (`whoosh`, `swoosh`, `pop`, `klik`, `impact`, `ding`, `riser`, `glitch`) atau id katalog rekaman (`sfx.md`) |
+| `sfx` | per jenis | `false` atau nama SFX (`whoosh`, `swoosh`, `pop`, `klik`, `impact`, `ding`, `riser`, `glitch`) atau id pustaka bawaan (`sfx.md`) |
 | `muncul` | dari transkrip | daftar waktu per kata (menimpa pencocokan otomatis) |
 | `gaya_teks` | `polos` (atau dari tema) | untuk elemen teks: `polos`, `neon` (bercahaya), `timbul` (ekstrusi 3D), `pita` (pita aksen di belakang), `garis` (tepi hitam), `pijar` (menyala, inti terang), `gradasi` (atas ke bawah), `gradasi_datar` (kiri ke kanan), `kilau` (metalik diagonal), `lembut` (cahaya tipis). `warna` boleh berupa daftar warna |
 | `animasi` | `pop` | masuk per kata: `pop`, `blur` (dari buram ke tajam), `naik`, `apung` (naik lembut), `huruf` (per huruf dari kiri) |

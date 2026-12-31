@@ -1,6 +1,6 @@
 {
  "nama": "Artlist 100 SFX Bundle",
- "catatan": "Audio tidak disertakan di repo ini. Kalau tersedia, letaknya assets/sfx/<id>.ogg dengan garis waktu yang sama dengan rekaman aslinya (kolom file).",
+ "catatan": "Audio ada di assets/sfx/<id>.ogg, dikompres dari paket giveaway 100 SFX Bundle Artlist. file = nama rekaman aslinya.",
  "peran": {
   "whoosh": {
    "tenang": [

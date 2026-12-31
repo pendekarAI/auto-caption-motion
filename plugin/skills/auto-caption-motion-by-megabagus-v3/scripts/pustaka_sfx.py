@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Siapkan SFX untuk video ini: rekaman di assets/sfx kalau ada, ditambah sintetis untuk yang tidak ada.
+Siapkan SFX untuk video ini: rekaman asli bawaan skill (100 SFX), ditambah sintetis untuk yang tidak ada.
 
 Katalog: assets/pustaka_sfx.json (id, file, kapan dipakai, titik potong). Audio: assets/sfx/<id>.ogg.
 

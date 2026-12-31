@@ -58,7 +58,7 @@ Jumlah frame hasil sama persis dengan `frames` di `info_potong.json` (atau `info
 | `references/kreator-*.md` | Mode Kreator: `alur` (langkah), `tema` (13 tema), `gaya` (ritme dan pemetaan ucapan), `rencana` (format JSON) |
 | `references/studio-*.md` | Mode Studio: `alur` (langkah + kunci narasi), `tema` (26 tema), `kamera-dan-animasi` (katalog efek), `caption`, `render` (format JSON, jebakan) |
 | `references/gabungan.md` | Mode Gabungan |
-| `references/sfx.md` | Memilih SFX: sintetis bawaan, rekaman milik user, dan katalog rekaman opsional (`assets/sfx/`) |
+| `references/sfx.md` | Memilih SFX dari 100 rekaman bawaan (`assets/sfx/`) |
 | `scripts/siapkan_sumber.py`, `transkripsi.py`, `potong_hening.py`, `subjek.py` | Persiapan. `subjek.py lacak` menulis `subjek.json` (Kreator) dan `wajah.json` (Studio) sekaligus |
 | `scripts/deteksi_wajah.py` | Cadangan untuk Studio kalau model ONNX tidak ada (butuh OpenCV) |
 | `scripts/render_kreator.py` | Mesin Kreator: `--cek`, `--frame`, `--only`, render penuh |
@@ -174,7 +174,7 @@ Prinsip yang berlaku di semua mode:
 4. Grafis tidak menutupi mulut atau mata, kecuali layar penuh atau latar blur yang disengaja.
 5. Jenis elemen yang sama paling banyak dua kali berturut-turut.
 6. Pencacahan muncul butir per butir saat diucapkan; angka penting dibuat besar.
-7. Kalimat yang menyebut bunyi, benda, atau tempat nyata boleh diberi SFX rekaman (`references/sfx.md`), hanya kalau filenya tersedia dan memperkuat ucapannya.
+7. Kalimat yang menyebut bunyi, benda, atau tempat nyata boleh diberi SFX dari pustaka bawaan (`references/sfx.md`), hanya kalau memperkuat ucapannya.
 
 Video > 60 detik: tampilkan ringkasan rencana (waktu → ucapan → elemen) ke user, lalu lanjut tanpa menunggu kecuali user minta meninjau dulu.
 
@@ -194,7 +194,7 @@ Lihat `build/pratinjau/lembar.png` sendiri, di puncak setiap elemen: ejaan, kete
 
 Perintah lengkap di `references/jalur-bersama.md` bagian 6–8.
 
-1. `pustaka_sfx.py siapkan` (rekaman di `assets/sfx/` kalau ada, selain itu sintetis), `susun_musik.py` (kalau ada musik), lalu `campur_audio.py`. Sumber SFX: Kreator `build/sfx_otomatis.json`, Studio `rencana.json`, Gabungan keduanya.
+1. `pustaka_sfx.py siapkan` (100 rekaman SFX bawaan skill), `susun_musik.py` (kalau ada musik), lalu `campur_audio.py`. Sumber SFX: Kreator `build/sfx_otomatis.json`, Studio `rencana.json`, Gabungan keduanya.
 2. Render penuh di background. Terhenti → jalankan perintah yang sama; chunk yang sudah jadi dilewati.
 3. `verifikasi_video.py` harus **LOLOS**, lalu lihat contact sheet-nya. LOLOS hanya berarti tidak ada masalah teknis.
 4. Ekspor SRT dari `kata_potong.json`.

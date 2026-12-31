@@ -1,15 +1,12 @@
-# SFX: sintetis dan rekaman
+# SFX: 100 rekaman bawaan
 
-Versi GitHub skill ini **tidak menyertakan file rekaman**. SFX peran (whoosh, pop, ding, dan lainnya) dibuat sintetis oleh skrip dan video tetap jadi. Periksa dulu apakah `assets/sfx/` ada:
-
-- **Tidak ada** → pakai SFX peran saja. Id di bagian 2 tidak bisa dipakai. User punya file SFX sendiri → tulis path filenya di `"file"`.
-- **Ada** → katalog 100 id (`assets/pustaka_sfx.json`) aktif, dengan audio di `assets/sfx/<id>.ogg`. Katalog mencatat nama rekaman asli dan titik potongnya, disusun dari paket "100 SFX Bundle" Artlist. Rekamannya tidak dibagikan di sini karena ketentuan Artlist melarang asetnya disebarkan sebagai file terpisah.
+Skill membawa 100 rekaman SFX (`assets/sfx/<id>.ogg`) dengan katalog `assets/pustaka_sfx.json` (id, nama rekaman asli, kapan dipakai, titik potong). Tersedia di mana pun skill dijalankan, termasuk Claude web. User punya SFX sendiri untuk satu video → tulis path filenya di `"file"`.
 
 Katalog disusun dari nama file dan pengukuran bentuk suara, bukan dari mendengarkan. Kalau user bilang satu bunyi kurang cocok, ganti id-nya.
 
 ## 1. Dua cara SFX masuk
 
-**SFX peran, otomatis.** Kedua mesin meminta `whoosh`, `swoosh`, `pop`, `klik`, `impact`, `ding`, `riser`, `glitch`. `pustaka_sfx.py siapkan` mengisinya dengan rekaman (kalau ada) sesuai rasa tema, dengan beberapa variasi yang digilir. `pop` tetap sintetis karena pustaka ini tidak punya bunyi pop pendek.
+**SFX peran, otomatis.** Kedua mesin meminta `whoosh`, `swoosh`, `pop`, `klik`, `impact`, `ding`, `riser`, `glitch`. `pustaka_sfx.py siapkan` mengisinya dengan rekaman sesuai rasa tema, dengan beberapa variasi yang digilir. `pop` tetap sintetis karena pustaka ini tidak punya bunyi pop pendek.
 
 | Rasa | Tema | Karakter |
 |---|---|---|
@@ -76,4 +73,4 @@ python <SKILL>/scripts/pustaka_sfx.py siapkan --rencana rencana.json --rencana b
 - `SFX TIDAK SIAP` = id salah atau filenya tidak ada. Perbaiki id-nya.
 - `build/sfx/sumber.json` mencatat asal setiap bunyi.
 
-SFX rekaman hanya untuk dipakai di dalam video. Jangan membagikan file audionya secara terpisah.
+Rekaman berasal dari paket giveaway "100 SFX Bundle" Artlist dan hak ciptanya tetap pada pemiliknya; lisensi repo tidak mencakupnya (lihat LICENSE bagian 5).
