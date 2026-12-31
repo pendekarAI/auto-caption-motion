@@ -1,6 +1,6 @@
 # Tema Mode Studio (26 tema)
 
-Tema dipilih user di awal (SKILL.md Tahap 2) dan ditulis di `rencana.json` → `"gaya": {"tema": "<kunci>"}`. Satu tema mengatur seluruh identitas visual video sekaligus: pasangan font (judul, teks tebal, teks biasa), warna aksen dan paletnya, warna kartu dan sudutnya, latar layout dan adegan penuh, energi gerak, dan gaya caption. Isi lain di `"gaya"` dan `"caption"` menimpa tema, jadi warna brand atau font khusus tetap bisa dipasang di atas tema mana pun.
+Tema dipilih Claude dari isi video (`otomatis.md`) atau disebut user, dan ditulis di `rencana.json` → `"gaya": {"tema": "<kunci>"}`. Satu tema mengatur seluruh identitas visual video sekaligus: pasangan font (judul, teks tebal, teks biasa), warna aksen dan paletnya, warna kartu dan sudutnya, latar layout dan adegan penuh, energi gerak, dan gaya caption. Isi lain di `"gaya"` dan `"caption"` menimpa tema, jadi warna brand atau font khusus tetap bisa dipasang di atas tema mana pun.
 
 Tema bekerja bersama pilihan **konsisten/bervariasi**:
 - `konsisten`: hanya warna utama tema yang dipakai, ditambah satu kulit kartu khas tema dan satu jenis latar sepanjang video.
@@ -13,7 +13,7 @@ Font sudah dibundel di `assets/fonts/` (lisensi OFL). Salin folder itu ke folder
 ## Daftar isi
 1. Katalog tema
 2. Saran tema per jenis video
-3. Cara menanyakan ke user
+3. Kalau user ingin memilih sendiri
 4. Tema kustom / brand
 5. Pratinjau tema
 
@@ -106,15 +106,17 @@ Pilihan pertama paling aman, pilihan kedua dan ketiga memberi nuansa berbeda.
 | Lingkungan / CSR | `alam` | `korporat` | `kesehatan` | |
 | Storytelling / sejarah / nostalgia | `retro` | `editorial` | `alam` | |
 
-Kalau jenis video belum jelas dari pesan user, tebak dari isi transkrip, pakaian/latar pembicara, dan platform tujuan, lalu tawarkan tema teratas dari tabel ini.
+Kalau jenis video belum jelas dari pesan user, tebak dari isi transkrip, pakaian/latar pembicara, dan platform tujuan, lalu pakai tema teratas dari tabel ini.
 
-## 3. Cara menanyakan ke user
+## 3. Kalau user ingin memilih sendiri
 
-Tema Studio ditawarkan bersama 12 tema Kreator (SKILL.md Tahap 2). Untuk bagian Studio:
+Secara default tema tidak ditanyakan. Bagian ini berlaku saat user meminta melihat pilihan.
+
+Tema Studio ditawarkan bersama 13 tema Kreator (SKILL.md Tahap 2). Untuk bagian Studio:
 1. **Daftar tema lengkap**, dikelompokkan seperti bagian 1. Untuk setiap tema cukup tampilkan: kunci, nama, karakter visual singkat, dan "cocok untuk". Jangan dipersingkat menjadi 3–4 tema saja; user ingin melihat semua pilihan.
-2. **Rekomendasi**: 3 tema teratas dari ke-38 tema untuk jenis video user (bagian 2 untuk Studio, `kreator-tema.md` bagian 8 untuk Kreator), dengan satu kalimat alasan masing-masing.
+2. **Rekomendasi**: 3 tema teratas dari ke-39 tema untuk jenis video user (bagian 2 untuk Studio, `kreator-tema.md` bagian 9 untuk Kreator), dengan satu kalimat alasan masing-masing.
 3. **Pratinjau visual** kalau video sudah diunggah: jalankan `pratinjau_tema.py` di atas frame video user dan kirim gambarnya. Untuk menghemat waktu, boleh hanya 3 rekomendasi + 3–5 tema lain yang relevan; lembar lengkap 26 tema juga bisa (±10 detik).
-4. Pertanyaan pilihan (kalau alatnya ada): opsi = 3 rekomendasi (rekomendasi teratas diberi label "(Rekomendasi)"), user bisa mengetik kunci tema lain lewat "Other", atau memilih "serahkan ke agen AI".
+4. Pertanyaan pilihan (AskUserQuestion): opsi = 3 rekomendasi (rekomendasi teratas diberi label "(Rekomendasi)"), user bisa mengetik kunci tema lain lewat "Other", atau memilih "serahkan ke Claude".
 
 Lalu pertanyaan konsisten/bervariasi dan warna (kalau konsisten) seperti di SKILL.md. Warna default untuk mode konsisten adalah warna utama tema; tawarkan juga warna brand.
 

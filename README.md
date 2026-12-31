@@ -4,13 +4,15 @@
 
 Bisa dipakai di **ChatGPT / Codex**, **Google Antigravity**, dan **Claude**.
 
-![Dua belas tema Mode Kreator](plugin/skills/auto-caption-motion-by-megabagus-v3/assets/katalog_tema_kreator.jpg)
+![Tiga belas tema Mode Kreator](plugin/skills/auto-caption-motion-by-megabagus-v3/assets/katalog_tema_kreator.jpg)
 
-## Tiga mode, 38 tema
+## Tiga mode, 39 tema
+
+Tema tidak perlu dihafal. Kalau Anda tidak menyebutkannya, agen membaca isi video lalu memilih dan memadukan beberapa tema yang cocok, dengan satu warna aksen supaya tetap menyatu.
 
 | Mode | Tema | Rasa | Cocok untuk |
 |---|---|---|---|
-| **Kreator** | 12: `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas`, `terakota`, `podium` | Padat: teks raksasa di belakang kepala, caption bertumpuk, kartu blur, karaoke, benda mengitari kepala, angka naik, panggung grafis (pembicara menjadi kartu atau avatar) | Reels/TikTok/Shorts sampai 3 menit, promo, personal branding |
+| **Kreator** | 13: `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas`, `terakota`, `podium`, `kisah` | Padat: teks raksasa di belakang kepala, caption bertumpuk, kartu blur, karaoke, benda mengitari kepala, angka naik, panggung grafis (pembicara menjadi kartu atau avatar) | Reels/TikTok/Shorts sampai 3 menit, promo, personal branding |
 | **Studio** | 26: `editorial`, `korporat`, `eksekutif`, `tekno`, `edukasi`, `pop`, `finansial`, dan lainnya | Rapi: grafik, diagram alur, timeline, layout kartu, adegan animasi, kartu bab | Edukasi, korporat, LMS, YouTube, LinkedIn, video 1–10 menit |
 | **Gabungan** | 1 tema Studio + 1 tema Kreator | Hook gaya Kreator, isi gaya Studio | Video penjelasan yang butuh pembuka kuat |
 
@@ -72,12 +74,17 @@ Edit video talking head ini. Pakai tema korporat, warna brand #0EA5E9.
 Edit video ini untuk Reels: teks besar di belakang kepala dan caption karaoke.
 ```
 
-Agen akan menanyakan tema dan preferensi, menampilkan transkrip untuk dikoreksi, memperlihatkan pratinjau, lalu menyerahkan MP4 dan SRT beserta hasil verifikasinya.
+```text
+Auto caption video ini, pilihkan tema yang paling cocok.
+```
+
+Agen akan memilihkan tema (atau memakai pilihan Anda), menampilkan transkrip untuk dikoreksi, memperlihatkan pratinjau, lalu menyerahkan MP4 dan SRT beserta hasil verifikasinya.
 
 ## Kebutuhan
 
 - **ffmpeg** dan **Python 3.10+** dengan `numpy`, `Pillow`, `onnxruntime`, dan `faster-whisper`. Tidak perlu GPU atau PyTorch; OpenCV opsional.
 - Model yang diunduh sekali, **dengan izin Anda**: `u2net_human_seg.onnx` (±168 MB) untuk teks di belakang kepala, `version-RFB-320.onnx` (±1,2 MB) untuk posisi wajah, dan Whisper `small` (±480 MB) untuk transkripsi. Tanpa Whisper, Anda bisa memberi file SRT.
+- SFX dibuat sintetis oleh skrip. Rekaman SFX tidak disertakan; Anda bisa memakai file sendiri.
 - Video sumber: MP4/MOV/MKV, portrait atau landscape, hasil akhir maksimal 10 menit.
 
 Rincian per sistem dan pemecahan masalah ada di [`lingkungan.md`](plugin/skills/auto-caption-motion-by-megabagus-v3/references/lingkungan.md).

@@ -13,7 +13,7 @@ Baca sesudah Tahap 5 di SKILL.md. Setiap grafis muncul **tepat saat kata yang sa
 7. **Palet tenang** dengan satu aksen (warna tema atau brand).
 8. **Pencacahan dan angka dibuat terlihat:** butir muncul satu per satu; angka dan frasa inti mendapat sisipan layar penuh 1–3 detik.
 
-Poin 2–7 menggambarkan tema `kreator`. Tema `dokumenter`, `bara`, `puitis`, `halo`, dan `emas` lebih bertumpu pada caption `susun`: captionnya sudah besar, jadi grafis tambahannya lebih jarang. Tema `terakota` dan `podium` bertumpu pada `panggung`: 40–60% durasi di `terakota`, 70–90% di `podium`. Tema lain mengubah palet, caption, dan elemen andalan (`kreator-tema.md`); poin 1 dan 8 berlaku untuk semuanya.
+Poin 2–7 menggambarkan tema `kreator`. Tema `dokumenter`, `bara`, `puitis`, `halo`, dan `emas` lebih bertumpu pada caption `susun`: captionnya sudah besar, jadi grafis tambahannya lebih jarang. Tema `terakota` dan `podium` bertumpu pada `panggung`: 40–60% durasi di `terakota`, 70–90% di `podium`. Tema `kisah` bertumpu pada `montase` cuplikan user dan caption `susun` tata `tingkat`, hampir tanpa grafis lain. Tema lain mengubah palet, caption, dan elemen andalan (`kreator-tema.md`); poin 1 dan 8 berlaku untuk semuanya.
 
 ## Elemen
 
@@ -27,6 +27,7 @@ Poin 2–7 menggambarkan tema `kreator`. Tema `dokumenter`, `bara`, `puitis`, `h
 | `judul_carousel` | Logo + judul + deretan kartu fitur | Memperkenalkan produk dan fiturnya |
 | `kolase` | 2–3 kartu potret | "Beberapa versi", "contohnya" |
 | `broll` | Gambar/video layar penuh | Demo, bukti visual |
+| `montase` | Deretan cuplikan user, potong langsung mengikuti frasa | Cerita, kilas balik, rekap kegiatan |
 | `split` | Layar terbelah: `gambar`/`video`/`langkah`/`kartu_judul` | Langkah, demo panjang |
 | `bingkai` | Pembicara di bingkai kertas + panah doodle | Opini, punchline |
 | `grade` | `hitam_putih`, `hangat`, `dingin`, `kontras`, `redup`, `cetak`, `buram`, `grain` | Refleksi, kilas balik |
@@ -57,18 +58,18 @@ Parameter dan contoh: `kreator-rencana.md`.
 
 ## Menyusun `rencana.json`
 
-Isi `"tema"`, `"info": "build/info_potong.json"`, `"kata": "build/kata_potong.json"`, `"kamera"`, dan `"efek"`. Mulai dari contoh `templates/rencana_<tema>.json`.
+Isi `"tema"` (atau `"babak"` untuk beberapa tema, `otomatis.md`), `"info": "build/info_potong.json"`, `"kata": "build/kata_potong.json"`, `"kamera"`, dan `"efek"`. Mulai dari contoh `templates/rencana_<tema>.json`.
 
 1. Bagi transkrip menjadi kalimat. Tandai hook (0–6 dtk), kalimat inti tiap bagian, momen reflektif, dan CTA.
-2. Pasang elemen dengan pemetaan ucapan di `kreator-gaya.md` bagian 4 dan `kreator-tema.md` bagian 7, utamakan elemen andalan tema.
+2. Pasang elemen dengan pemetaan ucapan di `kreator-gaya.md` bagian 4 dan `kreator-tema.md` bagian 8, utamakan elemen andalan tema.
 3. Waktu: `mulai` = awal kata pemicu − 0,05 s/d 0,15 dtk; `selesai` = akhir kata terakhir kalimat yang dijelaskan + 0,25 dtk.
 4. Kepadatan: `padat` = elemen baru tiap 1–2 dtk di hook lalu tiap 3–6 dtk; `sedang` = tiap 5–8 dtk; `kalem` = tiap 10–15 dtk. Bagian tanpa grafis > 10 dtk hanya kalau ada punch-in.
 
 Aturan:
-- Satu zona satu elemen pada satu waktu. Zona atas: kartu/logo/kolase/carousel/orbit/angka_naik/judul_atas/kartu_follow. Tengah: teks besar/belakang/chip/jejak/putar_ulang. Layar: split/bingkai/broll/sisipan/layar_kata/daftar_poin/bandingkan/kartu_penutup/bingkai_media/sketsa/panggung. `--cek` menolak tumpang tindih.
+- Satu zona satu elemen pada satu waktu. Zona atas: kartu/logo/kolase/carousel/orbit/angka_naik/judul_atas/kartu_follow. Tengah: teks besar/belakang/chip/jejak/putar_ulang. Layar: split/bingkai/broll/montase/sisipan/layar_kata/daftar_poin/bandingkan/kartu_penutup/bingkai_media/sketsa/panggung. `--cek` menolak tumpang tindih.
 - Jangan mengganti `kamera` saat `teks_belakang`, `logo`, `orbit`, `angka_naik`, atau `judul_atas` tampil; posisinya dihitung dari kepala.
 - Ruang di atas kepala sempit → `teks_belakang` pindah otomatis (dada di portrait, samping di landscape). Pertimbangkan `teks_besar`, dan jangan punch-in selama hook.
-- Sisipan layar penuh menyembunyikan pembicara: maksimal ±1/3 durasi, dan pembicara tampil ≥ 2 dtk di antara dua sisipan (kecuali hook tema `elektrik`). `glitch` maksimal 1 per ±20 dtk.
+- Sisipan layar penuh menyembunyikan pembicara: maksimal ±1/3 durasi, dan pembicara tampil ≥ 2 dtk di antara dua sisipan (kecuali hook tema `elektrik`). `montase` tidak terkena batas ini karena gambarnya memang isi cerita, tetapi pembicara tetap tampil di kalimat pertama. `glitch` maksimal 1 per ±20 dtk.
 - Grafis layar penuh tidak menggantikan bukti: jangan membuat angka, logo, atau tangkapan layar yang tidak ada di ucapan atau aset user.
 
 ## Masker, cek, pratinjau

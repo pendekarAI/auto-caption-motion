@@ -1,0 +1,60 @@
+{
+  "tema": "kisah",
+  "info": "build/info_potong.json",
+  "kata": "build/kata_potong.json",
+  "lensa": 0.8,
+  "caption": {
+    "tekan": [
+      "belajar",
+      "peserta",
+      "bertumbuh"
+    ]
+  },
+  "dorong": 0.03,
+  "kamera": {
+    "otomatis": true,
+    "siklus": [
+      1.0,
+      1.12,
+      1.0,
+      1.2
+    ],
+    "jarak_min": 2.5
+  },
+  "efek": [
+    {
+      "jenis": "suasana"
+    },
+    {
+      "jenis": "montase",
+      "mulai": 4.2,
+      "selesai": 13.0,
+      "klip": [
+        "klip/kelas1.mp4",
+        {
+          "video": "klip/kelas1.mp4",
+          "dari": 22
+        },
+        {
+          "gambar": "klip/peserta.jpg",
+          "fokus": [
+            0.5,
+            0.35
+          ]
+        },
+        {
+          "pembicara": true
+        },
+        "klip/kelas2.mp4",
+        "klip/foto_bersama.jpg"
+      ]
+    },
+    {
+      "jenis": "kartu_penutup",
+      "mulai": 33.5,
+      "selesai": 38.5,
+      "logo": "klip/logo.png",
+      "sub": "agar cerita Anda sampai."
+    }
+  ]
+}

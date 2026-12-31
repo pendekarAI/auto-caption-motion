@@ -337,8 +337,13 @@ def butuh_masker(e):
 def rentang_dari_rencana(path, durasi):
     R = json.load(open(path, encoding="utf-8"))
     out = []
+    babak = sorted(R.get("babak") or [], key=lambda b: float(b.get("mulai", 0)))
     for e in R.get("efek", []):
-        if R.get("tema") == "podium" and e.get("jenis") == "panggung":
+        tema = R.get("tema")
+        for b in babak:                       # beberapa tema dalam satu video: pakai tema babak elemen ini
+            if b is babak[0] or float(b.get("mulai", 0)) <= float(e.get("mulai", 0)) + 0.16:
+                tema = b.get("tema")
+        if tema == "podium" and e.get("jenis") == "panggung":
             e = {"pembicara": "lebar", **e}
         if butuh_masker(e):
             out.append((max(0.0, float(e["mulai"]) - 0.15), min(durasi, float(e["selesai"]) + 0.15)))

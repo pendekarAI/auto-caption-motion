@@ -16,7 +16,7 @@ Contoh lengkap ada di docstring `scene.py`. Semua waktu memakai linimasa setelah
 | `grafis` | Daftar grafis (bagian 4) |
 | `adegan` | `mulai`, `selesai`, `transisi` (`bentuk`/`wipe`/`tirai`/`zoom`), `latar`, `warna`, `pola`, `parallax`, `durasi_transisi`, `grafis[]` (bagian 4b) |
 | `bab`, `kartu_bab_otomatis`, `progres` | `[{"judul", "mulai"}]`; kartu bab dan indikator progres (bagian 4c) |
-| `sfx` | `[{"t": detik, "file": "pop", "db": -4}]` |
+| `sfx` | `[{"t": detik, "file": "pop", "db": -4}]`; `file` = nama peran atau id katalog rekaman (`sfx.md`) |
 | `logo` | `{"file", "posisi": "kanan_atas/kiri_atas/kanan_bawah/kiri_bawah", "lebar", "opasitas"}` |
 | `kreator` | Hanya Mode Gabungan (`gabungan.md`) |
 

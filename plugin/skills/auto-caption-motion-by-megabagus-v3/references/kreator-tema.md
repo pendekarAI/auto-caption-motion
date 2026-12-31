@@ -1,6 +1,6 @@
-# Tema Mode Kreator (12 tema) — dipelajari dari video referensi
+# Tema Mode Kreator (13 tema) — dipelajari dari video referensi
 
-Satu kunci `"tema"` di `rencana.json` mengganti palet, font, preset caption, dan gaya bawaan elemen sekaligus. Setiap tema berasal dari satu video referensi talking head 9:16. Tema 1–4 di bawah diuraikan satu per satu, tema dengan caption `susun` di bagian 5, dan tema panggung di bagian 6. Nilai tema bisa ditimpa per kunci (`gaya`, `caption`, atau parameter elemen).
+Satu kunci `"tema"` di `rencana.json` mengganti palet, font, preset caption, dan gaya bawaan elemen sekaligus. Setiap tema berasal dari satu video referensi talking head 9:16. Tema 1–4 di bawah diuraikan satu per satu, tema dengan caption `susun` di bagian 5, tema panggung di bagian 6, dan tema montase `kisah` di bagian 7. Nilai tema bisa ditimpa per kunci (`gaya`, `caption`, atau parameter elemen).
 
 | Tema | Referensi | Rasa | Caption | Aksen | Cocok untuk |
 |---|---|---|---|---|---|
@@ -16,6 +16,7 @@ Satu kunci `"tema"` di `rencana.json` mengganti palet, font, preset caption, dan
 | `emas` | video dakwah pendek | khidmat, hangat | `susun` alir: satu kalimat, kata naik lembut, kata kunci serif miring emas | emas `#F9C354` | kajian, refleksi, premium |
 | `terakota` | explainer produk teknologi | gelap hangat, rapi, demonstratif | `kotak`: frasa utuh dua baris Huruf Awal Kapital di kotak hitam rapat, kata kunci terakota | terakota `#E07B54` di hitam kehijauan | explainer AI/aplikasi, tutorial, berita alat |
 | `podium` | edukasi bisnis teknologi | berwibawa, bersih, premium | `redup`: satu baris kecil, kata yang belum diucapkan redup, lalu terang; kata kunci emas | emas `#F0C75A` di biru tua `#071A45`, cyan `#22E6F5` untuk pindai | edukasi bisnis, profil perusahaan, opini ahli |
+| `kisah` | refleksi seorang pengajar: narasi di atas cuplikan kelas | hangat, reflektif, sinematik | `susun` tingkat: rata tengah, tumbuh baris demi baris, ditutup satu kata emas tebal | emas madu `#F2AF3E` | profil pengajar/pelatih, testimoni, rekap acara, cerita lembaga |
 
 ## 1. tipografi (ref: Motion Typography, 35 dtk)
 
@@ -95,7 +96,42 @@ Kedua tema ini menjelaskan dengan gambar tanpa kehilangan pembicara. Elemen utam
 
 Tema lain juga boleh memakai `panggung`; warnanya mengikuti aksen tema, dan caption `susun`/`bertingkat` otomatis menjadi `kotak` selama panggung tampil karena bloknya terlalu besar. Pembicara yang sumbernya sangat dekat (kepala > 60% lebar frame) membuat kartunya menyempit; pakai `avatar`.
 
-## 7. Pemetaan ucapan → elemen baru (semua tema)
+## 7. Tema montase: kisah (ref: refleksi pengajar, 63,6 dtk)
+
+Narasi berjalan terus, gambarnya deretan cuplikan. Tidak ada kartu, ikon, atau teks raksasa: hanya cuplikan, satu caption, dan penutup logo.
+
+**Yang diukur dari referensi** (720×1280, 30 fps)
+
+| Hal | Nilai |
+|---|---|
+| Potongan | 38 potongan langsung dalam 57,5 dtk. Lama cuplikan: median 1,3 dtk, rentang 0,7–3,1 dtk. Tanpa transisi |
+| Titik potong | Di sekitar awal frasa atau kata kuncinya; satu frasa sering melewati dua cuplikan |
+| Isi cuplikan | Bergantian: tokoh berbicara (lebar, medium) ↔ reaksi orang lain (menulis, tertawa, berpelukan) ↔ foto bersama di kalimat terakhir |
+| Caption | 1–7 kata, huruf kecil semua, pusat blok di 67% tinggi frame, posisi tetap di semua cuplikan |
+| Ukuran huruf (pada lebar 1080) | baris pertama ±83 px, baris lanjutan ±99 px, kata emas ±133 px; jarak huruf −5%; antar baris hampir bersentuhan |
+| Warna | ±55% frasa ditutup kata emas `#F2AF3E`; frasa penyambung ("dulu", "tapi", "jadi", "ternyata") putih saja |
+| Gerak kata | Muncul per kata saat diucapkan, dari buram ke tajam ±0,25 dtk. Seluruh blok memudar buram bersama ±0,14 dtk |
+| Alas gelap | Hitam 40%, mulai di 55% tinggi, rata sejak 70% sampai bawah, sepanjang video |
+| Tepi lensa | Atas dan bawah sedikit buram dengan pergeseran merah-biru; tengah tajam |
+| Kalimat terakhir | Empat baris dengan dua kata emas, ditahan ±2,5 dtk di foto bersama |
+| Penutup | Kertas abu bertekstur 6 dtk: logo tertulis dari kiri (±2,5 dtk), lalu satu baris slogan |
+| Loudness | −14,2 LUFS |
+
+**Menerapkannya**
+- `montase` berisi cuplikan user. Hitung kebutuhan: durasi ÷ 1,5 dtk; satu video panjang boleh dipakai berkali-kali dengan `dari` berbeda. Sisipkan `{"pembicara": true}` supaya wajah pembicara kembali, terutama di kalimat pertama dan kalimat pribadi.
+- **User tidak punya cuplikan** → jangan memaksakan montase dan jangan mengambil gambar dari internet. Pakai pembicara dengan `"kamera": {"otomatis": true, "siklus": [1.0, 1.12, 1.0, 1.2], "jarak_min": 2.5}` dan `"dorong": 0.03`; caption, alas, dan penutupnya tetap membawa rasa tema. Katakan ke user bahwa hasilnya lebih kuat dengan 10–20 cuplikan.
+- Isi `caption.tekan` dengan kata yang membawa makna (hasil, perasaan, tindakan), bukan kata benda biasa. Kata di `tekan` berwarna di setiap kemunculannya. Tanpa `tekan`, kata isi terakhir frasa ≥ 3 kata yang diberi warna.
+- Frasa dipotong dari tanda baca transkrip. Baca lagi hasil koreksi: satu gagasan satu kalimat, titik di akhir frasa penyambung yang berdiri sendiri ("Dulu." "Tapi.").
+- `huruf` bawaan `kecil`; kalau ada singkatan atau nama merek (AI, BNI), pakai `"huruf": "asli"`.
+- `{"jenis": "suasana"}` memasang alas gelap. `"lensa": 0.8` memasang tepi lensa; tidak aktif sendiri, sebutkan ke user kalau dipakai.
+- Pilih cuplikan yang wajahnya berada di atas 58% tinggi frame, karena caption selalu di 67%. Cuplikan close-up: geser dengan `fokus` atau pakai yang lain.
+- Gaya ini dirancang untuk portrait. Di lanskap hurufnya otomatis 0,72× dan barisnya dua kali lebih panjang; periksa close-up di pratinjau.
+- Musik piano/ambien pelan cocok, tetapi hanya dari file user. SFX hampir tidak ada: `montase` tidak berbunyi.
+- Jangan dipadukan dengan `glitch`, `kilat`, `layar_kata`, `stiker`, atau `kartu`.
+
+**Beda dengan `dokumenter`:** `dokumenter` untuk satu orang bicara ke kamera, kata kunci putih besar di tengah tumpukan, posisi bergantian dagu/atas kepala. `kisah` untuk narasi di atas banyak cuplikan, posisi tetap, kata kunci emas di akhir frasa.
+
+## 8. Pemetaan ucapan → elemen baru (semua tema)
 
 | Isi ucapan | Elemen | Catatan |
 |---|---|---|
@@ -118,10 +154,11 @@ Tema lain juga boleh memakai `panggung`; warnanya mengikuti aksen tema, dan capt
 | Pertanyaan ke penonton ("kenapa…?") | `orbit` "?" | 1,5–3 dtk, sekali atau dua kali per video |
 | Hasil atau pertumbuhan berangka | `angka_naik` | `grafik` tanpa `data` hanya kurva ilustrasi; jangan dipakai seolah data asli |
 | "Ada tiga hal" | `jejak` | lalu `daftar_poin` atau `chip` saat isinya disebut |
+| Cerita dengan banyak momen ("dari kelas ke kelas", kilas balik, rekap acara) | `montase` | butuh cuplikan user; ±1,5 dtk per cuplikan |
 | Kalimat yang butuh suasana (cerita, data gelap) | `broll` `tekstur: "cetak"` / `"grain"` | |
 
-## 8. Memilih tema
+## 9. Memilih tema
 
 - User menyebut atau memberi video referensi → pilih tema yang paling mirip, sebutkan alasannya.
-- Belum ada preferensi: promo alat/produk → `kreator` atau `elektrik`; edukasi/tips personal → `tipografi`; analisis/cerita panjang → `neon`; layanan/penawaran bisnis → `agensi`; profil/liputan → `dokumenter`; motivasi/opini tegas → `bara`; cerita personal → `puitis`; tanya jawab/hasil berangka → `halo`; kajian/refleksi → `emas`; explainer aplikasi/AI → `terakota`; edukasi bisnis/opini ahli → `podium`.
-- Warna brand user boleh menggantikan `aksen` tema mana pun (`"gaya": {"aksen": "#..."}`); jangan mencampur dua tema Kreator dalam satu video. Pasangan dengan tema Studio: `gabungan.md`.
+- Belum ada preferensi → tema Otomatis (`otomatis.md`). Tema utama per topik: promo alat/produk → `kreator` atau `elektrik`; edukasi/tips personal → `tipografi`; analisis/cerita panjang → `neon`; layanan/penawaran bisnis → `agensi`; profil/liputan → `dokumenter`; motivasi/opini tegas → `bara`; cerita personal → `puitis`; tanya jawab/hasil berangka → `halo`; kajian/refleksi → `emas`; explainer aplikasi/AI → `terakota`; edukasi bisnis/opini ahli → `podium`; narasi reflektif dengan banyak cuplikan kegiatan → `kisah`.
+- Warna brand user boleh menggantikan `aksen` tema mana pun (`"gaya": {"aksen": "#..."}`); memadukan beberapa tema Kreator dalam satu video dilakukan lewat `"babak"` dengan satu aksen (`otomatis.md`). Pasangan dengan tema Studio: `gabungan.md`.

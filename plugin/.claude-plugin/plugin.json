@@ -1,7 +1,7 @@
 {
   "name": "auto-caption-motion-by-megabagus-v3",
-  "description": "Edit video orang bicara ke kamera menjadi video siap tayang: potong hening, caption animasi, motion graphics, SFX, dan SRT. 38 tema dalam mode Kreator, Studio, dan Gabungan. Berbahasa Indonesia.",
-  "version": "3.2.0",
+  "description": "Edit video orang bicara ke kamera menjadi video siap tayang: potong hening, caption animasi, motion graphics, SFX, dan SRT. Tema dipilih dan dipadukan otomatis dari 39 tema dalam mode Kreator, Studio, dan Gabungan. Berbahasa Indonesia.",
+  "version": "3.3.0",
   "author": {
     "name": "Mega Bagus Herlambang (megabagus)",
     "url": "https://github.com/pendekarAI"

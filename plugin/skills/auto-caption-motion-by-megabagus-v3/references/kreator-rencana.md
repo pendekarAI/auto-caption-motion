@@ -25,7 +25,9 @@ Contoh lengkap 15 elemen: `templates/rencana_kreator.json`; tema lain `templates
 
 | Kunci | Default | Arti |
 |---|---|---|
-| `tema` | `"kreator"` | `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas`, `terakota`, `podium` — paket palet + font + caption + gaya elemen (lihat `kreator-tema.md`). Kunci lain di bawah menimpa nilai tema |
+| `tema` | `"kreator"` | `kreator`, `tipografi`, `elektrik`, `neon`, `agensi`, `dokumenter`, `bara`, `puitis`, `halo`, `emas`, `terakota`, `podium`, `kisah` — paket palet + font + caption + gaya elemen (lihat `kreator-tema.md`). Kunci lain di bawah menimpa nilai tema |
+| `babak` | tanpa | beberapa tema dalam satu video: `[{"mulai": 0, "tema": "halo"}, {"mulai": 8.85, "tema": "kreator", "caption_tema": "dokumenter"}]`. Lihat `otomatis.md` bagian 5. Dengan `babak`, `tema` = tema utama (sumber aksen dan `suasana`) |
+| `caption_tema` | tanpa | memakai gaya dan font caption tema lain; bisa per babak |
 | `info` | `build/info.json` | isi `build/info_potong.json` kalau hening dipotong |
 | `kata` | `build/kata.json` | isi `build/kata_potong.json` kalau hening dipotong |
 | `subjek` | `build/subjek.json` | dari `subjek.py lacak` |
@@ -36,8 +38,9 @@ Contoh lengkap 15 elemen: `templates/rencana_kreator.json`; tema lain `templates
 | `dorong` | 0 | dorongan zoom pelan per shot (mis. 0.03 = 3% sepanjang shot) |
 | `blur_px` | 26 | kekuatan blur latar saat kartu/kolase/carousel (px pada 1080) |
 | `rona` | tanpa | warna seluruh video: `"krem"` (hangat pudar), `"emas"` (hangat pekat), `"malam"` (gelap kebiruan), nama `grade` lain, atau `{"gaya": "krem", "kuat": 0.7}`. Tidak pernah aktif sendiri; sebutkan ke user kalau dipakai |
+| `lensa` | 0 | 0–1: tepi atas/bawah sedikit buram dengan pergeseran warna seperti lensa lama; caption dan grafis tetap tajam. Tidak pernah aktif sendiri; sebutkan ke user kalau dipakai. Render ±1,6× lebih lama |
 | `sfx` | `"otomatis"` | `"mati"` untuk tanpa SFX otomatis |
-| `sfx_manual` | `[]` | tambahan `{"t": 3.2, "file": "ding", "db": -10}` |
+| `sfx_manual` | `[]` | tambahan `{"t": 3.2, "file": "ding", "db": -10}`; `file` boleh id katalog rekaman (`ketik`, `kamera`, ...), lihat `sfx.md` |
 | `efek` | `[]` | daftar elemen |
 
 ### `gaya`
@@ -76,12 +79,14 @@ Nama font = nama file di `assets/fonts` tanpa `-tebal.ttf` (mis. `bebas-neue`, `
 | `posisi` | `"dagu"` | `"bawah"` (72% H) atau angka 0–1. Khusus `susun`: `"atas"` (atas kepala; kembali ke dagu kalau tidak muat) dan `"bergantian"` (dagu ↔ atas kepala per kalimat) |
 | `tekan` | `[]` | kata yang diberi warna aksen |
 | `buang_filler` | `false` | buang "eh, em, anu" dari caption |
+| `jeda` | 0.3 (tema kisah 0.8) | jeda bicara (dtk) yang memutus frasa |
+| `tahan` | 0.12 (tema kisah 0.6) | lama caption bertahan sesudah kata terakhir |
 
 **Parameter gaya `susun`** (nilai bawaan → tema bisa berbeda):
 
 | Kunci | Default | Arti |
 |---|---|---|
-| `tata` | `tumpuk` | `tumpuk` = pengantar / kata kunci / ekor bertumpuk; `alir` = satu kalimat mengalir, maks ±2 baris |
+| `tata` | `tumpuk` | `tumpuk` = pengantar / kata kunci / ekor bertumpuk; `alir` = satu kalimat mengalir, maks ±2 baris; `tingkat` = rata tengah, tumbuh ke bawah baris demi baris, setiap kata kunci di baris sendiri (boleh lebih dari satu, boleh tidak ada) |
 | `sejajar` | `selang` | `selang` = pengantar rata kiri, ekor rata kanan; `tengah` |
 | `skala_kunci`, `skala_kecil` | 2.7, 1.1 | kali `ukuran` (46 px) |
 | `jarak`, `jarak_kecil` | -0.04, -0.02 | jarak huruf, fraksi ukuran huruf |
@@ -92,6 +97,9 @@ Nama font = nama file di `assets/fonts` tanpa `-tebal.ttf` (mis. `bebas-neue`, `
 | `titik` | `false` | titik akhir kalimat berwarna |
 | `cahaya` | 0 | cahaya aksen di belakang caption (0–0.6) |
 | `bayang`, `keluar` | 0.5, 0.16 | kekuatan bayangan, lama memudar |
+| `maks_baris`, `naik_baris`, `skala_tunggal` | 14, 1.2, 2.3 | hanya `tingkat`: huruf per baris, pembesaran baris putih lanjutan, ukuran frasa satu baris |
+| `kunci_otomatis` | `true` | hanya `tingkat`: `false` = warna hanya untuk kata di `tekan` |
+| `tebal_semu` | 0 | menebalkan kata kecil (fraksi ukuran, mis. 0.012) |
 
 **Gaya `kotak`**: `latar` (`#0C0D0CEB`), `huruf` (`judul` = Huruf Awal Kapital), `warna_kata` (`{"berhasil": "#7FA35E"}` untuk kata tertentu), `kunci_otomatis` (true; satu kata kunci per frasa diwarnai kalau tidak ada kata `tekan`).
 
@@ -118,7 +126,7 @@ Daftar shot: `{"mulai": 12.1, "skala": 1.2, "gerak": "potong", "durasi": 0.5, "d
 | `redup_latar` | 0.12 | penggelapan pembicara saat blur |
 | `caption` | `false` untuk teks/kata tersebar | `true` = caption tetap tampil |
 | `lapis` | `"belakang"` untuk teks_belakang, orbit, angka_naik bergelombang | `"belakang"` = di balik orang (butuh masker) |
-| `sfx` | per jenis | `false` atau nama SFX (`whoosh`, `swoosh`, `pop`, `klik`, `impact`, `ding`, `riser`) |
+| `sfx` | per jenis | `false` atau nama SFX (`whoosh`, `swoosh`, `pop`, `klik`, `impact`, `ding`, `riser`, `glitch`) atau id katalog rekaman (`sfx.md`) |
 | `muncul` | dari transkrip | daftar waktu per kata (menimpa pencocokan otomatis) |
 | `gaya_teks` | `polos` (atau dari tema) | untuk elemen teks: `polos`, `neon` (bercahaya), `timbul` (ekstrusi 3D), `pita` (pita aksen di belakang), `garis` (tepi hitam), `pijar` (menyala, inti terang), `gradasi` (atas ke bawah), `gradasi_datar` (kiri ke kanan), `kilau` (metalik diagonal), `lembut` (cahaya tipis). `warna` boleh berupa daftar warna |
 | `animasi` | `pop` | masuk per kata: `pop`, `blur` (dari buram ke tajam), `naik`, `apung` (naik lembut), `huruf` (per huruf dari kiri) |
@@ -158,6 +166,19 @@ Tanpa `teks`: memakai kata transkrip di rentangnya. `maks_kata` per kelompok (3)
 ### `broll`
 `gambar` atau `video` (layar penuh, cover), `gerak`: `zoom_in` (default) / `zoom_out` / `geser` / `diam`, `label` (pil kiri atas). Caption tetap tampil (pindah ke 70% H).
 
+### `montase`
+Deretan cuplikan layar penuh di bawah narasi, potong langsung, caption tetap tampil. `klip`: daftar path (video atau gambar) atau objek:
+- `{"video": path, "dari": 12.5}` — mulai dari detik ke-12,5 file itu; file yang sama boleh dipakai berulang;
+- `{"gambar": path}` — foto, didorong pelan masuk/keluar bergantian;
+- `{"pembicara": true}` — kembali ke video utama untuk giliran itu.
+
+Kunci tambahan per cuplikan: `fokus` `[x, y]` (0–1, titik yang dipertahankan saat foto dipotong dan didorong; video dipotong dari tengah), `dorong` (foto 0.08, video 0.03), `t` atau `kata` (waktu mulai). Tanpa `t`/`kata`, waktu ganti dibagi rata lalu ditempelkan ke awal frasa atau kata kunci terdekat; `jarak_min` (0.7 dtk). `--cek` mencetak semua waktu gantinya. Suara cuplikan tidak dipakai. `rona` ikut diterapkan ke cuplikan. Satu `montase` dihitung satu elemen.
+
+```json
+{"jenis": "montase", "mulai": 4.2, "selesai": 13.0,
+ "klip": ["klip/kelas1.mp4", {"video": "klip/kelas1.mp4", "dari": 22}, "klip/foto_bersama.jpg", {"pembicara": true}]}
+```
+
 ### `split`
 `rasio` panel (0.5), `panel_di`: `atas` (default portrait) / `bawah` / `kiri` / `kanan` (default landscape), `zoom` pembicara (1.0), `posisi_kepala` (0.16), `panel`:
 - `{"jenis": "video", "video": path, "mulai_dari": 0}` — rekaman layar/B-roll panjang;
@@ -194,7 +215,7 @@ Pil yang muncul satu per satu. `item`: string atau `{"teks", "ikon", "kata" | "t
 `kiri` dan `kanan`: `{"pembicara": "<grade>"}` (default kiri `buram`, kanan `asli`), `{"gambar": path}`, atau `{"video": path}`. Garis aksen bergeser dari `dari` (0.22) ke `ke` (0.78) lebar layar; `label` dua teks (default "SEBELUM", "SESUDAH"); `zoom` mendekat ke wajah (tema elektrik 1.5). Caption tetap tampil.
 
 ### `kartu_penutup`
-`teks` atau `logo` (PNG), `sub`, `cta` (pil), `latar` (dua warna gradien, default aksen → gelap), `font`, `ukuran`, `gaya_teks`. Garis gelombang bergerak di latar. Taruh di 2–4 dtk terakhir.
+`teks` atau `logo` (PNG), `sub`, `cta` (pil), `latar` (dua warna gradien, default aksen → gelap; atau `serat` = kertas abu bertekstur, `kertas`, `putih`), `font`, `ukuran`, `gaya_teks`. Latar gradien bergaris gelombang; 2–4 dtk terakhir. Di latar terang teksnya gelap dan logo/teks **tertulis dari kiri** selama `tulis` detik (default ≤ 2,2), lalu `sub` muncul; beri 4–6 dtk dan pakai logo PNG transparan berwarna gelap. Sapuannya dari kiri ke kanan, bukan mengikuti goresan pena.
 
 ### `glitch`
 Ledakan pergeseran RGB + irisan horizontal selama rentangnya (0,2–0,35 dtk), `kuat` (1.0). Dipakai di potongan shot atau pergantian topik; tidak dihitung tumpang tindih.
@@ -228,7 +249,7 @@ Kartu kaca berisi potongan video ini sendiri: `dari`, `sampai` (detik, harus seb
 Kebocoran cahaya hangat menyapu layar 0,3–0,5 dtk, puncaknya di tengah rentang; letakkan tepat di potongan shot. `warna`, `kuat` (1.0). Maks 1 per ±15 dtk.
 
 ### `suasana`
-`lapisan`: satu atau beberapa dari `tirai` (bayangan buram di sudut), `bawah` (gelap di bawah, opsional `logo`), `cahaya` (cahaya aksen di sekitar kepala, `warna`), `debu` (`butir`). Tanpa `mulai`/`selesai` = sepanjang video. `intensitas` (1.0). Tidak dihitung sebagai grafis.
+`lapisan`: satu atau beberapa dari `tirai` (bayangan buram di sudut), `bawah` (gelap di bawah, opsional `logo`), `cahaya` (cahaya aksen di sekitar kepala, `warna`), `debu` (`butir`), `alas` (gelap rata 40% di bagian bawah, mulai `alas_dari` 0.55; supaya caption terbaca di cuplikan apa pun). Tanpa `mulai`/`selesai` = sepanjang video. `intensitas` (1.0). Tidak dihitung sebagai grafis.
 
 ### `panggung` (butuh masker kalau kepala menembus kartu)
 | Kunci | Default | Isi |
@@ -288,6 +309,7 @@ Butir muncul saat `kata` (atau teksnya) diucapkan, atau di `t`. Kejadian di dala
 | kartu, logo | 0.35 / 0.22, 0.35 / 0.2 | whoosh -9 / pop -7 |
 | judul_carousel, kolase | 0.35 / 0.25, 0.4 / 0.25 | whoosh -9 |
 | broll | 0.22 / 0.18 | swoosh -9 |
+| montase | potong langsung | — |
 | split, bingkai | 0.4 / 0.35, 0.38 / 0.3 | swoosh -8; klik -11 per langkah |
 | grade | 0.18 / 0.18 | — |
 | sisipan | 0.06 / 0.06 (potong cepat) | swoosh -9 |
@@ -296,7 +318,7 @@ Butir muncul saat `kata` (atau teksnya) diucapkan, atau di `t`. Kejadian di dala
 | chip | 0.2 / 0.18 | pop -12 per pil |
 | bandingkan | 0.3 / 0.25 | whoosh -9 |
 | kartu_penutup | 0.3 / 0.2 | ding -10 |
-| glitch | 0.04 / 0.04 | swoosh -11 |
+| glitch | 0.04 / 0.04 | glitch -11 |
 | orbit | 0.3 / 0.25 | pop -8 |
 | angka_naik | 0.25 / 0.25 | whoosh -10, lalu ding -13 saat angka sampai |
 | bingkai_media | 0.35 / 0.22 | swoosh -9 |

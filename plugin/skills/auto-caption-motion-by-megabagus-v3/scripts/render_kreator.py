@@ -59,7 +59,8 @@ GAYA = {
 CAPTION = {"aktif": True, "gaya": "pil", "maks_kata": 2, "maks_huruf": 16, "huruf": "asli", "ukuran": 46,
            "font": None, "posisi": "dagu", "tekan": [], "warna": "#FFFFFF", "warna_tekan": None,
            "buang_filler": False, "font_kunci": None, "warna_kunci": None, "gaya_kunci": "polos",
-           "gaya_tekan": None, "animasi_kunci": "pop", "warna_aktif": None}
+           "gaya_tekan": None, "animasi_kunci": "pop", "warna_aktif": None,
+           "jeda": 0.3, "tahan": 0.12}   # jeda yang memutus frasa; lama caption bertahan sesudah kata terakhir
 # preset caption: nilai yang dipakai kalau tema/rencana tidak mengisinya sendiri
 CAP_PRESET = {
     "pil": {"maks_kata": 2, "maks_huruf": 16},
@@ -67,12 +68,14 @@ CAP_PRESET = {
     "bertingkat": {"maks_kata": 5, "maks_huruf": 34},
     "karaoke": {"maks_kata": 4, "maks_huruf": 24, "posisi": "bawah"},
     "campur": {"maks_kata": 3, "maks_huruf": 22},
-    # susun: kata kunci besar rapat + kata kecil di sekitarnya; dipakai tema dokumenter, bara, puitis, halo, emas
+    # susun: kata kunci besar rapat + kata kecil di sekitarnya; dipakai tema dokumenter, bara, puitis, halo, emas, kisah
     "susun": {"maks_kata": 5, "maks_huruf": 30, "tata": "tumpuk", "sejajar": "selang", "rapat": 0.3, "jarak": -0.04,
               "jarak_kecil": -0.02, "skala_kunci": 2.7, "skala_kecil": 1.1, "tebal_kecil": True, "miring_kecil": 0.0,
               "gaya_kecil": "polos", "animasi_kecil": "blur", "animasi_kunci": "blur", "warna_kunci": "#FFFFFF",
               "variasi": [], "khusus": {}, "titik": False, "cahaya": 0.0, "keluar": 0.16, "maks_kunci": 14,
-              "bayang": 0.5},
+              "bayang": 0.5,
+              # hanya tata 'tingkat': huruf per baris, kali ukuran baris lanjutan, kali ukuran kelompok satu baris
+              "maks_baris": 14, "naik_baris": 1.2, "skala_tunggal": 2.3, "kunci_otomatis": True},
     "kotak": {"maks_kata": 7, "maks_huruf": 36, "huruf": "judul", "ukuran": 48},
     "redup": {"maks_kata": 5, "maks_huruf": 32, "ukuran": 46, "posisi": "bawah"},
 }
@@ -180,7 +183,18 @@ TEMA = {
                  "angka_naik": {"gaya_teks": "gradasi", "warna": "aksen"},
                  "sisipan": {"latar": "warna", "warna_latar": "#071A45", "gaya_teks": "gradasi", "animasi": "naik"},
                  "layar_kata": {"latar": ["#071A45"], "warna_teks": ["aksen", "#FFFFFF"]},
-                 "daftar_poin": {"latar": "warna", "warna_latar": "#071A45", "gaya_judul": "gradasi"}}},
+                  "daftar_poin": {"latar": "warna", "warna_latar": "#071A45", "gaya_judul": "gradasi"}}},
+    "kisah": {  # narasi di atas montase cuplikan; caption tumbuh baris demi baris, ditutup kata emas (ref: refleksi pengajar)
+        "gaya": {"aksen": "#F2AF3E", "font_kunci": "poppins", "font_ui": "poppins", "font_besar": "poppins",
+                 "font_judul": "poppins", "latar_sisipan": "blur"},
+        "caption": {"gaya": "susun", "tata": "tingkat", "huruf": "kecil", "maks_kata": 7, "maks_huruf": 44,
+                    "warna_kunci": "aksen", "skala_kunci": 2.9, "skala_kecil": 1.8, "tebal_kecil": False,
+                    "jarak": -0.05, "jarak_kecil": -0.05, "rapat": 0.26, "bayang": 0.6, "keluar": 0.14,
+                    "posisi": 0.67, "jeda": 0.8, "tahan": 0.6, "tebal_semu": 0.012},
+        "efek": {"teks_besar": {"animasi": "blur", "warna": "aksen"}, "teks_belakang": {"animasi": "blur"},
+                 "sisipan": {"latar": "blur", "gaya_teks": "polos", "animasi": "blur"},
+                 "daftar_poin": {"latar": "blur", "gaya_judul": "polos"},
+                 "suasana": {"lapisan": ["alas"]}, "kartu_penutup": {"latar": "serat"}}},
 }
 STOP = set("""yang dan di ke dari untuk dengan ini itu ada adalah akan pada juga tidak bukan saya aku kamu kita
 kami mereka dia ia sudah belum bisa kalau jika karena agar supaya atau tapi tetapi namun jadi lalu kemudian
@@ -197,7 +211,7 @@ DEF_WAKTU = {  # (masuk, keluar) detik
     "orbit": (0.3, 0.25), "angka_naik": (0.25, 0.25), "bingkai_media": (0.35, 0.22), "sketsa": (0.1, 0.25),
     "jejak": (0.2, 0.2), "putar_ulang": (0.35, 0.25), "kilat": (0.04, 0.04), "suasana": (0.6, 0.6),
     "panggung": (0.45, 0.4), "judul_atas": (0.2, 0.2), "stiker": (0.16, 0.16), "kartu_follow": (0.4, 0.3),
-    "catatan": (0.25, 0.2),
+    "catatan": (0.25, 0.2), "montase": (0.0, 0.0),
 }
 TANPA_CAPTION = {"teks_belakang", "teks_besar", "kata_tersebar", "sisipan", "layar_kata", "daftar_poin",
                  "kartu_penutup", "angka_naik", "sketsa"}
@@ -210,7 +224,7 @@ SFX_DEFAULT = {"teks_besar": ("impact", -9), "teks_belakang": ("pop", -10), "kar
                "kolase": ("whoosh", -9), "judul_carousel": ("whoosh", -9), "logo": ("pop", -7),
                "split": ("swoosh", -8), "bingkai": ("swoosh", -8), "broll": ("swoosh", -9),
                "sisipan": ("swoosh", -9), "bandingkan": ("whoosh", -9), "kartu_penutup": ("ding", -10),
-               "glitch": ("swoosh", -11), "orbit": ("pop", -8), "angka_naik": ("whoosh", -10),
+               "glitch": ("glitch", -11), "orbit": ("pop", -8), "angka_naik": ("whoosh", -10),
                "bingkai_media": ("swoosh", -9), "sketsa": ("swoosh", -10), "putar_ulang": ("whoosh", -9),
                "kilat": ("whoosh", -9), "panggung": ("swoosh", -9), "judul_atas": ("pop", -9),
                "stiker": ("impact", -12), "kartu_follow": ("whoosh", -10)}
@@ -583,13 +597,13 @@ def isi_gradasi(w, h, isi, gaya, x0, x1, y0, y1):
     return kol[i] * (1 - f) + kol[np.minimum(i + 1, len(kol) - 1)] * f
 
 
-def teks_kaya(teks, fnt, isi, gaya="polos", aksen=None, miring=0.0, jarak=0.0, bayang=0.45):
+def teks_kaya(teks, fnt, isi, gaya="polos", aksen=None, miring=0.0, jarak=0.0, bayang=0.45, garis=0.0):
     """Teks dengan isi bergradasi/bercahaya, jarak huruf (fraksi ukuran), dan kemiringan buatan.
     Kembalikan (im, (ox, oy_baseline), lebar, batas_kanan_tiap_huruf)."""
     aksen = aksen or "#FFD84D"
     if gaya in ("pijar", "gradasi", "gradasi_datar", "kilau") and hampir_putih(isi):
         isi = aksen
-    key = ("kaya", teks, getattr(fnt, "path", id(fnt)), fnt.size, str(isi), gaya, str(aksen), miring, jarak, bayang)
+    key = ("kaya", teks, getattr(fnt, "path", id(fnt)), fnt.size, str(isi), gaya, str(aksen), miring, jarak, bayang, garis)
     if key in TEKS_CACHE:
         return TEKS_CACHE[key]
     s = fnt.size
@@ -606,12 +620,13 @@ def teks_kaya(teks, fnt, isi, gaya="polos", aksen=None, miring=0.0, jarak=0.0, b
     maju = x
     m = Image.new("L", (int(math.ceil(maju)) + 2 * pad, asc + desc + 2 * pad), 0)
     dm = ImageDraw.Draw(m)
+    gs = int(round(garis * s))          # tebal semu: garis tipis sewarna huruf, untuk font tanpa bobot Medium
     if abs(jarak) < 1e-4:
-        dm.text((pad, pad), teks, font=fnt, fill=255)
+        dm.text((pad, pad), teks, font=fnt, fill=255, stroke_width=gs)
     else:                              # huruf demi huruf; lighten supaya huruf yang bersentuhan tidak saling hapus
         for ch, px in zip(teks, pos):
             lp = Image.new("L", m.size, 0)
-            ImageDraw.Draw(lp).text((pad + px, pad), ch, font=fnt, fill=255)
+            ImageDraw.Draw(lp).text((pad + px, pad), ch, font=fnt, fill=255, stroke_width=gs)
             m = ImageChops.lighter(m, lp)
     ox, oy = pad, pad + asc
     if miring:
@@ -679,7 +694,8 @@ def gambar_kata_kaya(cv, w, fnt, x, baseline, t, tw, st, a_luar=1.0):
     if t < tw - 1e-6 or a_luar <= 0.004 or not w:
         return
     im, (ox, oy), maju, _ = teks_kaya(w, fnt, st.get("isi", "#FFFFFF"), st.get("gaya", "polos"), st.get("aksen"),
-                                      float(st.get("miring", 0)), float(st.get("jarak", 0)), float(st.get("bayang", 0.45)))
+                                      float(st.get("miring", 0)), float(st.get("jarak", 0)), float(st.get("bayang", 0.45)),
+                                      float(st.get("garis", 0)))
     s, el, an = fnt.size, t - tw, st.get("animasi", "blur")
     a, dy, sk = 1.0, 0.0, 1.0
     if an == "huruf":
@@ -724,6 +740,21 @@ def pilih_kunci(kata, tekan=(), maks_huruf=16):
         if j in isi and len(kata[min(i, j)]) + len(kata[max(i, j)]) + 1 <= maks_huruf:
             return sorted([i, j])
     return [i]
+
+
+def pilih_penutup(kata, tekan=(), otomatis=True):
+    """Kata berwarna untuk tata 'tingkat': semua kata 'tekan'; kalau tidak ada, kata isi terakhir frasa >= 3 kata
+    atau frasa penutup kalimat. Boleh kosong: frasa penyambung sengaja dibiarkan putih."""
+    n = [norm_kata(w) for w in kata]
+    tk = {norm_kata(x) for x in tekan}
+    ada = {i for i, x in enumerate(n) if x and x in tk}
+    if ada or not otomatis:
+        return ada
+    if len(kata) >= 3 or (len(kata) == 2 and re.search(r"[.?!…]$", kata[-1])):
+        i = len(kata) - 1
+        if n[i] not in STOP and (len(n[i]) >= 4 or re.search(r"\d", n[i])):
+            return {i}
+    return set()
 
 
 # ------------------------------------------------------------------------------------------ ikon
@@ -1585,6 +1616,84 @@ class Broll(Efek):
             tempel(cv, self.label, 0.06 * R.W, 0.06 * R.H, a)
 
 
+class Montase(Efek):
+    """Deretan cuplikan layar penuh di bawah narasi, potong langsung. Waktu ganti cuplikan otomatis di awal frasa
+    caption atau di kata kuncinya, kecuali cuplikan diberi 't' atau 'kata'."""
+    EKST = (".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi")
+
+    def siapkan(self, t):
+        R, d = self.R, self.d
+        self.klip = []
+        for k in d.get("klip", []):
+            if isinstance(k, str):
+                k = {"video" if k.lower().endswith(self.EKST) else "gambar": k}
+            self.klip.append(dict(k))
+        self.img, self.vid = {}, {}
+        for i, k in enumerate(self.klip):
+            f = k.get("video") or k.get("gambar")
+            if not k.get("pembicara") and not (f and os.path.exists(f)):
+                R.peringatan(f"montase {self.mulai:.2f}: cuplikan {i + 1} tidak ditemukan: {f}")
+        self.item_t = self.bagi()
+        self.siap = True
+
+    def bagi(self):
+        """Waktu mulai tiap cuplikan."""
+        R, n = self.R, len(self.klip)
+        if not n:
+            return []
+        if any(k.get("t") is not None or k.get("kata") for k in self.klip):
+            ts = R.waktu_item([k if k.get("t") is not None or k.get("kata") else {"kata": "-"} for k in self.klip],
+                              self.mulai, self.selesai)
+            return [self.mulai] + ts[1:]
+        calon = set()
+        for g in R.grup_caption:
+            calon.add(g["s"])
+            idx = pilih_penutup([k["w"] for k in g["kata"]], R.cap.get("tekan", []))
+            calon |= {g["kata"][i]["s"] for i in idx}
+        jarak = float(self.d.get("jarak_min", 0.7))
+        ts, lama = [self.mulai], (self.selesai - self.mulai) / n
+        for i in range(1, n):
+            ideal, bawah = self.mulai + i * lama, ts[-1] + min(jarak, 0.6 * lama)
+            atas = self.selesai - (n - i) * min(jarak, 0.6 * lama)
+            c = [x - 0.03 for x in calon if bawah <= x - 0.03 <= atas and abs(x - ideal) <= 0.6 * lama]
+            ts.append(min(c, key=lambda x: abs(x - ideal)) if c else clamp(ideal, bawah, max(bawah, atas)))
+        return ts
+
+    def gambar(self, cv, t):
+        if not self.siap:
+            self.siapkan(t)
+        R = self.R
+        i = max([j for j, x in enumerate(self.item_t) if x <= t + 1e-6] or [0])
+        if i >= len(self.klip) or self.klip[i].get("pembicara"):
+            return
+        k, t0 = self.klip[i], self.item_t[i]
+        t1 = self.item_t[i + 1] if i + 1 < len(self.item_t) else self.selesai
+        fx, fy = k.get("fokus", (0.5, 0.5))
+        if k.get("video"):
+            if not os.path.exists(k["video"]):
+                return
+            if i not in self.vid:
+                for v in self.vid.values():      # cuplikan sebelumnya sudah lewat
+                    v.tutup()
+                self.vid[i] = VideoAset(k["video"], R.W, R.H, R.fps)
+            im, kuat = self.vid[i].get(float(k.get("dari", 0)) + t - t0), 0.03
+        else:
+            if i not in self.img:
+                g = muat_gambar(k.get("gambar"))
+                self.img = {i: cover(g, R.W, R.H, fx, fy) if g is not None else None}
+            im, kuat = self.img[i], 0.08
+            if im is None:
+                return
+        p = clamp((t - t0) / max(0.1, t1 - t0))
+        dorong = float(k.get("dorong", self.d.get("dorong", kuat)))
+        z = 1 + dorong * (p if i % 2 == 0 else 1 - p)
+        if z > 1.0005:
+            bw, bh = R.W / z, R.H / z
+            x0, y0 = (R.W - bw) * fx, (R.H - bh) * fy
+            im = im.resize((R.W, R.H), Image.BICUBIC, box=(x0, y0, x0 + bw, y0 + bh))
+        tempel(cv, R.rona(im.convert("RGB")).convert("RGBA"), 0, 0)
+
+
 class Grade(Efek):
     def kuat(self, t):
         return self.nilai(t) * float(self.d.get("intensitas", 1.0))
@@ -2296,10 +2405,18 @@ class KartuPenutup(Efek):
     def siapkan(self, t):
         R, d, U = self.R, self.d, self.R.U
         lt = d.get("latar") or [R.g["aksen"], gelapkan(R.g["aksen"], 0.35)]
-        self.bg = gradien(R.W, R.H, lt[0], lt[1])
+        self.kertas = lt in ("serat", "kertas", "putih")
+        if self.kertas:                    # latar terang: tanpa gelombang, teks gelap, logo tertulis dari kiri
+            self.bg = R.latar_im(lt)
+        else:
+            lt = [lt, gelapkan(lt, 0.35)] if isinstance(lt, str) else lt
+            self.bg = gradien(R.W, R.H, lt[0], lt[1])
+        self.tulis = float(d.get("tulis", min(2.2, 0.45 * (self.selesai - self.mulai)) if self.kertas else 0))
         self.logo = muat_gambar(d.get("logo"))
         if self.logo is not None:
             self.logo.thumbnail((int(0.55 * R.W), int(0.18 * R.H)), Image.LANCZOS)
+            if self.tulis > 0:             # ruang untuk tepi sapuan yang buram
+                self.logo = ImageOps.expand(self.logo, int(0.12 * self.logo.width), (0, 0, 0, 0))
         self.teks = d.get("teks", "")
         px = float(d.get("ukuran", 120)) * U
         fn = d.get("font", R.g["font_judul"])
@@ -2308,8 +2425,10 @@ class KartuPenutup(Efek):
             px *= 0.92
             self.f = font(fn, px)
         self.fs = font(R.g["font_ui"], 44 * U, tebal=False)
-        self.wt = d.get("warna_teks", "#FFFFFF")
-        self.cta = R.pil(d["cta"], ukuran=36, latar="#FFFFFF2E", isi="#FFFFFF") if d.get("cta") else None
+        self.wt = d.get("warna_teks", R.g["tinta"] if self.kertas else "#FFFFFF")
+        self.ws = R.g["tinta"] if self.kertas else "#FFFFFFDD"
+        self.cta = R.pil(d["cta"], ukuran=36, latar=R.g["tinta"] if self.kertas else "#FFFFFF2E", isi="#FFFFFF") \
+            if d.get("cta") else None
         self.siap = True
 
     def gambar(self, cv, t):
@@ -2321,27 +2440,46 @@ class KartuPenutup(Efek):
         gel = Image.new("RGBA", lay.size, (0, 0, 0, 0))
         dg = ImageDraw.Draw(gel)
         fase = (t - self.mulai) * 0.6
-        for k in range(11):
+        for k in range(0 if self.kertas else 11):
             y0 = R.H * (0.35 + k * 0.065)
             pts = [(x, y0 + math.sin(x / R.W * 2.4 + fase + k * 0.35) * 0.05 * R.H - x / R.W * 0.12 * R.H)
                    for x in range(0, R.W + 41, 40)]
             dg.line(pts, fill=(255, 255, 255, 38), width=max(1, int(3 * U)))
         lay.alpha_composite(gel)
         tm = self.mulai + 0.15
-        if self.logo is not None:
+        if self.logo is not None and self.tulis > 0:
+            q = clamp((t - tm) / self.tulis)
+            lg = self.logo if q >= 1 else sapu_huruf(self.logo, 0, self.logo.width, q, 0.22 * self.logo.width)
+            if q > 0:
+                tempel_tengah(lay, lg, R.W / 2, 0.44 * R.H)
+            yb = 0.44 * R.H + self.logo.height / 2 - 0.12 / 1.24 * self.logo.width + 0.05 * R.H
+            tm += self.tulis - 0.3
+        elif self.logo is not None:
             p = e_out(clamp((t - tm) / 0.45))
             lg = self.logo if p > 0.98 else self.logo.filter(ImageFilter.GaussianBlur((1 - p) * 14 * U))
             tempel_tengah(lay, lg, R.W / 2, 0.44 * R.H, p, lerp(1.08, 1.0, p))
             yb = 0.44 * R.H + self.logo.height / 2 + 0.05 * R.H
         else:
             cap = tinggi_kapital(self.f)[0]
-            gambar_kata(lay, self.teks, self.f, R.W / 2 - self.f.getlength(self.teks) / 2, 0.44 * R.H + cap / 2, t, tm,
-                        1.0, self.wt, self.d.get("gaya_teks", "polos"), "blur")
+            x0, yt = R.W / 2 - self.f.getlength(self.teks) / 2, 0.44 * R.H + cap / 2
+            if self.kertas:
+                tx, (ox, oy) = teks_im(self.teks, self.f, self.wt, bayang=0)
+                q = clamp((t - tm) / max(0.1, self.tulis))
+                tx = tx if q >= 1 else sapu_huruf(tx, ox, self.f.getlength(self.teks), q, self.f.size)
+                if q > 0:
+                    tempel(lay, tx, x0 - ox, yt - oy)
+                tm += max(0.0, self.tulis - 0.3)
+            else:
+                gambar_kata(lay, self.teks, self.f, x0, yt, t, tm, 1.0, self.wt, self.d.get("gaya_teks", "polos"), "blur")
             yb = 0.44 * R.H + cap / 2 + 0.06 * R.H
         if self.d.get("sub") and t >= tm + 0.3:
             s = self.d["sub"]
-            gambar_kata(lay, s, self.fs, R.W / 2 - self.fs.getlength(s) / 2, yb, t, tm + 0.3, 1.0, "#FFFFFFDD",
-                        "polos", "naik")
+            if self.kertas:
+                tx, (ox, oy) = teks_im(s, self.fs, self.ws, bayang=0)
+                tempel(lay, tx, R.W / 2 - self.fs.getlength(s) / 2 - ox, yb - oy, clamp((t - tm - 0.3) / 0.45))
+            else:
+                gambar_kata(lay, s, self.fs, R.W / 2 - self.fs.getlength(s) / 2, yb, t, tm + 0.3, 1.0, self.ws,
+                            "polos", "naik")
         if self.cta is not None and t >= tm + 0.55:
             p = clamp((t - tm - 0.55) / 0.3)
             tempel_tengah(lay, self.cta, R.W / 2, yb + 0.08 * R.H, clamp(p * 3), lerp(0.7, 1, e_back(p)))
@@ -2960,7 +3098,7 @@ class Kilat(Efek):
 
 
 class Suasana(Efek):
-    """Lapisan suasana berkelanjutan: tirai (bayangan depan yang buram), bawah (gelap di bawah + logo),
+    """Lapisan suasana berkelanjutan: tirai (bayangan depan yang buram), bawah (gelap di bawah + logo), alas (gelap rata),
     cahaya (cahaya aksen di sekitar pembicara), debu (butir halus)."""
 
     def siapkan(self, t):
@@ -2992,6 +3130,11 @@ class Suasana(Efek):
                 lg.thumbnail((int(0.3 * W), int(0.055 * H)), Image.LANCZOS)
                 tempel(im, lg, (W - lg.width) / 2, 0.9 * H - lg.height / 2)
             self.im_["bawah"] = im
+        if "alas" in self.lap:              # gelap rata di bagian bawah supaya caption terbaca di cuplikan apa pun
+            t_ = np.clip((np.arange(H) / H - float(d.get("alas_dari", 0.55))) / 0.15, 0, 1)
+            al = np.repeat((t_ * t_ * (3 - 2 * t_) * 102)[:, None], W, 1).astype(np.uint8)
+            self.im_["alas"] = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            self.im_["alas"].putalpha(Image.fromarray(al, "L"))
         if "cahaya" in self.lap:
             yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
             s = R.kepala_layar(self.mulai + 0.05)
@@ -4270,6 +4413,7 @@ class Catatan(Efek):
 
 EFEK = {"teks_belakang": TeksBelakang, "teks_besar": TeksBesar, "kata_tersebar": KataTersebar,
         "kartu": Kartu, "logo": Logo, "judul_carousel": JudulCarousel, "kolase": Kolase, "broll": Broll,
+        "montase": Montase,
         "split": Layout, "bingkai": Layout, "grade": Grade, "hitam_putih": Grade,
         "sisipan": Sisipan, "layar_kata": LayarKata, "daftar_poin": DaftarPoin, "chip": Chip,
         "bandingkan": Bandingkan, "kartu_penutup": KartuPenutup, "glitch": Glitch,
@@ -4305,13 +4449,24 @@ class Renderer:
         for k in ("pindai", "bilah", "garis_pembicara", "cahaya"):     # nama warna tema -> warna brand user
             self.g[k] = self.warna_nama(self.g[k])
         tc, rc = tema.get("caption", {}), rencana.get("caption", {})
+        ct = rencana.get("caption_tema")
+        if ct and ct not in TEMA:
+            self.peringatan(f"caption_tema tidak dikenal: {ct}; dipakai caption tema {nama_tema}")
+        elif ct and ct != nama_tema:         # gaya caption dari tema lain, lengkap dengan fontnya
+            tc, gc = dict(TEMA[ct].get("caption", {})), {**GAYA, **TEMA[ct].get("gaya", {})}
+            if not tc.get("font_kunci"):
+                tc["font_kunci"] = gc["font_kunci"]
+            if not tc.get("font") and tc.get("gaya", "pil") not in ("karaoke", "campur"):
+                tc["font"] = gc["font_ui"]
         self.cap = dict(CAPTION)
         self.cap.update(tc)
         self.cap.update(rc)
         for k, v in CAP_PRESET.get(self.cap.get("gaya"), {}).items():
             if k not in tc and k not in rc:
                 self.cap[k] = v
-        self.tema_efek = tema.get("efek", {})
+        self.tema_efek = rencana.get("_tema_efek") or tema.get("efek", {})
+        self.rentang = rencana.get("_rentang")    # hanya diisi RendererBabak: (mulai, selesai) babak ini
+        self.babak = []
         self.subjek = Subjek(p(rencana.get("subjek", "build/subjek.json")), self.W, self.H)
         self.masker_dir = p(rencana.get("masker", "build/masker"))
         self.video = p(self.info["video"])
@@ -4438,7 +4593,8 @@ class Renderer:
                      if e.jenis in ("teks_belakang", "logo", "teks_besar", "kata_tersebar", "orbit", "angka_naik", "judul_atas")]
             shots, last, i = [{"mulai": 0.0, "skala": siklus[0]}], 0.0, 1
             for s, e in self.kalimat():
-                if s - last < jarak or any(a <= s <= b for a, b in kunci):
+                di_batas = any(abs(s - b) < 0.12 for b in getattr(self, "batas_babak", ()))
+                if (s - last < jarak and not (di_batas and s - last > 0.8)) or any(a <= s <= b for a, b in kunci):
                     continue
                 shots.append({"mulai": round(max(0.0, s - 0.03), 3), "skala": siklus[i % len(siklus)]})
                 last, i = s, i + 1
@@ -4590,6 +4746,27 @@ class Renderer:
         rn = {"gaya": rn} if isinstance(rn, str) else rn
         return self.grade_im(im, rn.get("gaya"), float(rn.get("kuat", 1.0)))
 
+    def lensa(self, im):
+        """Kunci tingkat atas "lensa" (0-1): tepi atas/bawah sedikit buram dengan pergeseran warna, tengah tetap tajam."""
+        k = float(self.r.get("lensa") or 0)
+        if k <= 0.01:
+            return im
+        W, H = im.size
+        if "lensa" not in self._pola:
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            a, b = (yy / H - 0.5) * 2, (xx / W - 0.5) * 2
+            r = np.sqrt(a * a + 0.12 * b * b) if self.portrait else np.sqrt(b * b + 0.12 * a * a)
+            m = np.clip((r - 0.62) / 0.42, 0, 1)
+            self._pola["lensa"] = Image.fromarray((m * m * (3 - 2 * m) * 255).astype(np.uint8), "L")
+        rgb = im.convert("RGB")
+
+        def besar(c, z):
+            w, h = W / z, H / z
+            return c.resize((W, H), Image.BILINEAR, box=((W - w) / 2, (H - h) / 2, (W + w) / 2, (H + h) / 2))
+        r, gg, b = blur_cepat(rgb, 7 * self.U * k).split()
+        tepi = Image.merge("RGB", (besar(r, 1 + 0.012 * k), besar(gg, 1 + 0.006 * k), b))
+        return Image.composite(tepi, rgb, self._pola["lensa"]).convert(im.mode)
+
     def derau(self, size):
         key = ("derau", size)
         if key not in self._pola:
@@ -4617,7 +4794,7 @@ class Renderer:
         return Image.fromarray(arr.astype(np.uint8), "RGB")
 
     def latar_im(self, nama, wl="#111111", cv=None):
-        """Latar layar penuh: kertas | grid | putih | gelap | grid_gelap | warna | blur (dari kanvas saat ini)."""
+        """Latar layar penuh: kertas | serat | grid | putih | gelap | grid_gelap | warna | blur (dari kanvas saat ini)."""
         if nama == "blur":
             im = blur_cepat(cv.convert("RGB"), 30 * self.U)
             return Image.blend(im, Image.new("RGB", im.size, (0, 0, 0)), 0.45).convert("RGBA")
@@ -4651,6 +4828,18 @@ class Renderer:
                 m = Image.fromarray((np.exp(-r2 / 0.06) * 120).astype(np.uint8), "L")
                 lay.putalpha(ImageChops.multiply(lay.getchannel("A"), m))
                 im.alpha_composite(lay)
+        elif nama == "serat":                # kertas gambar abu terang: butir halus, serat samar, tepi sedikit gelap
+            def butir(k, kuat):
+                a = rng.normal(0, 1, (H // k + 2, W // k + 2)).astype(np.float32)
+                a = Image.fromarray(a, "F").resize((W, H), Image.BICUBIC)
+                return np.asarray(a, np.float32) * kuat
+            k = max(1, int(round(3 * self.U)))
+            bukit = butir(k, 1.0) + butir(3 * k, 0.8)
+            relief = bukit - np.roll(bukit, (k, k), (0, 1))          # cahaya dari kiri atas, seperti kertas bertekstur
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            tepi = ((xx / W - 0.5) ** 2 + (yy / H - 0.45) ** 2) * 14
+            arr = np.array([228, 228, 227], np.float32) + (relief * 2.6 + rng.normal(0, 1.2, (H, W)) - tepi)[:, :, None]
+            im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
         elif nama == "putih":
             im = Image.new("RGBA", (W, H), (250, 250, 252, 255))
         else:
@@ -4685,13 +4874,21 @@ class Renderer:
     def susun_caption(self):
         if not self.cap.get("aktif", True) or not self.kata:
             return []
-        g = kelompokkan(self.kata, maks_kata=int(self.cap["maks_kata"]), maks_karakter=int(self.cap["maks_huruf"]),
-                        jeda_pisah=0.3, min_durasi=0.3, ekor=0.12, buang_filler=bool(self.cap["buang_filler"]),
+        ks = self.kata
+        if self.rentang:                      # satu babak: caption hanya dari kata di dalam rentangnya
+            ks = [k for k in ks if self.rentang[0] <= k["s"] + 0.05 < self.rentang[1]]
+            if not ks:
+                return []
+        g = kelompokkan(ks, maks_kata=int(self.cap["maks_kata"]), maks_karakter=int(self.cap["maks_huruf"]),
+                        jeda_pisah=float(self.cap["jeda"]), min_durasi=0.3, ekor=float(self.cap["tahan"]), buang_filler=bool(self.cap["buang_filler"]),
                         isi_celah=0.35)
         kal = 0
         for x in g:                       # nomor kalimat, untuk posisi 'bergantian'
             x["kal"] = kal
             kal += bool(re.search(r"[.?!…]$", x["kata"][-1]["w"]))
+        if self.rentang:
+            for x in g:
+                x["e"] = min(x["e"], self.rentang[1])
         return g
 
     def teks_caption(self, w):
@@ -4814,11 +5011,15 @@ class Renderer:
             if c.get("warna_tekan"):
                 st["isi"] = c["warna_tekan"]
         kc = {"isi": c["warna"], "gaya": c["gaya_kecil"], "miring": c["miring_kecil"], "jarak": c["jarak_kecil"],
-              "animasi": c["animasi_kecil"]}
+              "animasi": c["animasi_kecil"], "garis": float(c.get("tebal_semu") or 0)}
         for x in (st, kc):
             x["isi"], x["aksen"] = self.warna_nama(x["isi"]), self.g["aksen"]
             x.setdefault("bayang", float(c["bayang"]))
         maks = (0.86 if self.portrait else 0.52) * W
+        if c["tata"] == "tingkat":
+            r = self.tata_tingkat(g, ws, st, kc, base, maks)
+            self._tata[key] = r
+            return r
 
         def ukur(ids, f, s):
             lw = [lebar_kaya(ws[i], f, s["jarak"]) for i in ids]
@@ -4886,6 +5087,51 @@ class Renderer:
         self._tata[key] = r
         return r
 
+    def tata_tingkat(self, g, ws, st, kc, base, maks):
+        """Frasa rata tengah yang tumbuh ke bawah: baris pertama kecil, baris lanjutan sedikit lebih besar, kata kunci
+        besar berwarna di baris sendiri. Posisi dihitung dari frasa utuh, jadi baris yang sudah tampil tidak bergeser."""
+        c = self.cap
+        idx = pilih_penutup([k["w"] for k in g["kata"]], c.get("tekan", []), bool(c["kunci_otomatis"]))
+        baris, n = [], int(c["maks_baris"])
+        if not self.portrait:                   # lanskap pendek: baris lebih lebar dan huruf lebih kecil supaya wajah bebas
+            n, base = 2 * n, 0.72 * base
+        for i, w in enumerate(ws):
+            k = i in idx
+            if baris and baris[-1][1] == k and len(" ".join(ws[j] for j in baris[-1][0] + [i])) <= n:
+                baris[-1][0].append(i)
+            else:
+                baris.append([[i], k])
+        items, rows, y, urut = [], [], 0.0, 0
+        for ids, k in baris:
+            s = st if k else kc
+            sk = st["skala"] if k else c["skala_tunggal"] if len(baris) == 1 else \
+                c["skala_kecil"] * (c["naik_baris"] if urut else 1)
+            urut = 0 if k else urut + 1         # sesudah kata kunci, baris putih kembali kecil
+            nama, tebal = (st["font"], True) if k else (c.get("font") or self.g["font_ui"], bool(c["tebal_kecil"]))
+            px = base * sk
+            while True:
+                f = font(nama, px, tebal)
+                sp = max(f.getlength(" ") + s["jarak"] * f.size, 0.2 * f.size)
+                lw = [lebar_kaya(ws[i], f, s["jarak"]) for i in ids]
+                tot = sum(lw) + sp * (len(ids) - 1)
+                if tot <= maks or px <= 0.6 * base:
+                    break
+                px *= 0.94
+            tinta = -f.getbbox(" ".join(ws[i] for i in ids), anchor="ls")[1]     # tinggi huruf yang benar-benar terpakai
+            y += tinta + ((0.6 if k else 1.0) * float(c["rapat"]) * base if rows else 0)
+            rows.append((ids, f, s, lw, sp, tot, y))
+        lebar = max(x[5] for x in rows)
+        for ids, f, s, lw, sp, tot, yb in rows:
+            x = (lebar - tot) / 2
+            for i, w in zip(ids, lw):
+                items.append((i, f, x, yb, s, w))
+                x += w + sp
+        ka = min(idx) if idx else 0
+        f_maks = max(f.size for _, f, _, _, _, _ in items)
+        return {"ws": ws, "items": items, "titik": None, "w": lebar, "h": y + rows[-1][1].getmetrics()[1] * 0.7,
+                "pad": int(1.15 * f_maks), "akhir": max(k["s"] for k in g["kata"]) + 0.6,
+                "kunci": (ka, max(idx) if idx else -1), "tk": g["kata"][ka]["s"]}
+
     def blok_susun(self, g, t):
         L = self.tata_susun(g)
         diam = t >= L["akhir"]
@@ -4909,7 +5155,7 @@ class Renderer:
         s = self.kepala_layar(t)
         dst = s["dst"]
         pos = c.get("posisi", "dagu")
-        media = any(e.jenis in ("bingkai_media", "broll") and e.aktif(t) for e in self.efek)
+        media = any(e.jenis in ("bingkai_media", "broll", "montase") and e.aktif(t) for e in self.efek)
         y = None
         if not media and (pos == "atas" or (pos == "bergantian" and g["kal"] % 2 == 1)):
             y = s["atas"] - 0.03 * self.H - h / 2
@@ -4919,6 +5165,8 @@ class Renderer:
             y = self.posisi_caption(t, h)
             if not media and pos != "bawah" and not isinstance(pos, (int, float)):
                 y = min(y + 0.07 * (s["wajah"][3] - s["wajah"][1]), 0.84 * self.H - h / 2)   # teks besar butuh jarak dari dagu
+            if c["tata"] == "tingkat" and not media and isinstance(pos, (int, float)):   # close-up: turun ke bawah dagu
+                y = clamp(s["dagu"] + 0.12 * (s["wajah"][3] - s["wajah"][1]) + h / 2, y, max(y, 0.86 * self.H - h / 2))
         cx = dst[0] + dst[2] / 2
         if not self.portrait and w < 0.9 * dst[2]:
             cx = clamp(s["x"], dst[0] + w / 2 + 0.04 * self.W, dst[0] + dst[2] - w / 2 - 0.04 * self.W)
@@ -5211,6 +5459,10 @@ class Renderer:
                 lay.gambar_isi(cv, t, p)
             else:
                 lay.gambar_bingkai_atas(cv, t, p)
+        for e in aktif:                     # montase menggantikan gambar pembicara; suasana dan grafis di atasnya
+            if e.jenis == "montase":
+                e.gambar(cv, t)
+        cv = self.lensa(cv)
         urut = ["suasana"] + LAYAR_PENUH + ["orbit", "angka_naik", "putar_ulang", "kolase", "kartu", "judul_carousel",
                                             "logo", "jejak", "chip", "teks_besar", "teks_belakang", "kata_tersebar",
                                             "judul_atas", "stiker", "kartu_follow", "catatan"]
@@ -5269,9 +5521,9 @@ class Renderer:
     # ---- sfx otomatis
     def sfx(self):
         mode = self.r.get("sfx", "otomatis")
-        out = [dict(x) for x in self.r.get("sfx_manual", [])]
+        out = [dict(x, _pilih=True) for x in self.r.get("sfx_manual", [])]
         if mode == "mati":
-            return out
+            return [{k: v for k, v in x.items() if k != "_pilih"} for x in out]
         for e in self.efek:
             if e.d.get("sfx") is False:
                 continue
@@ -5307,12 +5559,148 @@ class Renderer:
                 nama, db = SFX_ITEM[e.jenis]
                 out += [{"t": round(x, 3), "file": nama, "db": db} for x in getattr(e, "item_t", [])]
         out.sort(key=lambda x: x["t"])
-        rapi = []
+        latar, rapi = [s for s in out if s.get("sampai")], []
         for s in out:
-            if rapi and s["t"] - rapi[-1]["t"] < 0.25:
+            if s.get("sampai"):
+                continue
+            if rapi and s["t"] - rapi[-1]["t"] < 0.25 and not (s.get("_pilih") and rapi[-1].get("_pilih")):
+                if s.get("_pilih"):           # pilihan di sfx_manual menggantikan bunyi otomatis di dekatnya
+                    rapi[-1] = s
                 continue
             rapi.append(s)
-        return rapi
+        return [{k: v for k, v in s.items() if k != "_pilih"} for s in sorted(rapi + latar, key=lambda s: s["t"])]
+
+
+# ------------------------------------------------------------------------------------------ babak lintas tema
+RASA_JAUH = ({"emas", "kisah"}, {"elektrik", "neon", "bara"})   # tenang vs meledak: jangan dalam satu video
+
+
+def efek_beraksen(nama, aksen):
+    """Bawaan elemen satu tema dengan warna aksennya diganti aksen video, supaya semua babak satu warna."""
+    lama = str({**GAYA, **TEMA[nama].get("gaya", {})}["aksen"]).upper()
+
+    def tukar(v):
+        if isinstance(v, (list, tuple)):
+            return [tukar(x) for x in v]
+        return aksen if isinstance(v, str) and v.upper() == lama else v
+    out = {j: {k: tukar(v) for k, v in d.items()} for j, d in TEMA[nama].get("efek", {}).items()}
+    if lama == str(aksen).upper():
+        return out
+    if nama == "neon":
+        out["kartu_penutup"]["latar"] = [aksen, "#%02X%02X%02X" % gelapkan(aksen, 0.35)[:3]]
+    if nama == "elektrik":                    # kartu satu kata: jaga kontras untuk aksen terang
+        tk = "#111111" if terang(aksen) else "#FFFFFF"
+        out["layar_kata"].update(latar=[aksen, "#FFFFFF"], warna_teks=[tk, "#111111" if terang(aksen) else aksen],
+                                 gaya_teks="polos")
+    return out
+
+
+class RendererBabak(Renderer):
+    """Satu video, beberapa tema Kreator: tiap babak digambar Renderer-nya sendiri, di linimasa yang sama.
+    Aksen, rona, lensa, kamera, dan kata tekan dipakai bersama; tata letak, font, elemen, dan caption per tema."""
+
+    def __init__(self, rencana, root):
+        bb = sorted((dict(b) for b in rencana["babak"]), key=lambda b: float(b.get("mulai", 0)))
+        for b in bb:
+            if b.get("tema") not in TEMA:
+                raise SystemExit(f"babak {b.get('mulai', 0)}: tema '{b.get('tema')}' bukan tema Kreator. "
+                                 f"Pilihan: {', '.join(TEMA)}")
+        bb[0]["mulai"] = 0.0
+        dasar = {k: v for k, v in rencana.items() if k not in ("babak", "efek", "caption_tema")}
+        p = os.path.join(root, rencana.get("info", "build/info.json"))
+        durasi = json.load(open(p, encoding="utf-8"))["durasi"]
+        for a, b in zip(bb, bb[1:] + [None]):
+            a["mulai"], a["selesai"] = float(a["mulai"]), float(b["mulai"]) if b else float(durasi)
+        lama = {}
+        for b in bb:
+            lama[b["tema"]] = lama.get(b["tema"], 0) + b["selesai"] - b["mulai"]
+        utama = rencana.get("tema") if rencana.get("tema") in TEMA else max(lama, key=lama.get)
+        super().__init__({**dasar, "tema": utama, "efek": []}, root)
+        self.r, self.babak = rencana, bb
+        self.batas_babak = [b["mulai"] for b in bb[1:]]
+        aksen = self.g["aksen"]
+        isi, self.efek_luar = [[] for _ in bb], []
+        for d in rencana.get("efek", []):
+            d = dict(d)
+            if d.get("jenis") == "suasana":   # tirai/alas/cahaya: satu gaya dari tema utama
+                d = {**TEMA[utama].get("efek", {}).get("suasana", {}), "mulai": 0.0, "selesai": durasi, **d}
+            m, s = float(d["mulai"]), float(d["selesai"])
+            if d.get("jenis") in LATAR_SAJA | {"hitam_putih"}:   # boleh melintasi babak
+                for k, b in enumerate(bb):
+                    if m < b["selesai"] and s > b["mulai"]:
+                        isi[k].append(d)
+                continue
+            k = max(i for i, b in enumerate(bb) if i == 0 or b["mulai"] <= m + 0.16)
+            a, z = bb[k]["mulai"], bb[k]["selesai"]
+            if s > z + 0.01:
+                if s - z <= 0.35:
+                    s = z
+                else:
+                    self.efek_luar.append((d["jenis"], m, s, z))
+            isi[k].append(dict(d, mulai=max(m, a), selesai=s))
+        self.anak, self.efek, ada = [], [], set()
+        for b, ef in zip(bb, isi):
+            g = {**rencana.get("gaya", {}), "aksen": aksen, **b.get("gaya", {})}
+            if "sorot" not in g and terang(g["aksen"]):
+                g["sorot"] = g["aksen"]
+            c = Renderer({**dasar, "tema": b["tema"], "gaya": g, "efek": ef, "kamera": [],
+                          "caption": {**rencana.get("caption", {}), **b.get("caption", {})},
+                          "caption_tema": b.get("caption_tema") or rencana.get("caption_tema"),
+                          "_rentang": (b["mulai"], b["selesai"]), "_tema_efek": efek_beraksen(b["tema"], g["aksen"])}, root)
+            for w in c._warn:
+                if w not in self._warn:
+                    self._warn.append(w)
+            c._warn = self._warn
+            self.anak.append(c)
+            for e in c.efek:
+                kunci = json.dumps(e.d, sort_keys=True, ensure_ascii=False) if e.jenis in LATAR_SAJA else None
+                if kunci is None or kunci not in ada:
+                    self.efek.append(e)
+                    ada.add(kunci)
+        self.efek.sort(key=lambda e: e.mulai)
+        self.kamera = self.susun_kamera(rencana.get("kamera", []))
+        self.grup_caption = [g for c in self.anak for g in c.grup_caption]
+        for c in self.anak:
+            c.kamera = self.kamera
+
+    def frame(self, fi, arr):
+        t = fi / self.fps
+        k = max(i for i, b in enumerate(self.babak) if i == 0 or b["mulai"] <= t + 1e-6)
+        return self.anak[k].frame(fi, arr)
+
+    def cek_babak(self):
+        salah, kal = 0, self.kalimat()
+        print("Babak:")
+        for b, c in zip(self.babak, self.anak):
+            print(f"  {b['mulai']:7.2f}-{b['selesai']:7.2f}  {b['tema']:<11} caption {c.cap.get('gaya')}"
+                  + (f" (dari {c.r['caption_tema']})" if c.r.get("caption_tema") else ""))
+            if b["selesai"] - b["mulai"] < 2.5:
+                print("   ! babak < 2,5 dtk: gaya berganti terlalu cepat; gabungkan dengan tetangganya")
+                salah += 1
+        for x in self.batas_babak:
+            k = next(((s, e) for s, e in kal if s + 0.06 < x < e - 0.02), None)
+            if k:
+                lebih = next((s for s, _ in kal if s >= k[1] - 0.05), None)
+                print(f"   ! babak berganti di {x:.2f}, di tengah kalimat {k[0]:.2f}-{k[1]:.2f}; pindahkan ke {k[0]:.2f}"
+                      + (f" atau {lebih:.2f}" if lebih else ""))
+                salah += 1
+        for j, m, s, z in self.efek_luar:
+            print(f"   ! {j} {m:.2f}-{s:.2f} melewati akhir babaknya ({z:.2f}) dan akan terpotong")
+            salah += 1
+        tm = {b["tema"] for b in self.babak}
+        if len(tm) > 4:
+            print(f"   ! {len(tm)} tema dalam satu video; maksimal 4 supaya tetap terasa satu identitas")
+            salah += 1
+        if tm & RASA_JAUH[0] and tm & RASA_JAUH[1]:
+            print(f"   ! rasa bertabrakan: {', '.join(sorted(tm & RASA_JAUH[0]))} (tenang) dengan "
+                  f"{', '.join(sorted(tm & RASA_JAUH[1]))} (meledak)")
+            salah += 1
+        return salah
+
+
+def buat(rencana, root):
+    """Renderer yang sesuai isi rencana: satu tema, atau beberapa babak bertema."""
+    return RendererBabak(rencana, root) if rencana.get("babak") else Renderer(rencana, root)
 
 
 # ------------------------------------------------------------------------------------------ IO
@@ -5391,21 +5779,21 @@ def cek(R):
           f"subjek {'ada' if R.subjek.ada else 'TIDAK ADA (posisi perkiraan)'}")
     zona = {"kartu": "atas", "logo": "atas", "kolase": "atas", "judul_carousel": "atas", "teks_besar": "tengah",
             "teks_belakang": "tengah", "kata_tersebar": "kata", "split": "layout", "bingkai": "layout",
-            "broll": "layout", "grade": "grade", "sisipan": "layout", "layar_kata": "layout",
+            "broll": "layout", "montase": "layout", "grade": "grade", "sisipan": "layout", "layar_kata": "layout",
             "daftar_poin": "layout", "kartu_penutup": "layout", "bandingkan": "layout", "chip": "tengah",
             "glitch": "grade", "kilat": "grade", "suasana": "grade", "orbit": "atas", "angka_naik": "atas",
             "bingkai_media": "layout", "sketsa": "layout", "jejak": "tengah", "putar_ulang": "tengah",
             "panggung": "layout", "judul_atas": "atas", "kartu_follow": "atas", "stiker": "stiker", "catatan": "catatan"}
     print(f"Tema: {R.nama_tema} | caption: {R.cap.get('gaya')} | aksen {R.g['aksen']}")
     ef = sorted(R.efek, key=lambda e: e.mulai)
-    salah = 0
+    salah = R.cek_babak() if R.babak else 0
     print(f"\n{'mulai':>7} {'selesai':>7}  {'jenis':<15} isi")
     for e in ef:
         d = e.d
         isi = d.get("teks") or d.get("judul") or d.get("baris") or d.get("stempel") or d.get("gambar") or \
             d.get("video") or (d["panel"].get("judul") if isinstance(d.get("panel"), dict) else d.get("panel")) or d.get("ke") or d.get("nama") or \
             (d["isi"].get("jenis") if isinstance(d.get("isi"), dict) else "") or \
-            d.get("lapisan") or d.get("visual") or d.get("gaya") or ""
+            (f"{len(d['klip'])} cuplikan" if d.get("klip") else "") or d.get("lapisan") or d.get("visual") or d.get("gaya") or ""
         print(f"{e.mulai:7.2f} {e.selesai:7.2f}  {e.jenis:<15} {str(isi)[:60]}")
         if e.selesai - e.mulai < e.masuk + e.keluar + 0.2 and \
                 e.jenis not in ("glitch", "kilat"):
@@ -5417,6 +5805,18 @@ def cek(R):
                 if isinstance(x, str) and os.path.splitext(x)[1] and not os.path.exists(x):
                     print(f"   ! berkas tidak ditemukan: {x}")
                     salah += 1
+        if e.jenis == "montase":
+            e.siapkan(e.mulai)
+            print("   ganti cuplikan di: " + ", ".join(f"{x:.2f}" for x in e.item_t))
+            hilang = [k.get("video") or k.get("gambar") or "(kosong)" for k in e.klip if not k.get("pembicara")
+                      and not os.path.exists(k.get("video") or k.get("gambar") or "")]
+            batas = e.item_t + [e.selesai]
+            singkat = [b - a for a, b in zip(batas, batas[1:]) if b - a < 0.5]
+            for x in hilang:
+                print(f"   ! berkas tidak ditemukan: {x}")
+            if singkat or not e.klip:
+                print(f"   ! {len(singkat)} cuplikan tampil < 0,5 dtk; kurangi jumlahnya" if singkat else "   ! klip kosong")
+            salah += len(hilang) + bool(singkat or not e.klip)
         if e.selesai > R.info["durasi"] + 0.01:
             print("   ! melewati akhir video")
             salah += 1
@@ -5474,7 +5874,7 @@ def main():
     a = ap.parse_args()
     root = os.path.dirname(os.path.abspath(a.rencana))
     rencana = json.load(open(a.rencana, encoding="utf-8"))
-    R = Renderer(rencana, root)
+    R = buat(rencana, root)
     build = os.path.join(root, "build")
     os.makedirs(build, exist_ok=True)
     json.dump({"sfx": R.sfx()}, open(os.path.join(build, "sfx_otomatis.json"), "w", encoding="utf-8"), indent=1)

@@ -171,11 +171,11 @@ Ini pilihan, bukan daftar centang. Pilih yang cocok dengan isi dan jaga kesatuan
 ## 9. SFX, musik, dan mixing
 
 - Suara pembicara selalu dominan dan tidak diubah tempo, kata, maupun jedanya. Pemrosesan hanya high-pass ringan dan gain linear ke target loudness.
-- SFX hemat dan di bawah suara: `pop` (kata kunci/ikon muncul), `klik` (poin daftar), `swoosh` (grafis/layout masuk), `whoosh` (whip/pindah topik), `impact` (angka/punchline + shake), `ding` (kesimpulan), `riser` (membangun ketegangan sebelum reveal). Tidak di setiap grafis.
+- SFX hemat dan di bawah suara: `pop` (kata kunci/ikon muncul), `klik` (poin daftar), `swoosh` (grafis/layout masuk), `whoosh` (whip/pindah topik), `impact` (angka/punchline + shake), `ding` (kesimpulan), `riser` (membangun ketegangan sebelum reveal). Tidak di setiap grafis. Bunyi nyata sesuai ucapan (mengetik, foto, hujan) dari katalog rekaman: `sfx.md`.
 - Musik opsional, jauh di bawah suara (default 20 dB di bawah target suara) dan di-duck saat ada suara. Loop memakai crossfade (`susun_musik.py`). Fade-out 2,5 detik di akhir.
 - Selaraskan beberapa aksen animasi dengan beat musik bila pas dengan ucapan.
 - Audio berakhir tepat di detik terakhir video, tanpa clipping, distorsi, atau perubahan volume mendadak.
-- SFX/musik sintetis: katakan terus terang bahwa itu sintetis sederhana dan sarankan pustaka bebas royalti untuk hasil yang lebih kaya.
+- SFX/musik sintetis: katakan terus terang bahwa itu sintetis sederhana. Yang dipakai (rekaman atau sintetis) tercatat di `build/sfx/sumber.json`.
 
 ## 10. Kepadatan per intensitas
 
@@ -258,7 +258,7 @@ Aturan yang dijaga otomatis:
 - **Kontras selalu aman.** Kulit `kaca` di latar terang dan kulit gelap di latar gelap otomatis menjadi `terang`. Teks di atas aksen dipilih dari luminans warna (gelap untuk warna cerah, putih untuk warna tua).
 - Lencana kecil (VS, pusat peta konsep, node peta) memakai gerak tetap supaya tidak ramai.
 
-Tugas agen AI saat menyusun rencana: memilih **jenis grafis** yang bervariasi dan bermakna (aturan bagian 11), dan menaruhnya di wadah yang tepat. Warna, kulit, gerak, tipografi, dan transisi tidak perlu diisi manual. Isi override hanya kalau ada alasan: warna brand, makna warna (merah = risiko, hijau = berhasil), atau momen yang butuh penekanan khusus (misalnya `"masuk": "sapu"` di angka kunci). Kalau user memilih konsisten, jangan menambahkan `"warna"` atau `"kartu"` berbeda per item kecuali user memintanya (misalnya merah khusus untuk satu peringatan); itu justru merusak konsistensi yang dipilih.
+Tugas Claude saat menyusun rencana: memilih **jenis grafis** yang bervariasi dan bermakna (aturan bagian 11), dan menaruhnya di wadah yang tepat. Warna, kulit, gerak, tipografi, dan transisi tidak perlu diisi manual. Isi override hanya kalau ada alasan: warna brand, makna warna (merah = risiko, hijau = berhasil), atau momen yang butuh penekanan khusus (misalnya `"masuk": "sapu"` di angka kunci). Kalau user memilih konsisten, jangan menambahkan `"warna"` atau `"kartu"` berbeda per item kecuali user memintanya (misalnya merah khusus untuk satu peringatan); itu justru merusak konsistensi yang dipilih.
 
 ### Transisi bersih (tidak ada elemen tertinggal)
 

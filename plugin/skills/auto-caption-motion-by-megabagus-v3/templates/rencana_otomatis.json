@@ -1,0 +1,25 @@
+{
+  "info": "build/info_potong.json",
+  "kata": "build/kata_potong.json",
+  "tema": "kreator",
+  "gaya": {"aksen": "#FFC83D"},
+  "babak": [
+    {"mulai": 0, "tema": "halo"},
+    {"mulai": 8.85, "tema": "kreator", "caption_tema": "dokumenter"},
+    {"mulai": 23.25, "tema": "neon", "caption_tema": "dokumenter"},
+    {"mulai": 33.69, "tema": "halo"}
+  ],
+  "caption": {"tekan": ["pegal", "mulus", "korslet", "kosong", "AI"]},
+  "kamera": {"otomatis": true, "siklus": [1.0, 1.14, 1.0, 1.24], "jarak_min": 3.0},
+  "efek": [
+    {"jenis": "suasana", "lapisan": ["bawah"]},
+    {"jenis": "teks_belakang", "mulai": 0.55, "selesai": 1.45, "baris": ["NINA"]},
+    {"jenis": "orbit", "mulai": 4.15, "selesai": 6.5, "item": ["?"], "jumlah": 4},
+    {"jenis": "angka_naik", "mulai": 6.7, "selesai": 8.6, "ke": 5, "kata": "5", "visual": "polos"},
+    {"jenis": "kartu", "mulai": 10.2, "selesai": 12.3, "ikon": "hati", "judul": "Kulit mulus sekali", "sub": "Malam ini"},
+    {"jenis": "stiker", "mulai": 14.5, "selesai": 16.0, "teks": "Korslet?"},
+    {"jenis": "teks_besar", "mulai": 25.1, "selesai": 26.15, "teks": "KOSONG"},
+    {"jenis": "teks_besar", "mulai": 30.55, "selesai": 31.8, "teks": "AI ATAU BUKAN"},
+    {"jenis": "teks_besar", "mulai": 37.95, "selesai": 38.95, "teks": "AI BUKAN?"}
+  ]
+}

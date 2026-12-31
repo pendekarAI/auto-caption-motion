@@ -4,7 +4,7 @@ Satu render, satu linimasa, satu warna aksen. Scene Studio menyerahkan rentang w
 
 ## Kapan dipakai
 
-- Rentang Kreator yang wajar: hook 3–8 detik pertama, dan opsional penutup 3–6 detik. Kalau Kreator mengisi lebih dari ±sepertiga video, lebih rapi memakai Mode Kreator penuh.
+- Rentang Kreator yang wajar: hook 3–8 detik pertama, penutup 3–6 detik, dan di video > 2 menit re-hook 3–6 detik tiap ±60 detik. Kalau Kreator mengisi lebih dari ±sepertiga video, lebih rapi memakai Mode Kreator penuh.
 - Tidak mendukung reframe: ukuran hasil harus sama dengan video kerja. Butuh reframe → Mode Studio.
 - Pilih pasangan tema yang serasi:
 
@@ -16,8 +16,11 @@ Satu render, satu linimasa, satu warna aksen. Scene Studio menyerahkan rentang w
 | `motivasi`, `olahraga` | `bara` |
 | `podcast`, `berita`, `alam` | `dokumenter` |
 | `religi`, `mewah` | `emas` |
+| `pelatihan`, `kesehatan`, kalau pembukanya cerita dan user punya cuplikan | `kisah` |
 | `kecantikan`, `retro` | `puitis` |
 | `pop`, `promo`, `vlog`, lainnya | `kreator` |
+
+Hook dan penutup boleh memakai tema Kreator berbeda: isi `"babak"` di `rencana_kreator.json` (`otomatis.md` bagian 5), satu babak per rentang, maksimal 2 tema. `mulai` babak kedua = awal rentang kedua.
 
 Aksen Kreator otomatis mengikuti aksen tema Studio, kecuali `rencana_kreator.json` mengisi `gaya.aksen` sendiri.
 

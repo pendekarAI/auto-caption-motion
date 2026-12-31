@@ -617,7 +617,7 @@ def _muat_kreator(R, W, H, info):
     # satu video satu identitas: linimasa sama, aksen mengikuti tema studio kecuali diisi sendiri
     Rk["info"], Rk["kata"] = R.get("info", "build/info.json"), R.get("kata", "build/kata.json")
     Rk.setdefault("gaya", {}).setdefault("aksen", GAYA["aksen"])
-    S["kreator"] = render_kreator.Renderer(Rk, BASE)
+    S["kreator"] = render_kreator.buat(Rk, BASE)
     S["kreator_rentang"] = sorted((float(a), float(b)) for a, b in kr["rentang"])
 
 

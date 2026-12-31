@@ -103,9 +103,11 @@ Kalau `info` berganti (misalnya dipotong ulang), tambahkan `--ulang`.
 ## 6. SFX, musik, dan campuran audio
 
 ```
-python <SKILL>/scripts/buat_sfx.py --out build/sfx
+python <SKILL>/scripts/pustaka_sfx.py siapkan --rencana rencana.json --rencana build/sfx_otomatis.json --out build/sfx
 python <SKILL>/scripts/susun_musik.py --durasi <durasi> --out build/musik_loop.wav "Musik Latar.mp3"
 ```
+
+Baris pertama memakai rekaman di `assets/sfx/` kalau ada, selain itu SFX sintetis (`sfx.md`). Mode Studio tanpa `--rencana build/sfx_otomatis.json`; Gabungan ditambah `--rencana rencana_kreator.json`.
 
 `<durasi>` diambil dari kunci `durasi` di `info_potong.json`. Campur sesuai mode:
 

@@ -3,10 +3,12 @@
 Buat efek suara (SFX) sintetis sederhana untuk aksen motion graphics, tanpa unduhan.
 
 Efek: whoosh (transisi/whip), swoosh (masuk grafis), pop (kata/ikon muncul), klik (poin daftar),
-impact (angka/kalimat kunci), ding (kesimpulan), riser (membangun ketegangan, 1,2 detik).
+impact (angka/kalimat kunci), ding (kesimpulan), riser (membangun ketegangan, 1,2 detik),
+glitch (pergantian topik dengan layar bergeser).
 Semua WAV 48 kHz stereo 16-bit, puncak ±-6 dBFS, deterministik (seed tetap).
 
-Ini SFX sintetis yang sederhana. Kalau user punya pustaka SFX sendiri, pakai milik user.
+Ini SFX sintetis yang sederhana. Biasanya dijalankan lewat pustaka_sfx.py, yang memakai rekaman di
+assets/sfx kalau ada dan hanya mengambil dari sini untuk yang tidak ada.
 
 Pemakaian:
   python buat_sfx.py --out build/sfx
@@ -102,6 +104,11 @@ def main():
     ri = bandnoise(n, 400, 5000, 5) * (np.arange(n) / n) ** 2
     ri *= np.concatenate([np.ones(n - 2400), np.linspace(1, 0, 2400)])
     tulis(os.path.join(a.out, "riser.wav"), norm(ri, -10), 0.006)
+
+    n = int(0.3 * SR)                         # bunyi patah-patah: potongan 20 ms dibuat datar, acak nyala/mati
+    gl = np.repeat(rng.uniform(-1, 1, n // 24 + 1), 24)[:n] * 0.6 + np.sign(np.sin(2 * np.pi * 180 * t(0.3))) * 0.4
+    gl *= np.repeat(rng.random(n // 960 + 1) > 0.35, 960)[:n] * np.linspace(1, 0.3, n)
+    tulis(os.path.join(a.out, "glitch.wav"), norm(gl, -14), 0.002)
 
     print("SFX dibuat di", a.out, ":", ", ".join(sorted(os.listdir(a.out))))
 

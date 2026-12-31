@@ -17,6 +17,8 @@ Pemakaian:
 SFX diambil dari rencana.json (mesin studio) dan/atau build/sfx_otomatis.json (mesin kreator):
   "sfx": [{"t": 3.20, "file": "pop", "db": -6}, {"t": 12.0, "file": "whoosh"}]
   "file" = nama SFX di --sfx-dir (tanpa .wav) atau path file. "db" = gain relatif (default -4).
+  Variasi "pop~2.wav", "pop~3.wav" (dari pustaka_sfx.py) digilir tiap kali "pop" dipakai.
+  "sampai": 14.5 (opsional) = detik selesai, untuk suasana latar; masuk dan keluarnya memudar.
 
 Target loudness default -14 LUFS (Reels, TikTok, YouTube menormalkan di sekitar angka ini).
 Untuk video yang diputar di ruang pelatihan/LMS, -16 LUFS juga wajar.
@@ -87,9 +89,19 @@ def main():
     for rp in a.rencana:
         isi = json.load(open(rp, encoding="utf-8")).get("sfx", [])
         sfx += isi if isinstance(isi, list) else []      # "otomatis"/"mati" (mesin kreator) bukan daftar
+    sfx.sort(key=lambda s: s["t"])
+    ke = {}
     for k, s in enumerate(sfx):
         f = s["file"]
-        path = f if os.path.exists(f) else os.path.join(a.sfx_dir, f + ".wav")
+        if f == "glitch" and not os.path.exists(os.path.join(a.sfx_dir, "glitch.wav")):
+            f = "swoosh"                      # folder SFX dari versi lama
+        path = f if os.path.isfile(f) else os.path.join(a.sfx_dir, f + ".wav")
+        if path != f:
+            var = [path]
+            while os.path.exists(os.path.join(a.sfx_dir, f"{f}~{len(var) + 1}.wav")):
+                var.append(os.path.join(a.sfx_dir, f"{f}~{len(var) + 1}.wav"))
+            path = var[ke.get(f, 0) % len(var)]
+            ke[f] = ke.get(f, 0) + 1
         if not os.path.exists(path):
             sys.exit(f"SFX tidak ditemukan: {f} (jalankan buat_sfx.py atau beri path)")
         if s["t"] >= D:
@@ -97,7 +109,14 @@ def main():
         inputs += ["-i", path]
         ms = max(0, int(round(s["t"] * 1000)))
         g = a.target - (-14) + s.get("db", -4.0)
-        fc.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g:.2f}dB,"
+        potong = ""
+        if s.get("sampai"):
+            lama = min(float(s["sampai"]), D) - s["t"]
+            if lama < 0.5:
+                sys.exit(f"SFX {s['file']} di {s['t']}: \"sampai\" harus >= 0,5 dtk sesudah \"t\"")
+            fd = min(1.0, lama / 3)
+            potong = f"atrim=0:{lama:.3f},afade=t=in:d={fd:.3f},afade=t=out:st={lama - fd:.3f}:d={fd:.3f},"
+        fc.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,{potong}volume={g:.2f}dB,"
                   f"adelay={ms}|{ms}[s{k}]")
         mix.append(f"[s{k}]")
         idx += 1

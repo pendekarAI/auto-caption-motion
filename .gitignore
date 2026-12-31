@@ -11,3 +11,5 @@ build/
 *.mp4
 *.wav
 *.mp3
+# Rekaman SFX berlisensi pihak ketiga: jangan ikut ke repo
+plugin/skills/*/assets/sfx/

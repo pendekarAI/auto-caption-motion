@@ -1,0 +1,1022 @@
+{
+ "nama": "Artlist 100 SFX Bundle",
+ "catatan": "Audio tidak disertakan di repo ini. Kalau tersedia, letaknya assets/sfx/<id>.ogg dengan garis waktu yang sama dengan rekaman aslinya (kolom file).",
+ "peran": {
+  "whoosh": {
+   "tenang": [
+    ["whoosh_napas", 0],
+    ["whoosh_terang", 0]
+   ],
+   "bersih": [
+    ["whoosh_flanger", 0],
+    ["whoosh_terang", 0],
+    ["whoosh_epik_2", 0]
+   ],
+   "meledak": [
+    ["whoosh_epik", 0],
+    ["whoosh_drama", 0],
+    ["whoosh_fiksi", 0],
+    ["whoosh_drama_2", 0]
+   ]
+  },
+  "swoosh": {
+   "*": [
+    ["whoosh_kering", 0],
+    ["whoosh_kering", 1],
+    ["whoosh_kering", 2],
+    ["whoosh_kering", 3],
+    ["whoosh_kering", 4],
+    ["whoosh_kering", 5]
+   ]
+  },
+  "klik": {
+   "*": [
+    ["klik_mouse", 0],
+    ["klik_mouse", 1],
+    ["klik_mouse", 2]
+   ]
+  },
+  "ding": {
+   "*": [
+    ["denting", 0],
+    ["denting", 1],
+    ["denting", 2]
+   ]
+  },
+  "impact": {
+   "tenang": [
+    ["sub_hantam", 0],
+    ["sub_hantam", 1]
+   ],
+   "bersih": [
+    ["sub_synth", 0],
+    ["sub_synth", 1],
+    ["sub_synth", 2]
+   ],
+   "meledak": [
+    ["hantam_rendah", 0],
+    ["boom_epik", 0],
+    ["hantam_blockbuster", 0]
+   ]
+  },
+  "riser": {
+   "*": [
+    ["pengangkat", 0]
+   ]
+  },
+  "glitch": {
+   "*": [
+    ["glitch_pendek", 0],
+    ["glitch_pendek", 1],
+    ["glitch_pendek", 2],
+    ["glitch_pendek", 3]
+   ]
+  }
+ },
+ "sfx": {
+  "amb_malam": {
+   "file": "Amb/ALSFX_AMB Night_04.wav",
+   "jenis": "latar",
+   "kapan": "malam, sunyi, begadang, tengah malam",
+   "durasi": 45.02,
+   "mulai": 0.01
+  },
+  "amb_perang": {
+   "file": "Amb/ALSFX_AMB_AMB War Distant explosions_12.wav",
+   "jenis": "latar",
+   "kapan": "perang, konflik, sejarah perang",
+   "durasi": 46.0,
+   "sensitif": true,
+   "mulai": 0.99
+  },
+  "amb_atmosfer": {
+   "file": "Amb/ALSFX_AMB_Atmospheres - 13.wav",
+   "jenis": "latar",
+   "kapan": "suasana tegang atau misterius, pembuka sinematik",
+   "durasi": 18.76,
+   "mulai": 0.77
+  },
+  "amb_pantai": {
+   "file": "Amb/ALSFX_AMB_beach ocean_05.wav",
+   "jenis": "latar",
+   "kapan": "pantai, laut, liburan, ombak",
+   "durasi": 45.01,
+   "mulai": 0
+  },
+  "amb_pandai_besi": {
+   "file": "Amb/ALSFX_AMB_blacksmith forge electric, adds coal lights, start engine, crackles move coal bg rural area.wav",
+   "jenis": "latar",
+   "kapan": "bengkel, tempa, kerja keras, industri",
+   "durasi": 21.77,
+   "mulai": 0.22
+  },
+  "amb_tinju": {
+   "file": "Amb/ALSFX_AMB_Boxing match_07.wav",
+   "jenis": "latar",
+   "kapan": "pertandingan, ring tinju, penonton, persaingan",
+   "durasi": 22.01,
+   "mulai": 0.45
+  },
+  "amb_kota": {
+   "file": "Amb/ALSFX_AMB_City skyline_01.wav",
+   "jenis": "latar",
+   "kapan": "kota, perkotaan, gedung, urban",
+   "durasi": 45.01,
+   "mulai": 0
+  },
+  "amb_jalan_tol": {
+   "file": "Amb/ALSFX_AMB_freeway, track, many vehicles pass by at high speed-Maxim_119.wav",
+   "jenis": "latar",
+   "kapan": "jalan raya, kendaraan, macet, perjalanan, logistik",
+   "durasi": 45.04,
+   "mulai": 0.03
+  },
+  "amb_hutan": {
+   "file": "Amb/ALSFX_AMB_Jungle forest_02.wav",
+   "jenis": "latar",
+   "kapan": "hutan, alam, burung, lingkungan",
+   "durasi": 45.02,
+   "mulai": 0.01
+  },
+  "amb_stasiun": {
+   "file": "Amb/ALSFX_AMB_Liverpool Street Station_Platform_Dozens of People Passing By, PA Announcements.wav",
+   "jenis": "latar",
+   "kapan": "stasiun, perjalanan, keramaian, komuter",
+   "durasi": 45.01,
+   "mulai": 0
+  },
+  "amb_acara": {
+   "file": "Amb/ALSFX_AMB_Networking Event_15-20 People_Walla.wav",
+   "jenis": "latar",
+   "kapan": "acara, seminar, networking, ruang ramai",
+   "durasi": 45.24,
+   "mulai": 0.23
+  },
+  "amb_polisi": {
+   "file": "Amb/ALSFX_AMB_Police crime scene_06.wav",
+   "jenis": "latar",
+   "kapan": "polisi, darurat, kriminal",
+   "durasi": 45.03,
+   "sensitif": true,
+   "mulai": 0.02
+  },
+  "amb_hujan": {
+   "file": "Amb/ALSFX_AMB_Rain thunder storm_03.wav",
+   "jenis": "latar",
+   "kapan": "hujan, badai, petir, masa sulit",
+   "durasi": 45.2,
+   "mulai": 0.19
+  },
+  "amb_wisata": {
+   "file": "Amb/ALSFX_AMB_TOURIST CROWD_Buddhist Temple, Outdoors, Dozens of People Talk, Kids, Small Bells, Chinese, Japanese, Asian Languages.wav",
+   "jenis": "latar",
+   "kapan": "wisata, kuil, turis, keramaian luar ruang",
+   "durasi": 45.04,
+   "mulai": 0.03
+  },
+  "amb_sungai_kecil": {
+   "file": "Amb/ALSFX_AMB_water little stream running into the river detailed very close perspective subtle stereoXY.wav",
+   "jenis": "latar",
+   "kapan": "air mengalir, tenang, alam, meditasi",
+   "durasi": 45.01,
+   "mulai": 0
+  },
+  "amb_sungai": {
+   "file": "Amb/ALSFX_AMB_water river Guber natural water dam medium front perspective stereoORTF.wav",
+   "jenis": "latar",
+   "kapan": "sungai, bendungan, alam",
+   "durasi": 45.01,
+   "mulai": 0
+  },
+  "data_beep": {
+   "file": "Beeps & Glitches/ALSFX_Beeps_Digital data beeps_01.wav",
+   "jenis": "aksen",
+   "kapan": "data diproses, komputer bekerja, mengetik otomatis",
+   "durasi": 7.96,
+   "potong": [
+    [0.12, 1.6],
+    [3.09, 1.59],
+    [6.06, 1.59]
+   ]
+  },
+  "beep": {
+   "file": "Beeps & Glitches/ALSFX_Beeps_Digital single beeps_02.wav",
+   "jenis": "aksen",
+   "kapan": "notifikasi pendek, ikon teknologi muncul",
+   "durasi": 3.05,
+   "potong": [
+    [0.14, 0.2],
+    [2.47, 0.27]
+   ]
+  },
+  "bel": {
+   "file": "Beeps & Glitches/ALSFX_Beeps_Ding bell_06.wav",
+   "jenis": "aksen",
+   "kapan": "benar, selesai, kesimpulan, ide",
+   "durasi": 1.98,
+   "potong": [
+    [0.07, 1.6]
+   ]
+  },
+  "alarm": {
+   "file": "Beeps & Glitches/ALSFX_Beeps_Error Alarm _03.wav",
+   "jenis": "aksen",
+   "kapan": "bahaya, peringatan, darurat, tenggat",
+   "durasi": 1.97,
+   "potong": [
+    [0.06, 1.6]
+   ]
+  },
+  "error": {
+   "file": "Beeps & Glitches/ALSFX_Beeps_Error beep single_04.wav",
+   "jenis": "aksen",
+   "kapan": "salah, gagal, ditolak, keliru",
+   "durasi": 5.31,
+   "potong": [
+    [0.25, 0.5],
+    [3.14, 0.5],
+    [4.4, 0.6]
+   ]
+  },
+  "denting": {
+   "file": "Beeps & Glitches/ALSFX_Beeps_Reverberant ding_05.wav",
+   "jenis": "aksen",
+   "kapan": "benar, poin penting, hadiah, angka tercapai",
+   "durasi": 11.82,
+   "potong": [
+    [0.66, 1.3],
+    [3.47, 1.5],
+    [6.23, 1.5],
+    [10.01, 1.5]
+   ]
+  },
+  "film_lama": {
+   "file": "Beeps & Glitches/ALSFX_Glitch_Beeps old flm intro_10.wav",
+   "jenis": "aksen",
+   "kapan": "film lama, hitung mundur, nostalgia, zaman dulu",
+   "durasi": 2.86,
+   "potong": [
+    [0.05, 2.5]
+   ]
+  },
+  "glitch_panjang": {
+   "file": "Beeps & Glitches/ALSFX_Glitches_Glitch 1_08.wav",
+   "jenis": "aksen",
+   "kapan": "gangguan, sistem rusak, transisi digital",
+   "durasi": 14.16,
+   "potong": [
+    [0.33, 0.6],
+    [12.77, 0.4],
+    [13.25, 0.6]
+   ]
+  },
+  "glitch_data": {
+   "file": "Beeps & Glitches/ALSFX_Glitches_Glitch 2_07.wav",
+   "jenis": "aksen",
+   "kapan": "gangguan data, layar rusak",
+   "durasi": 5.01,
+   "potong": [
+    [0.29, 0.7],
+    [4.0, 0.7]
+   ]
+  },
+  "glitch_pendek": {
+   "file": "Beeps & Glitches/ALSFX_Glitches_Glitch multiple short 3_09.wav",
+   "jenis": "aksen",
+   "kapan": "pergantian topik cepat, layar bergeser",
+   "durasi": 11.81,
+   "potong": [
+    [0.17, 0.38],
+    [3.71, 0.38],
+    [6.71, 0.38],
+    [11.12, 0.38]
+   ]
+  },
+  "ui_bleep": {
+   "file": "Beeps & Glitches/ALSFX_UI_Bleeps - Tech - 02.wav",
+   "jenis": "aksen",
+   "kapan": "aplikasi, layar canggih, robot, AI",
+   "durasi": 2.53,
+   "potong": [
+    [0.52, 0.3],
+    [1.02, 1.2]
+   ]
+  },
+  "ui_tombol": {
+   "file": "Beeps & Glitches/ALSFX_UI_Buttons - Tech - 11.wav",
+   "jenis": "aksen",
+   "kapan": "tombol, mengaktifkan, mulai",
+   "durasi": 1.54,
+   "potong": [
+    [0.03, 1.2]
+   ]
+  },
+  "ui_error": {
+   "file": "Beeps & Glitches/ALSFX_UI_Buttons - Tech - Error - 02.wav",
+   "jenis": "aksen",
+   "kapan": "aplikasi error, akses ditolak",
+   "durasi": 1.43,
+   "potong": [
+    [0.07, 1.05]
+   ]
+  },
+  "ui_glitch": {
+   "file": "Beeps & Glitches/ALSFX_UI_Digital sounds & Beeps_Glitch_28.wav",
+   "jenis": "aksen",
+   "kapan": "data kacau, AI, peretasan",
+   "durasi": 10.48,
+   "potong": [
+    [1.1, 0.9],
+    [6.64, 1.2],
+    [8.87, 1.3]
+   ]
+  },
+  "ui_data": {
+   "file": "Beeps & Glitches/ALSFX_UI_Digital sounds beeps_digital data beeps_13.wav",
+   "jenis": "aksen",
+   "kapan": "angka berjalan, kode muncul, memuat",
+   "durasi": 2.63,
+   "potong": [
+    [0.12, 1.1],
+    [1.32, 1.0]
+   ]
+  },
+  "ui_pendek": {
+   "file": "Beeps & Glitches/ALSFX_UI_Interface - Short - Tech - 03.wav",
+   "jenis": "aksen",
+   "kapan": "panel muncul, membuka aplikasi",
+   "durasi": 1.34,
+   "potong": [
+    [0.03, 1.0]
+   ]
+  },
+  "ui_antarmuka": {
+   "file": "Beeps & Glitches/ALSFX_UI_Interface - Tech - 03.wav",
+   "jenis": "aksen",
+   "kapan": "dasbor, layar data, teknologi",
+   "durasi": 1.86,
+   "potong": [
+    [0.05, 1.5]
+   ]
+  },
+  "tulang": {
+   "file": "Foley/ALSFX_Foley_Bones break_09.wav",
+   "jenis": "aksen",
+   "kapan": "patah, cedera",
+   "durasi": 6.93,
+   "sensitif": true,
+   "potong": [
+    [0.32, 0.81],
+    [3.1, 1.49],
+    [6.34, 0.28]
+   ]
+  },
+  "napas_wanita": {
+   "file": "Foley/ALSFX_Foley_Female breath_08.wav",
+   "jenis": "aksen",
+   "kapan": "lega, lelah, gugup, tarik napas",
+   "durasi": 6.72,
+   "potong": [
+    [0.64, 1.1],
+    [2.72, 0.97],
+    [5.38, 1.03]
+   ]
+  },
+  "langkah_hak": {
+   "file": "Foley/ALSFX_Foley_Footsteps female footsteps heels on wooden floor_05.wav",
+   "jenis": "aksen",
+   "kapan": "berjalan, datang, wanita karier",
+   "durasi": 3.13,
+   "potong": [
+    [0.52, 2.3]
+   ]
+  },
+  "langkah_pria": {
+   "file": "Foley/ALSFX_Foley_Footsteps male on concrete_03.wav",
+   "jenis": "aksen",
+   "kapan": "berjalan, melangkah, perjalanan",
+   "durasi": 3.0,
+   "potong": [
+    [0.39, 2.3]
+   ]
+  },
+  "langkah_kerikil": {
+   "file": "Foley/ALSFX_Foley_Footsteps sneakers on gravel_04.wav",
+   "jenis": "aksen",
+   "kapan": "berjalan di luar, mendaki, jejak",
+   "durasi": 5.35,
+   "potong": [
+    [2.64, 2.4]
+   ]
+  },
+  "ketik": {
+   "file": "Foley/ALSFX_Foley_Keyboard typing laptop computer_06.wav",
+   "jenis": "aksen",
+   "kapan": "mengetik, menulis email, coding, laptop, kerja",
+   "durasi": 11.31,
+   "potong": [
+    [0.6, 2.0],
+    [8.0, 3.0]
+   ]
+  },
+  "ketuk_pintu": {
+   "file": "Foley/ALSFX_Foley_Knock on wooden door_11.wav",
+   "jenis": "aksen",
+   "kapan": "ketuk pintu, peluang datang, tamu",
+   "durasi": 7.47,
+   "potong": [
+    [0.45, 1.2],
+    [5.56, 1.6]
+   ]
+  },
+  "napas_pria": {
+   "file": "Foley/ALSFX_Foley_Male breath_07.wav",
+   "jenis": "aksen",
+   "kapan": "lega, lelah, gugup, tarik napas",
+   "durasi": 13.71,
+   "potong": [
+    [10.3, 0.9],
+    [12.5, 0.9]
+   ]
+  },
+  "klik_mouse": {
+   "file": "Foley/ALSFX_Foley_Mouse clicks_10.wav",
+   "jenis": "aksen",
+   "kapan": "klik, pilih, daftar, tekan tombol",
+   "durasi": 10.55,
+   "potong": [
+    [6.0, 0.12],
+    [7.44, 0.14],
+    [10.1, 0.14],
+    [2.3, 0.2]
+   ]
+  },
+  "tuang": {
+   "file": "Foley/ALSFX_Foley_Pour liquid into glass_01.wav",
+   "jenis": "aksen",
+   "kapan": "menuang, minum, kopi, segar",
+   "durasi": 6.73,
+   "potong": [
+    [0.21, 0.65],
+    [2.09, 1.6],
+    [6.07, 0.35]
+   ]
+  },
+  "kaki_tanah": {
+   "file": "Foley/ALSFX_Foleys_Barefoot Dirt_Slow.wav",
+   "jenis": "aksen",
+   "kapan": "jalan tanpa alas kaki, desa",
+   "durasi": 3.35,
+   "potong": [
+    [0.02, 0.46],
+    [1.29, 0.51],
+    [2.56, 0.48]
+   ]
+  },
+  "lari_rumput": {
+   "file": "Foley/ALSFX_Foleys_Barefoot Grass_Running.wav",
+   "jenis": "aksen",
+   "kapan": "berlari, mengejar, buru-buru",
+   "durasi": 2.81,
+   "potong": [
+    [0.0, 2.5]
+   ]
+  },
+  "kamera": {
+   "file": "Foley/ALSFX_Foleys_camera 8 shutter and film rewind lever.wav",
+   "jenis": "aksen",
+   "kapan": "foto, kamera, momen, dokumentasi, potret",
+   "durasi": 13.01,
+   "potong": [
+    [0.98, 0.16],
+    [4.23, 0.14],
+    [12.5, 0.2]
+   ]
+  },
+  "pintu": {
+   "file": "Foley/ALSFX_Foleys_DOOR_Wooden, Bedroom, Squeaky Knob, Open and Close, Hard, Close Perspective.wav",
+   "jenis": "aksen",
+   "kapan": "membuka pintu, kesempatan, menutup, masuk",
+   "durasi": 8.09,
+   "potong": [
+    [4.79, 0.9],
+    [6.98, 0.8]
+   ]
+  },
+  "jatuh_tanah": {
+   "file": "Foley/ALSFX_Foleys_Faling Body_Dirt.wav",
+   "jenis": "aksen",
+   "kapan": "jatuh, terpuruk, gagal",
+   "durasi": 7.67,
+   "potong": [
+    [0.26, 1.16],
+    [3.2, 1.34],
+    [6.12, 1.24]
+   ]
+  },
+  "jatuh_kayu": {
+   "file": "Foley/ALSFX_Foleys_Faling Body_Wood.wav",
+   "jenis": "aksen",
+   "kapan": "jatuh, ambruk, benda berat",
+   "durasi": 6.84,
+   "potong": [
+    [0.19, 0.8],
+    [2.82, 0.73],
+    [5.54, 0.99]
+   ]
+  },
+  "marah_wanita": {
+   "file": "Foley/ALSFX_Foleys_Female_Anger.wav",
+   "jenis": "aksen",
+   "kapan": "marah, kesal",
+   "durasi": 6.52,
+   "sensitif": true,
+   "potong": [
+    [1.2, 1.51],
+    [3.34, 1.04],
+    [4.81, 1.4]
+   ]
+  },
+  "marah_pria": {
+   "file": "Foley/ALSFX_Foleys_Male_Anger.wav",
+   "jenis": "aksen",
+   "kapan": "marah, kesal",
+   "durasi": 4.57,
+   "sensitif": true,
+   "potong": [
+    [0.7, 0.65],
+    [1.66, 1.21],
+    [3.33, 0.93]
+   ]
+  },
+  "mengunyah": {
+   "file": "Foley/ALSFX_Foleys_Male_Chewing.wav",
+   "jenis": "aksen",
+   "kapan": "makan, mengunyah, camilan",
+   "durasi": 7.71,
+   "potong": [
+    [5.8, 1.6]
+   ]
+  },
+  "kertas": {
+   "file": "Foley/ALSFX_Foleys_Paper_Folding, Tearing, Squeezing.wav",
+   "jenis": "aksen",
+   "kapan": "kertas, dokumen, kontrak, dibuang, dirobek",
+   "durasi": 18.61,
+   "potong": [
+    [1.43, 2.2],
+    [16.7, 1.6]
+   ]
+  },
+  "tinju": {
+   "file": "Foley/ALSFX_Foleys_Punching bag_04.wav",
+   "jenis": "aksen",
+   "kapan": "melawan, berjuang, pukulan, tangguh",
+   "durasi": 4.77,
+   "potong": [
+    [0.18, 0.5],
+    [1.41, 0.5],
+    [2.68, 0.45],
+    [3.96, 0.5]
+   ]
+  },
+  "asah": {
+   "file": "Foley/ALSFX_Foleys_Sharpened Blade.wav",
+   "jenis": "aksen",
+   "kapan": "tajam, mengasah kemampuan, siap",
+   "durasi": 3.7,
+   "potong": [
+    [0.04, 0.64],
+    [1.32, 0.66],
+    [2.75, 0.64]
+   ]
+  },
+  "kaleng": {
+   "file": "Foley/ALSFX_Foleys_Soda can open and pour fizzy drink_21.wav",
+   "jenis": "aksen",
+   "kapan": "minuman, segar, membuka, santai",
+   "durasi": 6.51,
+   "potong": [
+    [0.93, 0.5],
+    [4.6, 1.6]
+   ]
+  },
+  "koper": {
+   "file": "Foley/ALSFX_Foleys_Suitcase on wheels_Open Close.wav",
+   "jenis": "aksen",
+   "kapan": "bepergian, koper, dinas, pindah",
+   "durasi": 7.82,
+   "potong": [
+    [1.12, 1.6],
+    [5.11, 0.8],
+    [6.18, 1.33]
+   ]
+  },
+  "pena": {
+   "file": "Foley/ALSFX_Foleys_Writing_Pen_Fast.wav",
+   "jenis": "aksen",
+   "kapan": "menulis, tanda tangan, mencatat, rencana",
+   "durasi": 3.61,
+   "potong": [
+    [1.1, 2.2]
+   ]
+  },
+  "sub_hantam": {
+   "file": "Impacts/ALSFX_Impact_Sub hit impact_06.wav",
+   "jenis": "aksen",
+   "kapan": "penekanan dalam dan lembut, angka penting",
+   "durasi": 9.49,
+   "potong": [
+    [1.11, 1.2],
+    [7.98, 1.2]
+   ]
+  },
+  "sub_synth": {
+   "file": "Impacts/ALSFX_Impact_sub synth impact_02.wav",
+   "jenis": "aksen",
+   "kapan": "judul, penekanan modern, angka penting",
+   "durasi": 19.95,
+   "potong": [
+    [0.47, 1.2],
+    [8.5, 1.2],
+    [18.44, 1.2]
+   ]
+  },
+  "boom_horor": {
+   "file": "Impacts/ALSFX_Impacts_Boom_07 - HORROR_SCIFI.wav",
+   "jenis": "aksen",
+   "kapan": "menyeramkan, misteri, bahaya",
+   "durasi": 2.11,
+   "potong": [
+    [0.0, 1.8]
+   ]
+  },
+  "boom_epik": {
+   "file": "Impacts/ALSFX_Impacts_Boom_21 - POWERFUL_EPIC.wav",
+   "jenis": "aksen",
+   "kapan": "pengungkapan besar, judul utama",
+   "durasi": 1.61,
+   "potong": [
+    [0.0, 1.3]
+   ]
+  },
+  "boom_tegang": {
+   "file": "Impacts/ALSFX_Impacts_Boom_29 - TENSION_DRAMATIC.wav",
+   "jenis": "aksen",
+   "kapan": "ketegangan, masalah besar",
+   "durasi": 2.11,
+   "potong": [
+    [0.0, 1.8]
+   ]
+  },
+  "hantam_logam": {
+   "file": "Impacts/ALSFX_Impacts_Cinematic_Hit_04 - METAL_MASSIVE_SLAM.wav",
+   "jenis": "aksen",
+   "kapan": "vonis, pintu tertutup, akhir yang tegas",
+   "durasi": 2.46,
+   "potong": [
+    [0.55, 1.6]
+   ]
+  },
+  "runtuh": {
+   "file": "Impacts/ALSFX_Impacts_Crunchy with short debris_03.wav",
+   "jenis": "aksen",
+   "kapan": "runtuh, hancur, pecah",
+   "durasi": 1.81,
+   "potong": [
+    [0.2, 1.3]
+   ]
+  },
+  "turun": {
+   "file": "Impacts/ALSFX_Impacts_Downer_06 - MUFFLED_LOW.wav",
+   "jenis": "aksen",
+   "kapan": "turun, merosot, kecewa, kehilangan",
+   "durasi": 2.71,
+   "potong": [
+    [0.0, 2.4]
+   ]
+  },
+  "hantam_blockbuster": {
+   "file": "Impacts/ALSFX_Impacts_Impact_04 - BLOCKBUSTER_EPIC.wav",
+   "jenis": "aksen",
+   "kapan": "pembuka megah, pencapaian",
+   "durasi": 2.11,
+   "potong": [
+    [0.0, 1.8]
+   ]
+  },
+  "hantam_gelap": {
+   "file": "Impacts/ALSFX_Impacts_Impact_45 - DARK_DISTORTED.wav",
+   "jenis": "aksen",
+   "kapan": "sisi gelap, ancaman",
+   "durasi": 2.11,
+   "potong": [
+    [0.0, 1.8]
+   ]
+  },
+  "hantam_berat": {
+   "file": "Impacts/ALSFX_Impacts_Impact, Heavy, Exalted 4 Muffled, Dark, Deep, Metallic, Resonant, with Rev.wav",
+   "jenis": "aksen",
+   "kapan": "beban, penekanan sangat berat",
+   "durasi": 3.06,
+   "potong": [
+    [0.95, 1.8]
+   ]
+  },
+  "hantam_rendah": {
+   "file": "Impacts/ALSFX_Impacts_Low big hit_05.wav",
+   "jenis": "aksen",
+   "kapan": "judul muncul, angka besar",
+   "durasi": 2.49,
+   "potong": [
+    [0.88, 1.3]
+   ]
+  },
+  "hantam_besi": {
+   "file": "Impacts/ALSFX_Impacts_Metal hit_01.wav",
+   "jenis": "aksen",
+   "kapan": "besi, benturan, kuat",
+   "durasi": 3.06,
+   "potong": [
+    [1.35, 1.4]
+   ]
+  },
+  "musik_pop": {
+   "file": "SFX/ALSFX_Musical FX_Pop 02.wav",
+   "jenis": "aksen",
+   "kapan": "swell musikal sebelum pengungkapan (bukan bunyi pop)",
+   "durasi": 3.11,
+   "naik": true,
+   "potong": [
+    [0.6, 2.2]
+   ]
+  },
+  "drum_roll": {
+   "file": "SFX/ALSFX_Musical FX_Snare roll long_07.wav",
+   "jenis": "aksen",
+   "kapan": "pengumuman, siapa pemenangnya, dan hasilnya",
+   "durasi": 16.01,
+   "naik": true,
+   "potong": [
+    [13.2, 2.5]
+   ]
+  },
+  "musik_tech": {
+   "file": "SFX/ALSFX_Musical FX_Tech 04.wav",
+   "jenis": "aksen",
+   "kapan": "nada pembuka teknologi",
+   "durasi": 2.81,
+   "potong": [
+    [0.0, 2.5]
+   ]
+  },
+  "timpani": {
+   "file": "SFX/ALSFX_Musical FX_Timpani Roll_09.wav",
+   "jenis": "aksen",
+   "kapan": "menanti hasil, momen agung",
+   "durasi": 16.91,
+   "naik": true,
+   "potong": [
+    [14.0, 2.6]
+   ]
+  },
+  "obor": {
+   "file": "SFX/ALSFX_SFX_Blowtorch_03.wav",
+   "jenis": "aksen",
+   "kapan": "api, las, semangat membara",
+   "durasi": 4.11,
+   "potong": [
+    [2.0, 1.8]
+   ]
+  },
+  "mobil": {
+   "file": "SFX/ALSFX_SFX_Car_6.wav",
+   "jenis": "aksen",
+   "kapan": "mobil, melaju, cepat, perjalanan",
+   "durasi": 21.81,
+   "potong": [
+    [18.5, 3.0]
+   ]
+  },
+  "trombon": {
+   "file": "SFX/ALSFX_SFX_CQ INSTRUMENT Trombone Loser.wav",
+   "jenis": "aksen",
+   "kapan": "gagal lucu, kecele, sayang sekali",
+   "durasi": 3.41,
+   "potong": [
+    [0.0, 3.3]
+   ]
+  },
+  "tembakan": {
+   "file": "SFX/ALSFX_SFX_Gunshot 1_01.wav",
+   "jenis": "aksen",
+   "kapan": "tembakan, start lomba",
+   "durasi": 8.74,
+   "sensitif": true,
+   "potong": [
+    [0.23, 0.54],
+    [2.26, 1.34],
+    [6.92, 1.51]
+   ]
+  },
+  "tendang_bola": {
+   "file": "SFX/ALSFX_SFX_kick football_04.wav",
+   "jenis": "aksen",
+   "kapan": "tendangan, gol, sepak bola, memulai",
+   "durasi": 1.56,
+   "potong": [
+    [0.75, 0.5]
+   ]
+  },
+  "pengangkat": {
+   "file": "SFX/ALSFX_SFX_Lifter 01.wav",
+   "jenis": "aksen",
+   "kapan": "membangun ketegangan sebelum pengungkapan",
+   "durasi": 2.41,
+   "naik": true,
+   "potong": [
+    [0.2, 1.9]
+   ]
+  },
+  "geraman": {
+   "file": "SFX/ALSFX_SFX_Monster Growl_05.wav",
+   "jenis": "aksen",
+   "kapan": "monster, ketakutan",
+   "durasi": 2.49,
+   "sensitif": true,
+   "potong": [
+    [0.58, 1.6]
+   ]
+  },
+  "desis": {
+   "file": "SFX/ALSFX_SFX_Sizzle_07.wav",
+   "jenis": "aksen",
+   "kapan": "memasak, wajan, panas, kuliner",
+   "durasi": 5.31,
+   "potong": [
+    [2.0, 3.0]
+   ]
+  },
+  "pedang": {
+   "file": "SFX/ALSFX_SFX_Sword_09.wav",
+   "jenis": "aksen",
+   "kapan": "pedang, memotong, tajam, tegas",
+   "durasi": 2.11,
+   "potong": [
+    [0.6, 1.2]
+   ]
+  },
+  "ciprat": {
+   "file": "SFX/ALSFX_SFX_Water Splash_08.wav",
+   "jenis": "aksen",
+   "kapan": "air, terjun, segar, menyelam",
+   "durasi": 2.19,
+   "potong": [
+    [0.08, 1.8]
+   ]
+  },
+  "las": {
+   "file": "SFX/ALSFX_SFX_Welding_02.wav",
+   "jenis": "aksen",
+   "kapan": "las, konstruksi, membangun",
+   "durasi": 2.31,
+   "potong": [
+    [0.4, 1.6]
+   ]
+  },
+  "whoosh_napas": {
+   "file": "Whoosh/ALSFX_ Whoosh_breath_07.wav",
+   "jenis": "aksen",
+   "kapan": "transisi sangat lembut",
+   "durasi": 2.06,
+   "potong": [
+    [0.55, 1.2]
+   ]
+  },
+  "whoosh_mesin": {
+   "file": "Whoosh/ALSFX_Complex Whoosh_04 - DIRTY_SYNTH_DISTORTING_ENGINE.wav",
+   "jenis": "aksen",
+   "kapan": "teknologi berat, mesin, transisi panjang",
+   "durasi": 3.56,
+   "potong": [
+    [1.75, 1.5]
+   ]
+  },
+  "whoosh_epik": {
+   "file": "Whoosh/ALSFX_Whoosh_07 - INTENSE_POWERFUL_EPIC.wav",
+   "jenis": "aksen",
+   "kapan": "transisi kuat",
+   "durasi": 1.52,
+   "potong": [
+    [0.31, 0.9]
+   ]
+  },
+  "whoosh_fiksi": {
+   "file": "Whoosh/ALSFX_Whoosh_26 - FUTURISTIC_SCIFI.wav",
+   "jenis": "aksen",
+   "kapan": "masa depan, AI, teknologi",
+   "durasi": 1.52,
+   "potong": [
+    [0.31, 0.9]
+   ]
+  },
+  "whoosh_drama": {
+   "file": "Whoosh/ALSFX_Whoosh_34 - AGGRESSIVE_DRAMATIC_SUSPENSE.wav",
+   "jenis": "aksen",
+   "kapan": "transisi dramatis",
+   "durasi": 1.52,
+   "potong": [
+    [0.31, 0.9]
+   ]
+  },
+  "whoosh_epik_2": {
+   "file": "Whoosh/ALSFX_Whoosh_56 - INTENSE_POWERFUL_EPIC.wav",
+   "jenis": "aksen",
+   "kapan": "transisi kuat",
+   "durasi": 1.61,
+   "potong": [
+    [0.4, 0.9]
+   ]
+  },
+  "whoosh_drama_2": {
+   "file": "Whoosh/ALSFX_Whoosh_59 - AGGRESSIVE_DRAMATIC_SUSPENSE 2.wav",
+   "jenis": "aksen",
+   "kapan": "transisi dramatis",
+   "durasi": 1.54,
+   "potong": [
+    [0.33, 0.9]
+   ]
+  },
+  "whoosh_terang": {
+   "file": "Whoosh/ALSFX_Whoosh_Bright short whoosh High_04.wav",
+   "jenis": "aksen",
+   "kapan": "transisi ringan, kilau, bersih",
+   "durasi": 2.56,
+   "potong": [
+    [1.25, 1.0]
+   ]
+  },
+  "whoosh_kering": {
+   "file": "Whoosh/ALSFX_Whoosh_Dry and short_03.wav",
+   "jenis": "aksen",
+   "kapan": "grafis kecil bergeser masuk",
+   "durasi": 9.66,
+   "potong": [
+    [0.52, 0.3],
+    [2.17, 0.3],
+    [3.77, 0.3],
+    [5.63, 0.3],
+    [7.51, 0.3],
+    [9.05, 0.3]
+   ]
+  },
+  "bola_api": {
+   "file": "Whoosh/ALSFX_Whoosh_Long fireball_05.wav",
+   "jenis": "aksen",
+   "kapan": "api, ledakan, semangat",
+   "durasi": 3.61,
+   "potong": [
+    [0.9, 2.4]
+   ]
+  },
+  "whoosh_distorsi": {
+   "file": "Whoosh/ALSFX_Whoosh_short distorted whoosh_08.wav",
+   "jenis": "aksen",
+   "kapan": "transisi kasar dan cepat",
+   "durasi": 1.11,
+   "potong": [
+    [0.0, 0.8]
+   ]
+  },
+  "whoosh_flanger": {
+   "file": "Whoosh/ALSFX_Whoosh_Short whoosh flanged_06.wav",
+   "jenis": "aksen",
+   "kapan": "transisi modern",
+   "durasi": 1.96,
+   "potong": [
+    [0.75, 0.9]
+   ]
+  },
+  "whoosh_bass": {
+   "file": "Whoosh/ALSFX_Whoosh_Short_24 - RUMBLING_BASS_SYNTH.wav",
+   "jenis": "aksen",
+   "kapan": "transisi berat dan pendek",
+   "durasi": 2.31,
+   "potong": [
+    [1.1, 0.9]
+   ]
+  },
+  "whoosh_berat": {
+   "file": "Whoosh/ALSFX_Whoosh_transition_heavy_02.wav",
+   "jenis": "aksen",
+   "kapan": "pindah bab, transisi besar",
+   "durasi": 12.89,
+   "potong": [
+    [0.75, 1.0],
+    [5.31, 1.0],
+    [8.5, 1.0],
+    [11.58, 1.0]
+   ]
+  }
+ }
+}
